@@ -109,8 +109,8 @@ img{max-width:100%;height:auto}
   color:var(--ink-soft);
 }
 .post-body table{
-  width:100%;border-collapse:collapse;margin:6px 0 26px;font-size:15.5px;
-  display:block;overflow-x:auto;white-space:nowrap;
+  width:100%;min-width:100%;border-collapse:collapse;margin:6px 0 26px;font-size:15.5px;
+  display:block;overflow-x:auto;
 }
 .post-body table thead th{
   background:var(--bg-soft);font-weight:700;color:var(--ink);
