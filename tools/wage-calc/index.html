@@ -70,7 +70,7 @@ gtag('config', 'G-S43Y756XKE');
             <button type="button" data-wage="10700" data-year="2027">2027년 10,700원</button>
           </div>
 
-          <div class="wg-row">
+          <div class="wg-row wg-row--3">
             <label class="wg-field">시급
               <span class="wg-input"><input type="number" id="wg-hourly" value="10320" inputmode="numeric" min="0" step="10"><em>원</em></span>
             </label>
@@ -305,7 +305,7 @@ gtag('config', 'G-S43Y756XKE');
 
       <h2>수습 90%, 아무 때나 쓸 수 있는 감액이 아니다</h2>
       <p>수습 기간에는 최저임금의 90%만 줘도 된다는 말이 널리 퍼져 있지만, 조건이 있습니다. 최저임금법 제5조 제2항은 1년 이상의 기간을 정해 근로계약을 체결하고 수습 중인 사람으로서 수습을 시작한 날부터 3개월 이내인 경우로 한정합니다. 시행령 제3조는 여기에 단순노무업무 종사자를 빼는 규정을 두고 있습니다.</p>
-      <p>정리하면 두 가지를 모두 만족해야 합니다. 계약 기간이 1년 이상이어야 하고, 고용노동부장관이 고시한 단순노무 직종이 아니어야 합니다. 청소, 주방보조, 단순 포장, 퀵서비스, 주차 관리처럼 몸을 쓰는 단순 업무는 1년 계약을 맺었더라도 90%로 깎을 수 없습니다. 둘 중 하나라도 어긋나면 최저임금 100%를 지급해야 하고, 이미 덜 받았다면 차액을 청구할 수 있습니다.</p>
+      <p>정리하면 세 가지를 모두 만족해야 합니다. 계약 기간이 1년 이상이어야 하고, 고용노동부장관이 고시한 단순노무 직종이 아니어야 하고, 수습을 시작한 날부터 3개월 안이어야 합니다. 청소, 주방보조, 단순 포장, 퀵서비스, 주차 관리처럼 몸을 쓰는 단순 업무는 1년 계약을 맺었더라도 90%로 깎을 수 없습니다. 하나라도 어긋나면 최저임금 100%를 지급해야 하고, 이미 덜 받았다면 차액을 청구할 수 있습니다.</p>
       <p>2027년 최저임금 10,700원을 90%로 깎아 적용하면 9,630원입니다. 하루 8시간, 주 5일 일하는 사람이면 한 달에 22만 원 안팎을 덜 받는 셈입니다. 감액이 가능한 경우에도 3개월이 지나면 100%로 돌아가야 합니다. 계약서에 수습 기간을 6개월로 적어 두었다면 4개월째부터는 100%를 받아야 맞습니다.</p>
 
       <h2>식대 20만원 비과세, 4대보험에서 얼마 빠지나</h2>
@@ -402,6 +402,7 @@ gtag('config', 'G-S43Y756XKE');
 .wg-presets--sm button{font-size:13px;padding:6px 11px;font-weight:600}
 .wg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .wg-row--tight{grid-template-columns:1fr;max-width:320px}
+.wg-row--3{grid-template-columns:repeat(3,1fr)}
 .wg-field{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--wg-soft)}
 .wg-field--wide{margin-bottom:12px}
 .wg-input{position:relative;display:flex;align-items:center}
@@ -436,7 +437,7 @@ gtag('config', 'G-S43Y756XKE');
 .wg-hero{margin-top:6px;border-radius:16px;padding:18px 18px 16px;color:#fff;
   background:linear-gradient(150deg,#1d3f63 0%,#2f6fb0 100%)}
 .wg-hero__label{display:block;font-size:13.5px;color:#cfe0f2;margin-bottom:2px}
-.wg-hero__label em{font-style:normal;font-size:12px;opacity:.8}
+.wg-hero__label em{font-style:normal;font-size:12px;opacity:.8;margin-left:5px}
 .wg-hero__num{display:block;font-size:32px;font-weight:800;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;line-height:1.2}
 .wg-hero__chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.22);
   font-size:13px;color:#d6e4f3}
@@ -512,10 +513,19 @@ gtag('config', 'G-S43Y756XKE');
 .wg-rev em{font-style:normal;display:block;font-size:12.5px;color:var(--wg-muted);margin-top:4px}
 .wg-rev .is-bad{color:var(--wg-bad);font-weight:700}
 .wg-rev .is-ok{color:var(--wg-good);font-weight:700}
+/* 본문 표(연도·보험료·비교) 스타일: page 템플릿에는 표 기본 스타일이 없다 */
+.page-body>table{width:100%;border-collapse:collapse;margin:4px 0 26px;font-size:16px}
+.page-body>table th,.page-body>table td{border:1px solid #e6e9ee;padding:10px 12px;text-align:left;vertical-align:top}
+.page-body>table thead th{background:#f6f8fb;font-weight:700;color:#1c1f23}
+@media (max-width:560px){
+  .page-body>table{font-size:13.5px}
+  .page-body>table th,.page-body>table td{padding:8px 5px}
+}
+/* 본문 표(연도·보험료·비교) 끝 */
 @media (max-width:560px){
   .wg{font-size:15.5px;margin:24px 0 30px}
   .wg-box{padding:16px 14px 15px;border-radius:16px}
-  .wg-row{grid-template-columns:1fr}
+  .wg-row,.wg-row--3{grid-template-columns:1fr}
   .wg-head strong{font-size:17px}
   .wg-hero__num{font-size:28px}
   .wg-hero{padding:16px 14px 14px}
