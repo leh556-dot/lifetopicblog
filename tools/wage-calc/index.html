@@ -192,7 +192,7 @@ gtag('config', 'G-S43Y756XKE');
 
         <div class="wg-card">
           <h3>3.3% 계약, 근로자보다 얼마나 차이 날까</h3>
-          <p class="wg-small">같은 시급·같은 근무시간으로 근로자와 프리랜서를 나란히 계산했습니다. 위에서 켠 식대는 빼고 시급만으로 비교했고, 사업주 부담은 고용보험 1.15%, 산재보험 1.0%로 가정했습니다.</p>
+          <p class="wg-small">같은 시급·같은 근무시간으로 근로자와 프리랜서를 나란히 계산했습니다. 식대는 빼고 시급만으로 비교했고, 사업주 부담은 고용보험 1.15%, 산재보험 1.0%로 가정했습니다.</p>
           <div class="wg-cmp">
             <div class="wg-cmp__head"><span></span><span>근로자</span><span>3.3%</span></div>
             <div class="wg-cmp__row"><span>세전 월급</span><b id="wg-fr-gross-emp">-</b><b id="wg-fr-gross-free">-</b></div>
@@ -719,20 +719,20 @@ gtag('config', 'G-S43Y756XKE');
     var g100=compute(minW,hp,d,'employee',RATES[String(S.year)],false,0);
     var g90=compute(w90,hp,d,'employee',RATES[String(S.year)],false,0);
     var gap=g100.gross-g90.gross;
-    if(S.q1===null||S.q2===null||S.q3===null){
-      v.className='wg-verdict';
-      v.innerHTML='<b>세 질문에 답하면 감액 가능 여부를 판정합니다.</b><p>청소, 주방보조, 단순 포장, 퀵서비스처럼 고용노동부장관이 고시한 단순노무 직종은 1년 계약이어도 감액할 수 없습니다.</p>';
+    var why=[];
+    if(S.q1===0){why.push('계약 기간이 1년 미만')}
+    if(S.q2===0){why.push('단순노무 직종')}
+    if(S.q3===1){why.push('수습 3개월 경과')}
+    if(why.length){
+      v.className='wg-verdict is-bad';
+      v.innerHTML='<b>수습 90% 감액 불가, 최저임금 100% 지급 필수</b><p>'+why.join(' · ')+'에 해당합니다. '+
+        S.year+'년 기준 100%는 '+won(minW)+', 90%는 '+won(w90)+'입니다. 지금 조건(하루 '+hp+'시간·주 '+d+'일)이면 한 달에 '+won(gap)+'을 덜 받는 셈입니다.</p>';
     }else if(S.q1===1&&S.q2===1&&S.q3===0){
       v.className='wg-verdict is-good';
       v.innerHTML='<b>감액 가능 조건을 갖췄습니다. 단, 수습 시작 후 3개월까지입니다.</b><p>'+S.year+'년 최저임금 '+won(minW)+'의 90%는 '+won(w90)+'입니다. 3개월이 지나면 100%로 돌아가야 하고, 계약서에 수습을 6개월로 적었더라도 4개월째부터는 100%를 받아야 합니다.</p>';
     }else{
-      var why=[];
-      if(S.q1===0){why.push('계약 기간이 1년 미만')}
-      if(S.q2===0){why.push('단순노무 직종')}
-      if(S.q3===1){why.push('수습 3개월 경과')}
-      v.className='wg-verdict is-bad';
-      v.innerHTML='<b>수습 90% 감액 불가, 최저임금 100% 지급 필수</b><p>'+why.join(' · ')+' 중 하나라도 해당하면 감액할 수 없습니다. '+
-        S.year+'년 기준 100%는 '+won(minW)+', 90%는 '+won(w90)+'입니다. 지금 조건(하루 '+hp+'시간·주 '+d+'일)이면 한 달에 '+won(gap)+'을 덜 받는 셈입니다.</p>';
+      v.className='wg-verdict';
+      v.innerHTML='<b>세 질문에 답하면 감액 가능 여부를 판정합니다.</b><p>청소, 주방보조, 단순 포장, 퀵서비스처럼 고용노동부장관이 고시한 단순노무 직종은 1년 계약이어도 감액할 수 없습니다.</p>';
     }
 
     // 역산
