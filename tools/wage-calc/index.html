@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko-KR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="naver-site-verification" content="b44899bd46a739e2739202921e45e7218bc82551" />
+<meta name="robots" content="index,follow">
+<title>최저임금·주휴수당·4대보험 실수령 계산기 – 라이프토픽</title>
+<meta name="description" content="2026년 최저임금 10,320원, 2027년 10,700원. 시급과 근무시간을 넣으면 주휴수당과 4대보험(9.7%) 또는 프리랜서 3.3%를 뺀 세전 월급과 실수령액을 바로 계산합니다.">
+<link rel="canonical" href="https://lifetopicblog.com/tools/wage-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라이프토픽">
+<meta property="og:title" content="최저임금·주휴수당·4대보험 실수령 계산기">
+<meta property="og:description" content="시급과 하루 근무시간, 주 근무일수를 넣으면 주휴수당과 4대보험 공제를 반영한 세전 월급과 실수령액이 바로 나옵니다.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/wage-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://lifetopicblog.com/assets/images/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="라이프토픽 생활 정보">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="최저임금·주휴수당·4대보험 실수령 계산기">
+<meta name="twitter:description" content="시급과 근무시간을 넣으면 주휴수당과 4대보험 공제를 반영한 실수령액이 바로 나옵니다.">
+<meta name="twitter:image" content="https://lifetopicblog.com/assets/images/og-default.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="라이프토픽 RSS" href="../../feed.xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S43Y756XKE"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-S43Y756XKE');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "최저임금·주휴수당·4대보험 실수령 계산기", "url": "https://lifetopicblog.com/tools/wage-calc/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "시급과 하루 근무시간, 주 근무일수를 넣으면 주휴수당과 4대보험 또는 프리랜서 3.3% 원천징수를 반영한 세전 월급과 실수령액을 계산합니다.", "publisher": {"@type": "Organization", "name": "라이프토픽", "url": "https://lifetopicblog.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://lifetopicblog.com/"}, {"@type": "ListItem", "position": 2, "name": "생활정보", "item": "https://lifetopicblog.com/category/%EC%83%9D%ED%99%9C%EC%A0%95%EB%B3%B4/"}, {"@type": "ListItem", "position": 3, "name": "최저임금·주휴수당·4대보험 실수령 계산기", "item": "https://lifetopicblog.com/tools/wage-calc/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027년 최저임금은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "시간급 10,700원입니다. 고용노동부가 2026년 8월 5일 고시했고(고시 제2026-60호), 2027년 1월 1일부터 12월 31일까지 적용됩니다. 주 40시간, 월 209시간으로 환산하면 2,236,300원입니다."}}, {"@type": "Question", "name": "주 15시간만 넘으면 주휴수당이 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "15시간 이상 일했더라도 그 주의 소정근로일을 모두 일해야 주휴수당이 발생합니다. 결근이 있으면 그 주의 주휴수당은 없습니다. 지각이나 조퇴는 개근 판단에서 회사 취업규칙에 따라 달라질 수 있습니다."}}, {"@type": "Question", "name": "4대보험 9.7%는 어떻게 나온 숫자인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 근로자 본인 부담분은 국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%), 고용보험 0.9%를 더한 9.717%입니다. 산재보험은 회사가 전부 부담하므로 급여에서 빠지지 않습니다."}}, {"@type": "Question", "name": "프리랜서 3.3%가 근로자 9.7%보다 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "떼는 돈만 보면 3.3%가 적습니다. 다만 프리랜서는 주휴수당과 퇴직금, 실업급여, 회사가 절반을 내주는 건강보험 혜택이 없습니다. 받는 돈과 혜택을 함께 따져야 합니다."}}, {"@type": "Question", "name": "계산 결과가 급여명세서와 다른 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 근로소득세와 지방소득세를 넣지 않았습니다. 세액은 부양가족 수와 비과세 수당에 따라 달라집니다. 식대 같은 비과세 급여, 두루누리 지원, 국민연금 기준소득월액 상한과 하한도 실제 공제액을 바꿉니다."}}]}</script>
+</head>
+<body class="page">
+<div class="site-header"><div class="inner">
+  <a class="brand" href="../../"><span class="dot"></span>라이프토픽</a>
+  <nav class="site-nav">
+    <a href="../../">전체 글</a>
+    <a href="../../라이프토픽-소개/">소개</a>
+    <a href="../../연락처/">연락처</a>
+    <a href="../../개인정보처리방침/">개인정보처리방침</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <nav class="breadcrumb"><a href="../../">홈</a><span>›</span><a href="../../category/생활정보/">생활정보</a><span>›</span><span>최저임금 실수령 계산기</span></nav>
+  <article class="page">
+    <header class="post-head" style="padding-top:26px">
+      <h1>최저임금·주휴수당·4대보험 실수령 계산기</h1>
+      <div class="meta"><span>최종 수정 2026년 12월 10일</span><span class="dotsep">·</span><span>계산기</span></div>
+    </header>
+    <div class="page-body">
+      <p>시급과 근무 시간만 알면 이번 달에 손에 들어오는 돈을 어림할 수 있습니다. 다만 세전 월급과 통장에 찍히는 금액은 다릅니다. 주 15시간 이상 일하면 주휴수당이 붙고, 근로자라면 4대보험료가 빠지고, 프리랜서라면 3.3%가 원천징수됩니다.</p>
+      <p>아래 계산기에 시급과 하루 근무시간, 주 근무일수를 넣으면 주휴수당과 공제액을 반영한 세전 월급과 실수령액이 바로 나옵니다. 2026년과 2027년 최저임금이 버튼으로 들어가 있고, 요율은 직접 고칠 수 있습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산합니다.</p>
+
+      <div class="lt-tool" id="lt-tool">
+        <div class="lt-tool__head">
+          <strong>내 월급 계산하기</strong>
+          <span class="lt-tool__hint">최저임금 버튼을 누르거나 시급을 직접 넣으세요. 서버로 보내지 않습니다.</span>
+        </div>
+
+        <div class="lt-wage-presets">
+          <button type="button" class="is-on" data-wage="10320">2026년 10,320원</button>
+          <button type="button" data-wage="10700">2027년 10,700원</button>
+        </div>
+
+        <div class="lt-tool__grid">
+          <label>시급(원)
+            <input type="number" id="lt-hourly" value="10320" inputmode="numeric" min="0" step="10">
+          </label>
+          <label>하루 근무시간
+            <input type="number" id="lt-hpd" value="8" inputmode="decimal" min="1" max="24" step="0.5">
+          </label>
+          <label>주 근무일수
+            <select id="lt-days">
+              <option value="1">주 1일</option>
+              <option value="2">주 2일</option>
+              <option value="3">주 3일</option>
+              <option value="4">주 4일</option>
+              <option value="5" selected>주 5일</option>
+              <option value="6">주 6일</option>
+              <option value="7">주 7일</option>
+            </select>
+          </label>
+          <label>고용 형태
+            <select id="lt-mode">
+              <option value="employee" selected>근로자 (4대보험)</option>
+              <option value="freelance">프리랜서 (3.3%)</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="lt-tool__note">
+          <summary>요율 직접 수정 (2026년 기본값)</summary>
+          <div class="lt-rates">
+            <label>국민연금(%)<input type="number" id="lt-r-np" value="4.75" step="0.05" min="0" max="10"></label>
+            <label>건강보험(%)<input type="number" id="lt-r-hi" value="3.595" step="0.005" min="0" max="10"></label>
+            <label>장기요양(건보료 대비 %)<input type="number" id="lt-r-ltc" value="13.14" step="0.01" min="0" max="30"></label>
+            <label>고용보험(%)<input type="number" id="lt-r-ei" value="0.9" step="0.05" min="0" max="5"></label>
+          </div>
+          <div class="lt-wage-presets">
+            <button type="button" data-rate="2026">2026년 요율</button>
+            <button type="button" data-rate="2027">2027년 요율</button>
+          </div>
+          <p>2027년은 국민연금이 5.0%로 오르고 건강보험료율은 7.19%로 동결됐습니다. 장기요양보험료율은 2026년 12월 기준 확정 전이라 2026년 배수를 그대로 두었습니다.</p>
+        </details>
+
+        <div class="lt-tool__out" id="lt-out" role="status" aria-live="polite">
+          <span class="lt-big"><span>예상 실수령액</span><b id="lt-net">-</b><em>월 기준</em></span>
+        </div>
+
+        <table class="lt-tool__table" id="lt-table">
+          <tbody>
+            <tr><th scope="row">주 소정근로시간</th><td id="lt-weekly">-</td></tr>
+            <tr><th scope="row">주휴수당 (월 환산)</th><td id="lt-holiday">-</td></tr>
+            <tr><th scope="row">예상 월급 (세전)</th><td id="lt-gross">-</td></tr>
+            <tr><th scope="row">공제액</th><td id="lt-ded">-</td></tr>
+            <tr><th scope="row">예상 실수령액</th><td id="lt-net2">-</td></tr>
+          </tbody>
+        </table>
+
+        <p class="lt-tool__hint" id="lt-msg"></p>
+
+        <details class="lt-tool__note">
+          <summary>공제 내역과 계산 기준</summary>
+          <table class="lt-tool__table" id="lt-detail">
+            <tbody>
+              <tr><th scope="row">국민연금</th><td id="lt-d-np">-</td></tr>
+              <tr><th scope="row">건강보험</th><td id="lt-d-hi">-</td></tr>
+              <tr><th scope="row">장기요양보험</th><td id="lt-d-ltc">-</td></tr>
+              <tr><th scope="row">고용보험</th><td id="lt-d-ei">-</td></tr>
+            </tbody>
+          </table>
+          <p>월 환산은 1주 평균 4.345주를 곱합니다. 주 40시간 근무는 고용노동부가 쓰는 월 209시간(주휴 8시간 포함)을 그대로 적용합니다. 각 보험료는 10원 미만을 버립니다. 근로소득세와 지방소득세는 넣지 않았습니다.</p>
+        </details>
+      </div>
+
+      <h2>2027년 최저임금은 10,700원</h2>
+      <p>고용노동부는 2026년 8월 5일 2027년 적용 최저임금을 시간급 10,700원으로 고시했습니다. 고용노동부고시 제2026-60호이고, 2026년 10,320원보다 380원(3.7%) 오른 금액입니다. 2027년 1월 1일부터 12월 31일까지 모든 사업장에 사업 종류 구분 없이 똑같이 적용됩니다.</p>
+      <table>
+        <thead>
+          <tr><th>연도</th><th>시간급</th><th>일급(8시간)</th><th>월급(209시간)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026년</td><td>10,320원</td><td>82,560원</td><td>2,156,880원</td></tr>
+          <tr><td>2027년</td><td>10,700원</td><td>85,600원</td><td>2,236,300원</td></tr>
+        </tbody>
+      </table>
+      <p>월급 209시간은 주 40시간 근무에 주휴 8시간을 더한 48시간에 1년 평균 주 수를 곱해 나온 값입니다. 주 40시간보다 적게 일하면 근무시간에 따라 월급이 줄어듭니다.</p>
+
+      <h2>주휴수당은 주 15시간이 기준</h2>
+      <p>주휴수당은 한 주에 15시간 이상 일하고 그 주의 소정근로일을 모두 일한 근로자에게 하루치 임금을 더 주는 제도입니다. 근로기준법 제55조와 같은 법 시행령 제30조에 있습니다. 15시간을 채우지 못하면 주휴수당이 없습니다.</p>
+      <p>금액은 시급에 주휴시간을 곱해 구합니다. 주휴시간은 1주 소정근로시간을 40으로 나눈 값에 8을 곱하고, 40시간을 넘으면 8시간으로 맞춥니다. 주 20시간 일하면 4시간, 주 30시간이면 6시간, 주 40시간이면 8시간입니다. 주 5일 하루 8시간 일하는 사람이 2026년 최저임금을 받으면 주휴수당만 월 35만 원 안팎이 됩니다.</p>
+      <p>결근이 있으면 그 주의 주휴수당은 나오지 않습니다. 지각과 조퇴를 개근 위반으로 볼지는 회사 취업규칙과 판례에 따라 갈리므로, 급여명세서에서 주휴수당이 빠졌다면 그 주 근무 기록을 먼저 확인하는 편이 좋습니다.</p>
+
+      <h2>4대보험은 월급의 9.7% 정도</h2>
+      <p>2026년 기준으로 근로자 본인이 급여에서 떼는 4대보험료는 월급의 9.717%입니다. 국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%), 고용보험 0.9%를 더한 값입니다. 산재보험은 회사가 전부 내므로 급여에서는 빠지지 않습니다.</p>
+      <table>
+        <thead>
+          <tr><th>보험</th><th>총 요율</th><th>근로자</th><th>사업주</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>국민연금</td><td>9.5%</td><td>4.75%</td><td>4.75%</td></tr>
+          <tr><td>건강보험</td><td>7.19%</td><td>3.595%</td><td>3.595%</td></tr>
+          <tr><td>장기요양보험</td><td>건보료의 13.14%</td><td>건보료의 13.14%</td><td>건보료의 13.14%</td></tr>
+          <tr><td>고용보험(실업급여)</td><td>1.8%</td><td>0.9%</td><td>0.9%</td></tr>
+        </tbody>
+      </table>
+      <p>2027년에는 국민연금이 5.0%로 오릅니다. 2025년 연금개혁 때 법에 연도별로 적어 둔 값이라 확정된 일정이고, 2033년 6.5%까지 매년 0.25%포인트씩 오릅니다. 건강보험료율은 7.19%로 동결됐습니다. 장기요양보험료율은 2026년 12월 10일 기준 아직 확정되지 않아, 계산기의 2027년 설정에는 2026년 배수(13.14%)를 넣어 두었습니다.</p>
+
+      <h2>근로자와 프리랜서는 남는 돈이 다릅니다</h2>
+      <p>같은 시급이라도 근로자와 프리랜서는 통장에 찍히는 금액이 다릅니다. 프리랜서는 근로자가 아니어서 주휴수당이 없고, 4대보험 대신 사업소득 3%와 지방소득세 0.3%를 합친 3.3%를 원천징수합니다.</p>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>근로자</th><th>프리랜서</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>세전 월급</td><td>2,156,880원</td><td>1,793,710원</td></tr>
+          <tr><td>주휴수당(월)</td><td>359,480원</td><td>없음</td></tr>
+          <tr><td>공제액</td><td>209,570원</td><td>59,190원</td></tr>
+          <tr><td>실수령액</td><td>1,947,310원</td><td>1,734,520원</td></tr>
+        </tbody>
+      </table>
+      <p>시급 10,320원에 하루 8시간, 주 5일 일하는 조건입니다. 떼는 돈만 보면 프리랜서가 15만 원쯤 적게 빠지지만, 근로자는 주휴수당과 퇴직금, 실업급여, 회사가 절반을 부담하는 건강보험을 함께 받습니다. 어느 쪽이 유리한지는 받는 돈과 혜택을 같이 놓고 따져야 합니다.</p>
+
+      <h2>명세서 금액과 다른 이유</h2>
+      <p>이 계산기에 넣지 않은 것이 하나 있습니다. 근로소득세와 지방소득세입니다. 세액은 부양가족 수와 비과세 수당에 따라 달라져서 간이세액표를 그대로 옮기지 않았습니다. 월급이 최저임금 수준이면 소득세는 몇천 원에서 몇만 원 수준이지만, 연봉이 높아지면 차이가 커집니다.</p>
+      <p>국민연금은 기준소득월액의 상한과 하한이 있습니다. 2026년 7월부터 2027년 6월까지 하한 41만 원, 상한 659만 원이고, 계산기도 이 범위를 적용했습니다. 그래서 아주 적게 일하는 달에도 국민연금은 41만 원의 4.75%인 19,475원이 기준이 됩니다. 다만 주 15시간 미만인 초단시간 근로자는 국민연금과 건강보험 가입 대상이 아니어서, 계산기에서 이 경우 공제액을 0원으로 처리했습니다. 3개월 이상 계속 일하면 가입 대상이 될 수 있습니다.</p>
+      <p>식대처럼 비과세인 수당을 받거나, 두루누리 사회보험료 지원을 받는 사업장이거나, 고용보험료를 내지 않는 65세 이후 새로 고용된 경우에는 실제 공제액이 또 달라집니다. 정확한 금액은 급여명세서와 사업장의 4대보험 고지 내역을 기준으로 보세요.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <p>2027년 최저임금은 얼마인가요?<br />시간급 10,700원입니다. 2026년 8월 5일 고시됐고 고시 제2026-60호이며, 2027년 1월 1일부터 12월 31일까지 적용됩니다. 월 209시간으로 환산하면 2,236,300원입니다.</p>
+      <p>주 15시간만 넘으면 주휴수당이 나오나요?<br />15시간 이상 일했더라도 그 주의 소정근로일을 모두 일해야 주휴수당이 발생합니다. 결근이 있으면 그 주의 주휴수당은 없습니다.</p>
+      <p>4대보험 9.7%는 어떻게 나온 숫자인가요?<br />국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%), 고용보험 0.9%를 더한 9.717%입니다. 산재보험은 회사가 전부 냅니다.</p>
+      <p>프리랜서 3.3%가 근로자 9.7%보다 유리한가요?<br />떼는 돈만 보면 3.3%가 적습니다. 다만 프리랜서는 주휴수당과 퇴직금, 실업급여, 회사가 절반을 내주는 건강보험 혜택이 없습니다.</p>
+      <p>계산 결과가 급여명세서와 다른 이유는 무엇인가요?<br />이 계산기는 근로소득세와 지방소득세를 넣지 않았습니다. 비과세 수당, 두루누리 지원, 국민연금 상한과 하한도 실제 공제액을 바꿉니다.</p>
+
+      <p>고속도로 통행료처럼 다른 생활 계산이 필요하면 <a href="../highway-toll-calc/">미납 통행료 부가통행료 10배 계산기</a>를 보세요. 일한 만큼 받는 돈에 대해서는 <a href="../../2026/12/07/연차-남았으면-소멸-전에-수당부터-확인할-서면-절차와-계산/">연차 수당 계산과 소멸 대응</a>, 건강보험료가 오를 때는 <a href="../../2026/11/20/2026-건강보험-피부양자-자격-조건과-탈락-방지-전략-소/">건강보험 피부양자 자격 조건</a>이 도움이 됩니다.</p>
+
+      <p>공식 출처: <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener nofollow">고용노동부 2027년도 적용 최저임금 시간급 10,700원</a>, <a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener nofollow">최저임금위원회</a>, <a href="https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do" target="_blank" rel="noopener nofollow">4대사회보험 정보연계센터 모의계산</a>, <a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" target="_blank" rel="noopener nofollow">국민건강보험공단 2026년도 보험료율 안내</a></p>
+    </div>
+  </article>
+  <section class="related"><h2>함께 보면 좋은 글</h2><ul class="post-list">
+    <li>
+      <div class="entry">
+        <h3 class="entry-title"><a href="../../2026/12/07/연차-남았으면-소멸-전에-수당부터-확인할-서면-절차와-계산/">연차 남았으면 소멸 전에 수당부터 확인할 서면 절차와 계산</a></h3>
+        <p class="entry-sum">연차휴가를 다 쓰지 못하면 미사용 수당으로 받을 수 있습니다. 청구 절차와 계산 기준을 정리했습니다.</p>
+        <div class="entry-meta"><a class="chip" href="../../category/생활정보/">생활정보</a><time datetime="2026-12-07">2026년 12월 7일</time></div>
+      </div>
+    </li>
+    <li>
+      <div class="entry">
+        <h3 class="entry-title"><a href="../../2026/11/16/2026-국민취업지원제도-1유형-조건과-구직촉진수당-신청/">2026 국민취업지원제도 1유형 조건과 구직촉진수당, 신청 방법 정리</a></h3>
+        <p class="entry-sum">구직촉진수당은 월 60만 원, 최대 6개월입니다. 부양가족이 있으면 1명당 월 10만 원이 더해집니다.</p>
+        <div class="entry-meta"><a class="chip" href="../../category/economy-tax/">경제·세무</a><time datetime="2026-11-16">2026년 11월 16일</time></div>
+      </div>
+    </li>
+  </ul></section>
+</main>
+<footer class="site-footer"><div class="inner">
+  <div class="brand"><span class="dot"></span>라이프토픽</div>
+  <p>생활·경제·문화 알짜 정보 매거진</p>
+  <p>일상에 필요한 정보를, 더 쉽게 이해할 수 있도록.</p>
+  <div class="foot-links">
+    <a href="../../">전체 글</a>
+    <a href="../../라이프토픽-소개/">소개</a>
+    <a href="../../연락처/">연락처</a>
+    <a href="../../개인정보처리방침/">개인정보처리방침</a>
+    <a href="../../feed.xml">RSS</a>
+  </div>
+  <p class="copy">&copy; 라이프토픽 · LifeTopic</p>
+</div></footer>
+
+<style>
+.lt-tool{border:1px solid #dbe4ef;border-radius:14px;padding:18px 18px 14px;margin:26px 0;background:#f8fbff;font-size:16px;line-height:1.6}
+.lt-tool__head{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.lt-tool__hint{color:#5b6b7c;font-size:14px;margin:8px 0 0}
+.lt-tool__grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.lt-tool__grid{grid-template-columns:1fr}}
+.lt-tool label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#41566e}
+.lt-tool input,.lt-tool select{font:inherit;padding:10px 12px;border:1px solid #c7d5e5;border-radius:10px;background:#fff;width:100%}
+.lt-wage-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.lt-wage-presets button{font:inherit;font-size:14px;padding:7px 11px;border-radius:999px;border:1px solid #c7d5e5;background:#fff;color:#41566e;cursor:pointer}
+.lt-wage-presets button.is-on{background:#1d3f63;border-color:#1d3f63;color:#fff}
+.lt-rates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media (max-width:520px){.lt-rates{grid-template-columns:1fr}}
+.lt-tool__out{margin-top:14px;padding:14px;border-radius:12px;background:#fff;border:1px solid #c7d5e5}
+.lt-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:14px;color:#41566e}
+.lt-big b{font-size:26px;color:#1d3f63;letter-spacing:-.5px}
+.lt-big em{font-style:normal;font-size:13px;color:#7a8798}
+.lt-tool__table{width:100%;margin-top:12px;border-collapse:collapse;font-size:15px}
+.lt-tool__table th,.lt-tool__table td{padding:8px 10px;border-bottom:1px solid #e6e9ee;text-align:left}
+.lt-tool__table thead th{background:#eef4fb;color:#41566e;font-size:14px}
+.lt-tool__table tr:last-child th,.lt-tool__table tr:last-child td{border-bottom:0}
+.lt-tool__table td{font-weight:700;color:#1d3f63}
+.lt-tool__note{margin-top:12px;font-size:14px;color:#5b6b7c}
+.lt-tool__note summary{cursor:pointer;color:#41566e}
+</style>
+<script>
+(function(){
+  var hourly=document.getElementById('lt-hourly'),
+      hpd=document.getElementById('lt-hpd'),
+      days=document.getElementById('lt-days'),
+      mode=document.getElementById('lt-mode'),
+      rNp=document.getElementById('lt-r-np'), rHi=document.getElementById('lt-r-hi'),
+      rLtc=document.getElementById('lt-r-ltc'), rEi=document.getElementById('lt-r-ei'),
+      net1=document.getElementById('lt-net'), net2=document.getElementById('lt-net2'),
+      weeklyCell=document.getElementById('lt-weekly'), holidayCell=document.getElementById('lt-holiday'),
+      grossCell=document.getElementById('lt-gross'), dedCell=document.getElementById('lt-ded'),
+      msg=document.getElementById('lt-msg'),
+      dNp=document.getElementById('lt-d-np'), dHi=document.getElementById('lt-d-hi'),
+      dLtc=document.getElementById('lt-d-ltc'), dEi=document.getElementById('lt-d-ei');
+  var RATES={'2026':[4.75,3.595,13.14,0.9],'2027':[5.0,3.595,13.14,0.9]};
+  var mf=365/7/12;
+
+  function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+  function floor10(n){return Math.floor(n/10)*10}
+
+  function render(){
+    var h=parseFloat(hourly.value)||0, hp=parseFloat(hpd.value)||0, d=parseInt(days.value,10)||0;
+    var emp=mode.value==='employee';
+    var weekly=hp*d;
+    var holidayH=(emp&&weekly>=15)?Math.min(weekly/40*8,8):0;
+    var weekTotal=weekly+holidayH;
+    var factor=(weekTotal===48)?209/48:mf;
+    var monthHours=weekTotal*factor;
+    var gross=floor10(monthHours*h);
+    var holidayMonth=floor10(holidayH*factor*h);
+
+    var np=0,hi=0,ltc=0,ei=0,ded=0,note='';
+    if(gross<=0||weekly<=0){
+      net1.textContent='-';net2.textContent='-';
+      weeklyCell.textContent='-';holidayCell.textContent='-';
+      grossCell.textContent='-';dedCell.textContent='-';
+      dNp.textContent='-';dHi.textContent='-';dLtc.textContent='-';dEi.textContent='-';
+      msg.textContent='';
+      return;
+    }
+
+    if(emp){
+      if(weekly<15){
+        note='주 15시간 미만이라 주휴수당이 없고, 국민연금·건강보험 가입 대상도 아니어서 공제 0원으로 계산했습니다. 3개월 이상 계속 일하면 가입 대상이 될 수 있습니다.';
+      }else{
+        var base=Math.min(Math.max(gross,410000),6590000);
+        np=floor10(base*(parseFloat(rNp.value)||0)/100);
+        hi=floor10(gross*(parseFloat(rHi.value)||0)/100);
+        ltc=floor10(hi*(parseFloat(rLtc.value)||0)/100);
+        ei=floor10(gross*(parseFloat(rEi.value)||0)/100);
+        ded=np+hi+ltc+ei;
+      }
+    }else{
+      ded=floor10(gross*3.3/100);
+      note='프리랜서는 주휴수당이 없고, 4대보험 대신 3.3%를 원천징수합니다.';
+    }
+
+    var net=gross-ded;
+    net1.textContent=won(net);
+    net2.textContent=won(net);
+    weeklyCell.textContent=weekly.toFixed(1).replace(/\.0$/,'')+'시간'+(holidayH?' (주휴 '+holidayH.toFixed(1).replace(/\.0$/,'')+'시간 포함)':'');
+    holidayCell.textContent=emp?(holidayH?won(holidayMonth):'없음 (주 15시간 미만)'):'없음 (근로자 아님)';
+    grossCell.textContent=won(gross)+' ('+monthHours.toFixed(1)+'시간)';
+    dedCell.textContent=won(ded)+(emp&&weekly>=15?' (월급의 '+(ded/gross*100).toFixed(2)+'%)':'');
+    dNp.textContent=won(np);dHi.textContent=won(hi);dLtc.textContent=won(ltc);dEi.textContent=won(ei);
+    msg.textContent=note;
+  }
+
+  document.querySelectorAll('[data-wage]').forEach(function(b){
+    b.addEventListener('click',function(){
+      hourly.value=b.getAttribute('data-wage');
+      document.querySelectorAll('[data-wage]').forEach(function(x){x.classList.remove('is-on')});
+      b.classList.add('is-on');
+      render();
+    });
+  });
+  document.querySelectorAll('[data-rate]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var r=RATES[b.getAttribute('data-rate')];
+      rNp.value=r[0];rHi.value=r[1];rLtc.value=r[2];rEi.value=r[3];
+      render();
+    });
+  });
+
+  [hourly,hpd,days,mode,rNp,rHi,rLtc,rEi].forEach(function(el){
+    el.addEventListener('input',render);
+    el.addEventListener('change',render);
+  });
+
+  render();
+  [hourly,hpd,days,mode].forEach(function(el){
+    el.addEventListener('change',function(){
+      if(window.gtag)window.gtag('event','tool_calc',{tool:'wage',hourly:parseFloat(hourly.value)||0,hours:parseFloat(hpd.value)||0,days:parseInt(days.value,10)||0,mode:mode.value});
+    });
+  });
+})();
+</script>
+</body>
+</html>
