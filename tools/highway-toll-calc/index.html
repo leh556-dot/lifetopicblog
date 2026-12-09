@@ -244,7 +244,7 @@ gtag('config', 'G-S43Y756XKE');
     var msg='';
     if(days>0){msg='기한까지 <b>'+days+'일</b> 남았습니다. 지금 내면 '+fmt(amt)+'이고, 기한을 넘기면 '+fmt(total)+'까지 늘어납니다.'}
     else if(days===0){msg='오늘까지입니다. 오늘 내면 '+fmt(amt)+'이고, 넘기면 '+fmt(total)+'까지 늘어납니다.'}
-    else {msg='기한이 <b>'+(-days)+'일</b> 지났습니다. 부가통행료 '+fmt(extra)+'가 더해져 '+fmt(total)+'까지 안내될 수 있습니다.'}
+    else {msg='기한이 <b>'+(-days)+'일</b> 지났습니다. 부가통행료 '+fmt(extra)+'이 더해져 '+fmt(total)+'까지 안내될 수 있습니다.'}
     out.innerHTML=msg;
     inCell.textContent=fmt(amt);
     overCell.textContent=fmt(extra)+' + '+fmt(amt)+' = '+fmt(total);
