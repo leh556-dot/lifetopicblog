@@ -192,7 +192,7 @@ gtag('config', 'G-S43Y756XKE');
 
         <div class="wg-card">
           <h3>3.3% 계약, 근로자보다 얼마나 차이 날까</h3>
-          <p class="wg-small">같은 시급·같은 근무시간으로 근로자와 프리랜서를 나란히 계산했습니다. 사업주 부담은 고용보험 1.15%, 산재보험 1.0%로 가정했습니다.</p>
+          <p class="wg-small">같은 시급·같은 근무시간으로 근로자와 프리랜서를 나란히 계산했습니다. 위에서 켠 식대는 빼고 시급만으로 비교했고, 사업주 부담은 고용보험 1.15%, 산재보험 1.0%로 가정했습니다.</p>
           <div class="wg-cmp">
             <div class="wg-cmp__head"><span></span><span>근로자</span><span>3.3%</span></div>
             <div class="wg-cmp__row"><span>세전 월급</span><b id="wg-fr-gross-emp">-</b><b id="wg-fr-gross-free">-</b></div>
@@ -211,7 +211,7 @@ gtag('config', 'G-S43Y756XKE');
 
         <div class="wg-card">
           <h3>수습 90%, 내 경우에 해당할까</h3>
-          <p class="wg-small">최저임금법 제5조 제2항과 시행령 제3조는 두 조건을 모두 갖춘 사람에게만 10% 감액을 허용합니다. 수습을 시작한 날부터 3개월까지만 됩니다.</p>
+          <p class="wg-small">최저임금법 제5조 제2항과 시행령 제3조는 1년 이상 계약, 단순노무 아님, 수습 3개월 이내를 모두 갖춘 사람에게만 10% 감액을 허용합니다.</p>
           <div class="wg-q">
             <p>1년 이상 기간을 정한 근로계약인가요?</p>
             <div class="wg-yn" role="group" aria-label="1년 이상 계약 여부" data-q="q1">
@@ -678,7 +678,9 @@ gtag('config', 'G-S43Y756XKE');
     var dn=n.net-c.net, dg=n.gross-c.gross;
     el('wg-cmp-diff').innerHTML='한 달 <b>+'+Math.round(dn).toLocaleString('ko-KR')+'원</b> · 1년 <b>+'+Math.round(dn*12).toLocaleString('ko-KR')+'원</b>';
     el('wg-cmp-why').textContent=dg>0
-      ? '세전은 '+won(dg)+' 늘지만, 2027년 국민연금 요율이 '+RATES['2026'].np+'%에서 '+RATES['2027'].np+'%로 올라 공제가 '+won(n.ded-c.ded)+' 더 빠집니다. 그래서 실수령 증가폭이 세전보다 작습니다.'
+      ? (S.mode==='employee'
+        ? '세전은 '+won(dg)+' 늘지만, 2027년 국민연금 요율이 '+RATES['2026'].np+'%에서 '+RATES['2027'].np+'%로 올라 공제가 '+won(n.ded-c.ded)+' 더 빠집니다. 그래서 실수령 증가폭이 세전보다 작습니다.'
+        : '3.3% 원천징수는 요율이 그대로지만 떼는 기준 금액이 커져 공제가 '+won(n.ded-c.ded)+' 늘어납니다. 실수령은 세전 인상분보다 '+won(dg-(n.net-c.net))+' 적게 오릅니다.')
       : '근무시간이 0이거나 시급이 비어 있으면 비교할 수 없습니다.';
 
     // 근로자 vs 3.3%
@@ -700,7 +702,7 @@ gtag('config', 'G-S43Y756XKE');
     el('wg-fr-cash').textContent=(cash>=0?'+':'')+cash.toLocaleString('ko-KR')+'원';
     el('wg-fr-burden').textContent=won(burden);
     el('wg-fr-sever').textContent=won(sever);
-    el('wg-fr-total').textContent='근로자 쪽이 '+won(cash+burden+sever);
+    el('wg-fr-total').textContent='근로자 쪽이 '+won(Math.round((cash+burden+sever)/10)*10);
 
     // 수습 판정
     var v=el('wg-verdict'),w90=Math.round(minW*0.9);
@@ -736,7 +738,7 @@ gtag('config', 'G-S43Y756XKE');
       }
       var implied=found>0?found:(lo+hi)/2;
       var gapMin=implied-MIN[S.year];
-      out.innerHTML='<p>역산 시급 <b>'+Math.round(implied/10)*10+'원</b></p>'+
+      out.innerHTML='<p>역산 시급 <b>'+won(Math.round(implied/10)*10)+'</b></p>'+
         '<em>'+(gapMin>=0
           ? '<span class="is-ok">'+S.year+'년 최저임금 '+won(MIN[S.year])+'보다 '+won(gapMin)+' 높습니다.</span>'
           : '<span class="is-bad">'+S.year+'년 최저임금 '+won(MIN[S.year])+'보다 '+won(-gapMin)+' 낮습니다. 주휴수당 누락과 공제 항목을 확인하세요.</span>')+
