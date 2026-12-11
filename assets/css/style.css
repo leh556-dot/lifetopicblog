@@ -219,3 +219,7 @@ img{max-width:100%;height:auto}
 .author-intro img{border-radius:18px;flex:none}
 .author-intro p{margin:0 0 10px;font-size:16px;line-height:1.75;color:var(--ink-soft)}
 .post-dates + .post-body{margin-top:0}
+
+/* 허브 목록은 제목이 링크라 밑줄을 빼고 hover에서만 보여 준다 */
+.hub-list .h a,.hub-grid a,.facts a{text-decoration:none}
+.hub-list .h a:hover,.hub-grid a:hover,.facts a:hover{text-decoration:underline}
