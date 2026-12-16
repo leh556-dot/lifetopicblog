@@ -1,0 +1,67 @@
+<style>
+.bgpost{color:#222;font-size:17px;line-height:1.85;text-align:left}
+.bgpost h2{font-size:24px;margin:32px 0 12px}
+.bgpost h2.faq{font-size:22px}
+.bgpost p.kbox,.bgpost p.todo{background:#ecfeff;border-left:5px solid #0891b2;border-radius:8px;padding:16px 18px}
+.bgpost p.todo{margin:28px 0}
+.bgpost table{border-collapse:collapse;font-size:15px;margin:20px 0;width:100%}
+.bgpost th{background:#0891b2;border:1px solid #d1d5db;color:#fff;padding:10px;text-align:left}
+.bgpost p.q{margin:16px 0 2px}
+.bgpost p.a{margin:0 0 16px}
+.bgpost td{border:1px solid #d1d5db;padding:10px;text-align:left}
+.bgpost p.cap{color:#666;font-size:14px;margin:6px 0 24px;text-align:center}
+.bgpost p.src{background:#f9fafb;border-radius:8px;color:#555;font-size:14px;padding:14px}
+.bgpost p.rel{font-size:15px;margin:14px 0}
+.bgpost p.tags{color:#0891b2;font-size:15px}
+</style>
+<div class="bgpost">
+<p class="kbox"><strong style="font-size: 19px;">핵심 요약</strong><br />리볼빙은 결제일에 일부만 내고 나머지를 다음 달로 넘기는 방식이에요. 넘긴 금액에는 수수료가 붙어요. 결제비율이 10퍼센트면 이번 달 청구액의 10퍼센트만 내고 90퍼센트를 넘기는 구조예요.</p>
+<p><img src="https://lifetopicblog.com/assets/images/bg-03-table.png" alt="결제비율 10, 20, 30, 100퍼센트일 때 이번 달 결제금액과 넘어가는 금액을 정리한 표" style="max-width:100%;height:auto" /></p>
+<p class="cap">표. 결제비율별 이월 금액</p>
+<p>원금이 줄지 않아 다음 달 청구액이 다시 커질 수 있어요. 결제비율과 수수료율 두 숫자만 확인해도 얼마나 새는지 계산이 돼요. 카드사 평균 수수료율은 2026년 5월 말 기준 15.1에서 18.3퍼센트였어요.</p>
+<h2>1. 리볼빙은 어떻게 돌아가나요</h2>
+<p>카드사와 약정한 결제비율만큼만 내면 나머지가 이월돼요. 약정 결제비율은 10퍼센트에서 100퍼센트 사이에서 10퍼센트 단위로 고를 수 있어요. 카드사가 정한 최소결제비율은 개인 신용평점에 따라 10에서 30퍼센트로 달라요. 10퍼센트로 두면 갚는 속도가 매우 느려요.</p>
+<p>이월된 금액에는 수수료율이 적용돼요. 카드사와 약정에 따라 연 4.9퍼센트부터 19.9퍼센트까지 차이가 있어요. 할부 수수료와는 별개로 붙어요. 할부로 산 물건과 리볼빙으로 넘긴 금액이 함께 있으면 두 가지 수수료가 같이 나가요.</p>
+<p>리볼빙은 일시불로 쓴 금액에만 적용돼요. 할부나 카드론, 연회비는 여기에 들어가지 않아요. 청구 금액이 5만원보다 적으면 결제비율과 상관없이 전액 청구되는 카드사도 있어요.</p>
+<h2>2. 100만원을 10퍼센트로 돌리면</h2>
+<p>이번 달 카드값 100만원을 결제비율 10퍼센트로 결제하면 10만원을 내고 90만원이 넘어가요. 다음 달에는 이 90만원에 이번 달 사용액이 더해져 다시 청구돼요.</p>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;line-height:1.55"><thead><tr><th scope="col" style="border:1px solid #d1d5db;background:#0891b2;color:#fff;padding:10px;text-align:left">결제비율</th><th scope="col" style="border:1px solid #d1d5db;background:#0891b2;color:#fff;padding:10px;text-align:left">이번 달 결제</th><th scope="col" style="border:1px solid #d1d5db;background:#0891b2;color:#fff;padding:10px;text-align:left">넘어가는 금액</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:10px;text-align:left">10퍼센트</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">10만원</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">90만원</td></tr><tr><td style="border:1px solid #d1d5db;padding:10px;text-align:left">20퍼센트</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">20만원</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">80만원</td></tr><tr><td style="border:1px solid #d1d5db;padding:10px;text-align:left">30퍼센트</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">30만원</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">70만원</td></tr><tr><td style="border:1px solid #d1d5db;padding:10px;text-align:left">100퍼센트</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">100만원</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">0원</td></tr></tbody></table>
+<p>넘어간 금액에 연 15퍼센트 수수료가 붙으면 90만원에 한 달 30일 기준으로 1만 1,100원 정도가 붙어요. 수수료는 이월 금액에 수수료율과 이용일수를 곱해 365로 나눠 계산해요. 금액만 보면 작아 보이지만, 새로 쓴 금액까지 계속 쌓이면 원금이 줄지 않아요.</p>
+<h2>3. 원금이 줄지 않는 이유</h2>
+<p>이번 달 사용액이 계속 더해지기 때문이에요. 10퍼센트만 내면 갚는 돈보다 새로 쓰는 돈이 많아져 잔액이 유지되거나 늘어나요. 카드 사용을 줄이지 않으면 몇 달을 내도 빚이 그대로예요.</p>
+<p>금융감독원은 결제비율 30퍼센트로 매달 300만원을 쓰는 경우 이월 잔액이 210만원, 357만원, 460만원으로 불어난 사례를 안내했어요. 결제비율이 30퍼센트여도 석 달이면 잔액이 두 배가 넘어요. 10퍼센트라면 더 빠르게 늘어요.</p>
+<p>결제일 전에 잔액과 결제 예정 금액을 확인하세요. 카드사 앱에서 리볼빙 잔액과 이번 달 수수료를 볼 수 있어요. 수수료만 따로 표시되는 화면을 찾아보세요.</p>
+<h2>4. 결제비율을 올리는 방법</h2>
+<p>카드사 앱이나 고객센터에서 결제비율을 바꿀 수 있어요. 100퍼센트로 올리면 그 달 청구액을 전부 내고 이월이 끝나요. 당장 어렵다면 30에서 50퍼센트로 올려 원금이 줄어드는 구조를 만드세요.</p>
+<p>결제비율 변경은 결제일 전날까지 신청해야 다음 결제일에 반영돼요. 카드사에 따라 신청 가능한 시간이 정해져 있으니 앱에서 확인하세요. 바꾼 뒤 다음 달 청구서에서 이월 잔액이 줄었는지 확인하면 돼요.</p>
+<h2>5. 일시적으로 어려울 때 다른 방법</h2>
+<p>카드론이나 현금서비스로 리볼빙을 갚는 방식은 수수료가 더 붙을 수 있어요. 한 곳의 빚을 다른 곳으로 옮기는 것이라 근본 해결이 안 돼요. 금리가 낮은지부터 비교하세요.</p>
+<p>여러 카드에 리볼빙이 있다면 금리가 높은 것부터 정리하는 게 유리해요. 상환이 어려우면 신용회복위원회 상담을 먼저 받아요. 채무 조정은 늦게 시작할수록 선택지가 줄어요.</p>
+<h2>6. 신용점수에 미치는 영향</h2>
+<p>리볼빙을 신청했다는 사실만으로 신용점수가 곧바로 크게 떨어지는 것은 아니에요. 다만 금융감독원은 리볼빙을 오래 쓰면 신용등급에 부정적인 영향을 줄 수 있다고 안내해요. 다음 달로 넘어간 금액이 있으면 개인신용평점이 낮아질 수 있다고 약관에 적은 카드사도 있어요.</p>
+<p>카드 대금을 연체하면 점수는 더 빠르게 내려가요. 결제비율을 낮게 두고 오래 쓰면 부채 잔액이 남아 한도가 줄어들 수 있어요. 카드 한도를 다 쓰고 리볼빙까지 겹치면 추가 대출이 어려워져요.</p>
+<p>가입한 줄 모르고 리볼빙을 쓰는 경우도 있어요. 금융감독원은 카드사 콜센터나 앱, 이용대금명세서에서 가입 여부를 확인하고 쓰지 않을 생각이면 해지하라고 안내해요.</p>
+<h2>7. 다음 달 청구액을 직접 계산해 보기</h2>
+<p>이번 달 넘어간 90만원과 다음 달 새로 쓴 금액 40만원이 더해지면 청구 기준 금액은 130만원이에요. 여기에 다시 결제비율 10퍼센트를 적용하면 13만원만 내고 117만원이 이월돼요. 두 달 만에 잔액이 27만원 늘어난 셈이에요.</p>
+<p>수수료까지 더하면 체감이 더 커져요. 이월 잔액에 수수료가 붙고, 다음 달에도 같은 방식이 반복돼요. 계산해 보면 결제비율을 30퍼센트로 올리는 것만으로 잔액이 줄어드는 흐름으로 바뀌어요.</p>
+<h2>8. 자동이체와 겹치지 않게</h2>
+<p>결제일에는 카드 대금, 통신비, 보험료가 함께 빠져나가는 경우가 많아요. 잔고가 부족하면 카드 대금이 밀리고 연체로 잡혀요. 결제일 하루 전에 잔고를 확인하세요.</p>
+<p>결제일을 바꿀 수 있으면 급여일 뒤로 옮겨요. 카드사에 따라 결제일 변경이 가능하고, 바꾸면 다음 달부터 적용돼요. 결제일을 바꾸면 이번 달 청구일이 당겨지거나 밀릴 수 있으니 안내를 확인하세요.</p>
+<p><img src="https://lifetopicblog.com/assets/images/bg-03-card.png" alt="카드사 앱에서 리볼빙 잔액과 수수료를 확인하는 네 가지 순서를 담은 카드" style="max-width:100%;height:auto" /></p>
+<p class="cap">그림. 오늘 확인할 네 가지</p>
+<h2 class="faq">자주 묻는 질문</h2>
+<p class="q">Q. 리볼빙을 끄면 어떻게 되나요?</p>
+<p class="a">A. 다음 결제일에 청구액 전액이 빠져나가요. 잔액을 미리 확인하세요.</p>
+<p class="q">Q. 수수료율은 어디서 보나요?</p>
+<p class="a">A. 카드사 앱의 리볼빙 안내와 약관에 표시돼요. 약정 당시 비율과 지금 비율이 다를 수 있어요.</p>
+<p class="q">Q. 할부와 리볼빙이 같이 있으면요?</p>
+<p class="a">A. 각각 수수료가 붙어요. 할부를 먼저 정리하는 게 나을 수 있어요.</p>
+<p class="q">Q. 한 번만 쓰면 괜찮나요?</p>
+<p class="a">A. 한 번 써도 잔액이 남으면 다음 달에 다시 이월돼요. 100퍼센트로 돌려 끝내세요.</p>
+<p class="q">Q. 리볼빙 잔액을 알 수 있나요?</p>
+<p class="a">A. 카드사 앱의 결제 예정 화면에서 확인할 수 있어요. 문자 안내도 신청할 수 있어요.</p>
+<p class="todo"><strong style="font-size: 17px;">오늘 할 일</strong><br />오늘 카드사 앱에서 리볼빙 잔액과 이번 달 수수료를 확인하고, 결제비율을 올릴 수 있는지 계산해 보세요.</p>
+<p class="src">자료 출처: 여신전문금융업법, 금융감독원 신용카드 리볼빙 소비자경보, 카드사 약관. 2026년 12월에 확인한 안내이고, 수치와 기준은 기관 안내가 바뀌면 달라질 수 있어요. 확인 화면은 <a href="https://www.fss.or.kr/fss/main/main.do">금융감독원</a>, <a href="https://www.law.go.kr/법령/여신전문금융업법">국가법령정보센터 여신전문금융업법</a>예요.</p>
+<p class="rel">함께 보면 좋은 글: <a href="https://raun-lifetip.blogspot.com/2026/12/phone-installment-fee-48months.html">휴대폰 할부수수료 48개월이면 120만원 폰에 이자 15만원</a></p>
+<p class="tags">#카드리볼빙 #리볼빙결제비율 #리볼빙수수료 #카드이자계산 #신용점수관리 #리볼빙해지 #최소결제비율 #카드론비교</p>
+</div>

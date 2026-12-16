@@ -1,0 +1,58 @@
+<style>
+.bgpost{color:#222;font-size:17px;line-height:1.85;text-align:left}
+.bgpost h2{font-size:24px;margin:32px 0 12px}
+.bgpost h2.faq{font-size:22px}
+.bgpost p.kbox,.bgpost p.todo{background:#ecfeff;border-left:5px solid #0891b2;border-radius:8px;padding:16px 18px}
+.bgpost p.todo{margin:28px 0}
+.bgpost table{border-collapse:collapse;font-size:15px;margin:20px 0;width:100%}
+.bgpost th{background:#0891b2;border:1px solid #d1d5db;color:#fff;padding:10px;text-align:left}
+.bgpost p.q{margin:16px 0 2px}
+.bgpost p.a{margin:0 0 16px}
+.bgpost td{border:1px solid #d1d5db;padding:10px;text-align:left}
+.bgpost p.cap{color:#666;font-size:14px;margin:6px 0 24px;text-align:center}
+.bgpost p.src{background:#f9fafb;border-radius:8px;color:#555;font-size:14px;padding:14px}
+.bgpost p.rel{font-size:15px;margin:14px 0}
+.bgpost p.tags{color:#0891b2;font-size:15px}
+</style>
+<div class="bgpost">
+<p class="kbox"><strong style="font-size: 19px;">핵심 요약</strong><br />헬스장 12개월권 60만원을 끊고 3개월 쓰고 그만두면 39만원을 돌려받아요. 이용료 60만원에서 지난 3개월분 15만원과 위약금 6만원을 빼는 계산이에요. 계약서에 중도 환불 불가라고 적혀 있어도 이 권리는 사라지지 않아요. 1개월 이상 계속 이용하는 계약은 방문판매법상 계속거래라서 기간 중 언제든 해지할 수 있어요.</p>
+<p><img src="https://lifetopicblog.com/assets/images/bg-01-table.png" alt="해지 시점별로 12개월 60만원과 PT 20회 100만원 계약의 환급액을 계산한 표" style="max-width:100%;height:auto" /></p>
+<p class="cap">표. 해지 시점별 환급액</p>
+<h2>1. 왜 중간에 해지할 수 있나요</h2>
+<p>방문판매법은 1개월 이상의 기간에 걸쳐 계속 재화나 서비스를 공급하는 계약을 계속거래로 봐요. 헬스장 회원권, 필라테스·요가 수강권, PT 이용권이 대표적이에요. 소비자는 계약 기간 중 언제든지 해지할 수 있어요.</p>
+<p>사업자는 해지로 생기는 손실을 넘는 위약금을 청구할 수 없어요. 실제로 준 서비스 대가를 넘는 금액의 환급을 거부할 수도 없어요. 계약서 조항이 이보다 불리하면 효력을 다툴 수 있어요.</p>
+<p>소비자분쟁해결기준은 분쟁이 생겼을 때 합의나 조정의 기준이 되는 문서예요. 법처럼 강제력이 있는 것은 아니지만, 1372 상담과 소비자원 조정에서 실제로 이 기준으로 계산해요.</p>
+<h2>2. 환급액은 이렇게 계산해요</h2>
+<p>소비자분쟁해결기준은 해지 사유와 이용 시작 여부로 계산식을 나눠 둬요. 소비자 사정으로 이용 시작 전에 해지하면 총 이용금액에서 위약금을 빼요. 시작한 뒤에는 취소한 날까지의 이용일수에 해당하는 금액과 위약금을 빼요. 위약금은 총 이용금액의 10분의 1이에요.</p>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;line-height:1.55"><thead><tr><th scope="col" style="border:1px solid #d1d5db;background:#0891b2;color:#fff;padding:10px;text-align:left">계약</th><th scope="col" style="border:1px solid #d1d5db;background:#0891b2;color:#fff;padding:10px;text-align:left">해지 시점</th><th scope="col" style="border:1px solid #d1d5db;background:#0891b2;color:#fff;padding:10px;text-align:left">계산</th><th scope="col" style="border:1px solid #d1d5db;background:#0891b2;color:#fff;padding:10px;text-align:left">돌려받는 금액</th></tr></thead><tbody><tr><td style="border:1px solid #d1d5db;padding:10px;text-align:left">12개월 60만원</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">시작 전</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">60만 - 6만</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">54만원</td></tr><tr><td style="border:1px solid #d1d5db;padding:10px;text-align:left">12개월 60만원</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">3개월 경과</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">60만 - 15만 - 6만</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">39만원</td></tr><tr><td style="border:1px solid #d1d5db;padding:10px;text-align:left">12개월 60만원</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">6개월 경과</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">60만 - 30만 - 6만</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">24만원</td></tr><tr><td style="border:1px solid #d1d5db;padding:10px;text-align:left">PT 20회 100만원</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">5회 이용</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">100만 - 25만 - 10만</td><td style="border:1px solid #d1d5db;padding:10px;text-align:left">65만원</td></tr></tbody></table>
+<p>총 이용금액은 계약할 때 실제로 낸 금액이에요. 계약금과 입회금, 가입비, 부대시설 이용료가 모두 들어가고 보증금은 빠져요. 1년 약정 할인을 받았다면 할인된 금액, 즉 실제로 낸 금액이 기준이에요.</p>
+<h2>3. 할인 전 가격으로 계산하면 달라져요</h2>
+<p>장기권은 할인을 크게 해서 팔아요. 해지할 때 이용분을 1개월권 정상가로 계산하면 환급액이 크게 줄어요. 계약서에 정상가 기준으로 정산한다는 조항이 있으면 다툼이 생겨요.</p>
+<p>판매된 적이 없는 가격을 정상가로 적어 두거나, 그 조항 때문에 몇 달 만에 환급액이 0원이 된다면 해지권을 빼앗는 부당한 조항으로 볼 수 있어요. 실제로 1372 상담에서는 할인 전 가격으로 공제한 사례가 부당하다는 판단이 나오기도 해요. 계약서와 실제 결제 금액을 함께 확인하세요.</p>
+<h2>4. 운동을 안 간 날도 이용한 것으로 봐요</h2>
+<p>직접 가지 않았어도 날짜가 지나 이용할 수 있었던 기간은 공급된 것으로 봐요. 해지 의사가 사업자에게 닿은 날까지를 기준으로 계산해요. 그래서 그만둘 생각이 들었으면 미루지 말고 바로 알리는 게 유리해요.</p>
+<p>전화로만 알리면 기록이 남지 않아요. 문자나 앱 메시지, 내용증명처럼 날짜가 남는 방법으로 오늘자 해지와 정산 요청을 보내세요. 계좌번호도 함께 적어 두면 입금이 빨라요.</p>
+<h2>5. 사업자 사정이면 위약금이 없어요</h2>
+<p>기구가 고장 났거나 지점을 옮기거나 휴업해서 정상적으로 이용할 수 없으면 사업자 사정으로 봐요. 이때는 위약금 없이 남은 이용분을 돌려받고, 경우에 따라 배상도 청구할 수 있어요.</p>
+<p>담당 트레이너가 그만둬서 계약 당시 조건이 달라진 경우도 사업자 사정으로 볼 수 있어요. 바뀐 사실을 문자로 남겨 두고 정산을 요구하세요.</p>
+<h2>6. 거부당하면 이 순서로 가요</h2>
+<p>먼저 계약서와 결제 내역, 출석 기록을 모아요. 다음으로 정산서를 요구해 이용분 단가와 위약금 항목을 확인해요. 계산이 맞지 않으면 근거를 적어 다시 요구하세요.</p>
+<p>그래도 답이 없으면 내용증명을 보내고 1372 소비자상담센터에 상담해요. 합의가 안 되면 한국소비자원에 피해구제를 신청할 수 있어요. 금액이 크면 지자체 체육시설 담당 부서에 신고하는 방법도 있어요.</p>
+<p><img src="https://lifetopicblog.com/assets/images/bg-01-card.png" alt="헬스장을 그만둘 때 챙겨야 할 계약서, 출석 기록, 해지 통지 네 가지를 담은 카드" style="max-width:100%;height:auto" /></p>
+<p class="cap">그림. 해지할 때 챙길 네 가지</p>
+<h2 class="faq">자주 묻는 질문</h2>
+<p class="q">Q. 한 번도 안 갔는데 전액 환불되나요?</p>
+<p class="a">A. 시작 전이라면 위약금 10퍼센트를 빼고 돌려받아요. 계약서의 이용 시작일이 결제일로 돼 있으면 날짜가 흐른 것으로 볼 수 있어요.</p>
+<p class="q">Q. 필라테스도 같은가요?</p>
+<p class="a">A. 계속거래라서 해지권은 같아요. 체육시설법 신고 업종이 아니어도 비슷한 기준이 참고돼요.</p>
+<p class="q">Q. 사은품을 받았어요?</p>
+<p class="a">A. 쓰지 않았으면 그대로 돌려주면 돼요. 썼다면 계약서에 적힌 가격으로 정산돼요.</p>
+<p class="q">Q. 양도만 된다고 해요?</p>
+<p class="a">A. 양도와 해지는 별개예요. 해지권을 포기하는 조건이면 효력을 다퉈 볼 수 있어요.</p>
+<p class="q">Q. 해지 통지는 어떻게 하나요?</p>
+<p class="a">A. 문자나 앱 메시지로 날짜가 남게 보내세요. 전화만으로는 나중에 증명이 어려워요.</p>
+<p class="todo"><strong style="font-size: 17px;">오늘 할 일</strong><br />오늘 계약서의 환불 조항과 결제 금액을 사진으로 찍어 두고, 문자로 해지 의사와 정산 요청을 보내세요.</p>
+<p class="src">자료 출처: 방문판매 등에 관한 법률 제31조·제32조, 소비자분쟁해결기준 체육시설업. 2026년 12월에 확인한 안내이고, 수치와 기준은 기관 안내가 바뀌면 달라질 수 있어요. 확인 화면은 <a href="https://www.law.go.kr/행정규칙/소비자분쟁해결기준">소비자분쟁해결기준</a>, <a href="https://www.ccn.go.kr">1372 소비자상담센터</a>예요.</p>
+<p class="rel">함께 보면 좋은 글: <a href="https://raun-lifetip.blogspot.com/2026/12/concert-ticket-cancellation-fee.html">연말 공연 티켓 취소 관람 3일 전이면 20퍼센트 떼입니다</a></p>
+<p class="tags">#헬스장환불 #헬스장중도해지 #필라테스환불 #계속거래해지권 #위약금10퍼센트 #소비자분쟁해결기준 #1372상담 #PT환불</p>
+</div>
