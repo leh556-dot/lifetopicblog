@@ -5,7 +5,7 @@
   <link>https://lifetopicblog.com/</link>
   <description>라이프토픽는 생활·경제·문화 분야의 알짜 정보를 정리해 전하는 블로그입니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sat, 19 Dec 2026 08:29:54 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 14:18:26 +0900</lastBuildDate>
   <atom:link href="https://lifetopicblog.com/feed.xml" rel="self" type="application/rss+xml" />
 
 
@@ -43,6 +43,109 @@
 
 
 
+
+  <item>
+    <title>의료비 세액공제 총급여 3퍼센트 문턱과 실손보험금 차감 계산</title>
+    <link>https://lifetopicblog.com/2026/12/19/%ec%9d%98%eb%a3%8c%eb%b9%84-%ec%84%b8%ec%95%a1%ea%b3%b5%ec%a0%9c-%ec%b4%9d%ea%b8%89%ec%97%ac-3%ed%8d%bc%ec%84%bc%ed%8a%b8-%eb%ac%b8%ed%84%b1%ea%b3%bc-%ec%8b%a4%ec%86%90%eb%b3%b4%ed%97%98%ea%b8%88-%ec%b0%a8%ea%b0%90-%ea%b3%84%ec%82%b0/</link>
+    <guid isPermaLink="true">https://lifetopicblog.com/2026/12/19/%ec%9d%98%eb%a3%8c%eb%b9%84-%ec%84%b8%ec%95%a1%ea%b3%b5%ec%a0%9c-%ec%b4%9d%ea%b8%89%ec%97%ac-3%ed%8d%bc%ec%84%bc%ed%8a%b8-%eb%ac%b8%ed%84%b1%ea%b3%bc-%ec%8b%a4%ec%86%90%eb%b3%b4%ed%97%98%ea%b8%88-%ec%b0%a8%ea%b0%90-%ea%b3%84%ec%82%b0/</guid>
+    <pubDate>Sat, 19 Dec 2026 14:18:26 +0900</pubDate>
+    <category>경제·세무</category>
+    <description>의료비 세액공제는 한 해 의료비가 총급여의 3%를 넘어야 시작돼요. 총급여 5,000만원이면 150만원까지는 공제가 0원이고, 그 위 금액의 15%를 돌려받아요. 실손보험으로 돌려받은 돈은 의료비에서 먼저 빼야 해요. 그래서 병원비를 많이 쓴 해라도 실손을 받았다면 문턱을 못 넘을 수 있어요. 총급여별 문턱과 실손 차감 순서를 사례로 계산해 봤어요. 핵심 요약 총급여의 3%를 넘는 의료비부터 15%(난임 30%·미숙아 20%) 세액공제가 시작돼요. 실손의료보험 […]</description>
+    <content:encoded><![CDATA[<p>의료비 세액공제는 한 해 의료비가 총급여의 3%를 넘어야 시작돼요. 총급여 5,000만원이면 150만원까지는 공제가 0원이고, 그 위 금액의 15%를 돌려받아요. 실손보험으로 돌려받은 돈은 의료비에서 먼저 빼야 해요.</p>
+<p>그래서 병원비를 많이 쓴 해라도 실손을 받았다면 문턱을 못 넘을 수 있어요. 총급여별 문턱과 실손 차감 순서를 사례로 계산해 봤어요.</p>
+<div style="background:#f2f6fb;border-left:5px solid #2f6fb0;padding:14px 20px;margin:0 0 26px;border-radius:6px;">
+<p style="margin:0 0 8px;"><strong>핵심 요약</strong></p>
+<ul style="margin:0;padding-left:20px;">
+<li>총급여의 3%를 넘는 의료비부터 15%(난임 30%·미숙아 20%) 세액공제가 시작돼요.</li>
+<li>실손의료보험으로 돌려받은 보험금은 세액공제 대상 의료비에서 반드시 빼야 해요.</li>
+<li>안경·렌즈는 1인당 연 50만원, 산후조리원은 소득 요건 없이 출산 1회당 200만원 한도예요.</li>
+</ul>
+</div>
+<figure class="wp-block-image size-large"><img decoding="async" src="https://lifetopicblog.com/assets/images/wp02-1219-table.png" alt="일반 부양가족 700만원 한도와 본인·6세 이하·65세 이상·산후조리원 공제율 및 한도를 정리한 표" style="max-width:100%;height:auto;" /><figcaption>자료: 소득세법 제59조의4와 시행령 제118조의5를 바탕으로 정리</figcaption></figure>
+<h2>문턱은 총급여의 3퍼센트, 넘는 부분만 15퍼센트</h2>
+<p>공제 구조는 단순해요. 그 해 의료비 합계에서 총급여의 3%를 빼고, 남은 금액에 15%를 곱해요. 지방소득세까지 따지면 실제로 줄어드는 세금은 남은 금액의 16.5%예요.</p>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;line-height:1.55">
+<thead>
+<tr><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">총급여</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">3% 문턱</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">문턱을 100만원 넘을 때 환급</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">3,000만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">90만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">15만원</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">5,000만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">150만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">15만원</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">7,000만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">210만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">15만원</td></tr>
+</tbody>
+</table>
+<p>같은 100만원을 넘겨도 환급액은 소득과 상관없이 15만원이에요. 대신 소득이 높을수록 문턱 자체가 높아 넘기기가 어려워요.</p>
+<p>공제율이 더 높은 항목도 있어요. 난임시술비는 30%, 미숙아와 선천성이상아 의료비는 20%를 적용해요. 같은 금액이라도 어떤 의료비인지에 따라 환급이 달라져요.</p>
+<p>총급여 5,000만원인 근로자가 한 해 난임시술비로만 300만원을 썼다고 해 볼게요. 다른 의료비가 없으면 문턱 150만원을 난임시술비에서 빼요. 남은 150만원에 30%를 곱해 45만원이 공제돼요. 일반 의료비였다면 22만 5천원이었을 금액이 두 배가 되는 셈이에요.</p>
+<p>여러 종류의 의료비가 섞여 있으면 문턱은 공제율이 낮은 의료비부터 빼요. 일반 의료비, 한도 없는 의료비, 미숙아 의료비, 난임시술비 순서예요. 공제율이 높은 의료비가 최대한 남도록 짜인 순서라 손해 보는 구조는 아니에요.</p>
+<h2>실손보험금은 의료비에서 먼저 빼고 계산</h2>
+<p>실손보험으로 보전받은 금액은 공제 대상 의료비가 아니에요. 내 돈으로 실제 부담한 부분만 의료비로 쳐요. 연말정산 간소화 자료에는 보험사가 제출한 실손보험금 수령 내역이 함께 표시돼요.</p>
+<p>계산 순서는 이래요. 병원과 약국에 낸 돈을 모두 더해요. 같은 해 실손으로 받은 보험금을 빼요. 남은 금액에서 총급여 3%를 빼요. 마지막으로 15%를 곱해요.</p>
+<p>순서를 바꾸면 결과가 틀어져요. 문턱부터 빼고 실손을 나중에 빼면 공제액이 실제보다 크게 계산되거든요. 회사에 자료를 낼 때 간소화 화면의 실손 금액이 의료비 합계 옆에 함께 잡혔는지 꼭 보세요.</p>
+<p>진료비를 12월에 냈는데 실손보험금은 이듬해 1월에 받는 경우도 있어요. 이런 연도 걸침 사례의 처리 방법은 수령 연도에 따라 달라 국세청 126이나 회사 담당자에게 확인하세요.</p>
+<h2>총급여 3천·5천·7천만원 사례로 환급액 계산</h2>
+<p>세 사람의 2026년 의료비를 계산해 볼게요. 결정세액은 공제액보다 충분하다고 가정했어요.</p>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;line-height:1.55">
+<thead>
+<tr><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">구분</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">총급여 3,000만원</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">총급여 5,000만원</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">총급여 7,000만원</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">의료비 합계</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">230만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">400만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">380만원</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">실손보험금 차감</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">40만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">250만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">30만원</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">3% 문턱</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">90만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">150만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">210만원</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">세액공제액</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">15만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">0원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">21만원</td></tr>
+</tbody>
+</table>
+<p>총급여 3,000만원인 사람은 치과 치료 180만원과 시력 교정용 안경 60만원을 썼어요. 안경은 50만원까지만 인정돼 의료비는 230만원이에요. 실손 40만원을 빼면 190만원, 문턱 90만원을 빼면 100만원이 남아 15만원을 돌려받아요.</p>
+<p>총급여 5,000만원인 사람은 수술비로 400만원을 냈지만 실손으로 250만원을 받았어요. 남은 150만원이 문턱과 똑같아 공제액은 0원이에요. 병원비가 커도 실손이 대부분을 메웠다면 공제는 기대하기 어려워요.</p>
+<p>총급여 7,000만원인 사람은 출산 관련 병원비 180만원에 산후조리원 비용 260만원을 냈어요. 산후조리원은 200만원까지만 인정돼 의료비는 380만원이에요. 실손 30만원을 빼면 350만원, 문턱 210만원을 빼면 140만원이 남아 21만원을 돌려받아요.</p>
+<h2>안경·보청기·산후조리원 인정 여부와 한도</h2>
+<p>간소화 자료에 안 뜨는 항목이 많아 여기서 놓치기 쉬워요. 항목별로 인정 여부와 한도를 정리했어요.</p>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;line-height:1.55">
+<thead>
+<tr><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">항목</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">인정 여부</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">한도와 조건</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">시력 교정용 안경·콘택트렌즈</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">인정</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">1인당 연 50만원, 선글라스·미용 렌즈 제외</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">보청기</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">인정</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">구입 비용</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">장애인 보장구</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">인정</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">구입·임차 비용</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">산후조리원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">인정</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">출산 1회당 200만원, 소득 요건 없음</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">건강검진 비용</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">인정</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">의료기관에 낸 비용</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">미용·성형 수술</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">제외</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">치료 목적이 아닌 경우</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">건강기능식품·보약</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">제외</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">의약품이 아닌 건강증진용</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">해외 의료기관 진료비</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">제외</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">국내 의료기관 기준</td></tr>
+</tbody>
+</table>
+<p>산후조리원은 예전에 총급여 7,000만원 이하만 받을 수 있었지만, 지금은 소득과 상관없이 출산 1회당 200만원까지 인정돼요. 쌍둥이를 낳아도 출산은 1회로 봐요.</p>
+<p>안경은 같은 사람이 한 해에 안경과 렌즈를 모두 샀다면 합쳐서 50만원이에요. 안경점에서 사용자 이름과 시력 교정용이라는 문구가 적힌 영수증을 받아 두세요.</p>
+<h2>한도 없는 의료비와 연 700만원 한도 의료비</h2>
+<p>누구의 의료비냐에 따라 한도가 갈려요. 본인, 65세 이상, 장애인, 6세 이하 가족의 의료비와 난임시술비는 한도가 없어요. 그 밖의 기본공제 대상 가족 의료비는 연 700만원까지만 공제해요.</p>
+<p>가족 의료비는 그 가족의 나이나 소득 요건을 따지지 않아요. 기본공제에서는 소득 때문에 빠진 가족이라도 의료비는 근로자가 대신 낸 경우 공제받을 수 있어요.</p>
+<p>예를 들어 총급여 6,000만원인 근로자가 65세 이상 가족의 의료비 500만원과 그 밖의 가족 의료비 900만원을 냈다고 해 볼게요. 문턱 180만원을 900만원에서 먼저 빼면 720만원이 남는데, 이 부분은 700만원 한도에 걸려요. 65세 이상 가족 의료비 500만원은 한도 없이 더해져 공제 대상은 1,200만원이에요. 여기에 15%를 곱한 180만원이 세액공제액이고, 결정세액이 그만큼 남아 있어야 전부 받을 수 있어요.</p>
+<p>3% 문턱은 한도가 있는 일반 의료비에서 먼저 빼요. 일반 의료비가 문턱보다 적으면 모자란 만큼을 한도 없는 의료비에서 빼요. 그래서 일반 의료비가 많은 집은 한도 700만원에 걸리지 않도록 순서를 확인해야 해요.</p>
+<h2>간소화에 안 뜨는 의료비 증빙 챙기기</h2>
+<p>간소화 서비스는 의료기관과 약국이 낸 자료를 모아 보여 줘요. 그런데 안경점, 일부 산후조리원, 보청기 판매처, 장애인 보장구 판매처 자료는 빠지는 경우가 있어요. 빠진 항목은 영수증을 받아 회사에 직접 내야 해요.</p>
+<p>영수증에는 사용자 이름과 금액, 사업자 정보가 있어야 해요. 산후조리원은 출산한 사람 이름과 이용 기간이 적힌 영수증이 필요해요. 2026년분 간소화 자료가 열리기 전에 미리 받아 두면 1월에 서두를 일이 줄어요.</p>
+<p>간소화 자료에 의료기관 이름이 잘못 들어갔거나 중복으로 잡힌 경우도 있어요. 금액이 평소 기억보다 크게 보이면 진료비 납입 확인서와 대조해 보세요.</p>
+<h2>연말까지 의료비 문턱을 판단하는 법</h2>
+<p>12월인 지금 할 수 있는 건 계산이에요. 1월부터 지금까지 쓴 의료비를 대략 더하고, 실손으로 받은 돈을 빼 보세요. 그 숫자가 총급여 3%에 크게 못 미친다면 올해 의료비 공제는 기대하지 않는 게 현실적이에요.</p>
+<p>반대로 문턱 바로 아래라면 미뤄 둔 치료 일정을 확인해 볼 만해요. 다만 공제를 받으려고 필요 없는 진료를 늘리는 건 앞뒤가 바뀐 계산이에요. 받기로 한 치료가 있다면 연말 안에 진행할지 의사와 상의하는 정도가 적당해요.</p>
+<p>맞벌이라면 소득이 낮은 쪽이 문턱이 낮아 의료비 공제를 받기 유리할 수 있어요. 총급여 3,000만원인 사람의 문턱은 90만원, 7,000만원인 사람은 210만원이라 같은 의료비 300만원이라도 공제 대상이 210만원과 90만원으로 갈려요. 다만 그 사람의 결정세액이 적으면 공제를 다 쓰지 못하니 두 사람 모두 계산해 비교하세요.</p>
+<p>연말정산 다른 세액공제 한도는 <a href="https://lifetopicblog.com/2026/12/18/연금저축-개인형-퇴직연금-12월-납입-900만원-한도와-환급액-계산/">연금저축 개인형 퇴직연금 12월 납입 900만원 한도와 환급액 계산</a>에서 같이 볼 수 있어요.</p>
+<h2>자주 묻는 질문</h2>
+<h3><strong>간소화 자료에 안경 구입비가 안 보이면 어떻게 하는지 궁금해요?</strong> 안경점에서 연말정산용 영수증을 받아 회사에 직접 내면 돼요?</h3>
+<p>사용자 이름과 시력 교정용 표시가 있어야 해요.</p>
+<h3><strong>실손보험금을 받았는데 간소화에 안 나오면 빼지 않아도 되는지 알고 싶어요?</strong> 받은 보험금은 표시 여부와 상관없이 빼야 해요?</h3>
+<p>빼지 않고 공제받으면 나중에 추징될 수 있어요. 보험사 앱의 보험금 지급 내역에서 2026년 수령액을 확인해 두세요.</p>
+<h3><strong>6세 이하 아이 병원비는 한도가 있는지 궁금해요?</strong> 6세 이하 가족의 의료비는 한도 없이 공제 대상이에요?</h3>
+<p>연 700만원 한도에 묶이지 않아요. 다만 문턱 3% 계산은 똑같이 적용돼요.</p>
+<h3><strong>약국에서 산 일반의약품도 의료비로 인정되는지 알고 싶어요?</strong> 치료와 요양을 위한 의약품은 인정돼요?</h3>
+<p>영양제나 건강기능식품은 제외예요. 약국 영수증에 품목이 섞여 있다면 의약품 금액만 따로 계산해야 해요.</p>
+<h3><strong>의료비 공제를 놓쳤다면 나중에 받을 수 있는지 궁금해요?</strong> 법정 신고기한부터 5년 안에 경정청구로 돌려받을 수 있어요?</h3>
+<p>영수증과 진료비 납입 확인서를 챙겨 두세요.</p>
+<p>오늘은 휴대폰 메모에 2026년 의료비 합계와 실손 수령액 두 숫자만 적고, 총급여의 3%와 비교해 보세요.</p>
+<p>공식 출처: <a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener nofollow">소득세법 제59조의4</a>, <a href="https://www.law.go.kr/법령/소득세법시행령" target="_blank" rel="noopener nofollow">소득세법 시행령 제118조의5</a>, <a href="https://www.nts.go.kr" target="_blank" rel="noopener nofollow">국세청 연말정산 안내</a></p>]]></content:encoded>
+  </item>
   <item>
     <title>자동차세 1월 연납 2027년 공제액 배기량별 계산과 매도 환급</title>
     <link>https://lifetopicblog.com/2026/12/19/%ec%9e%90%eb%8f%99%ec%b0%a8%ec%84%b8-1%ec%9b%94-%ec%97%b0%eb%82%a9-2027%eb%85%84-%ea%b3%b5%ec%a0%9c%ec%95%a1-%eb%b0%b0%ea%b8%b0%eb%9f%89%eb%b3%84-%ea%b3%84%ec%82%b0%ea%b3%bc-%eb%a7%a4%eb%8f%84-%ed%99%98%ea%b8%89/</link>
