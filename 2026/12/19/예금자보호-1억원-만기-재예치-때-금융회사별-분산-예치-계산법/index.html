@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko-KR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="naver-site-verification" content="b44899bd46a739e2739202921e45e7218bc82551" />
+<meta name="robots" content="index,follow">
+<title>예금자보호 1억원 만기 재예치 때 금융회사별 분산 예치 계산법 – 라이프토픽</title>
+<meta name="description" content="예금자보호 한도는 2025년 9월 1일부터 금융회사별 1인당 원금과 이자를 합쳐 1억원이에요. 같은 금융회사 안의 통장은 몇 개든 하나로 합쳐 1억원까지만 보호돼요. 만기 원리금이 1억원을 넘는다면 넘는 부분은 다른 금융회사로 옮겨야 전액이 보호돼요.">
+<link rel="canonical" href="https://lifetopicblog.com/2026/12/19/%ec%98%88%ea%b8%88%ec%9e%90%eb%b3%b4%ed%98%b8-1%ec%96%b5%ec%9b%90-%eb%a7%8c%ea%b8%b0-%ec%9e%ac%ec%98%88%ec%b9%98-%eb%95%8c-%ea%b8%88%ec%9c%b5%ed%9a%8c%ec%82%ac%eb%b3%84-%eb%b6%84%ec%82%b0-%ec%98%88%ec%b9%98-%ea%b3%84%ec%82%b0%eb%b2%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="라이프토픽">
+<meta property="og:title" content="예금자보호 1억원 만기 재예치 때 금융회사별 분산 예치 계산법">
+<meta property="og:description" content="예금자보호 한도는 2025년 9월 1일부터 금융회사별 1인당 원금과 이자를 합쳐 1억원이에요. 같은 금융회사 안의 통장은 몇 개든 하나로 합쳐 1억원까지만 보호돼요. 만기 원리금이 1억원을 넘는다면 넘는 부분은 다른 금융회사로 옮겨야 전액이 보호돼요.">
+<meta property="og:url" content="https://lifetopicblog.com/2026/12/19/%ec%98%88%ea%b8%88%ec%9e%90%eb%b3%b4%ed%98%b8-1%ec%96%b5%ec%9b%90-%eb%a7%8c%ea%b8%b0-%ec%9e%ac%ec%98%88%ec%b9%98-%eb%95%8c-%ea%b8%88%ec%9c%b5%ed%9a%8c%ec%82%ac%eb%b3%84-%eb%b6%84%ec%82%b0-%ec%98%88%ec%b9%98-%ea%b3%84%ec%82%b0%eb%b2%95/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="예금자보호 1억원 만기 재예치 때 금융회사별 분산 예치 계산법">
+<meta name="twitter:description" content="예금자보호 한도는 2025년 9월 1일부터 금융회사별 1인당 원금과 이자를 합쳐 1억원이에요. 같은 금융회사 안의 통장은 몇 개든 하나로 합쳐 1억원까지만 보호돼요. 만기 원리금이 1억원을 넘는다면 넘는 부분은 다른 금융회사로 옮겨야 전액이 보호돼요.">
+<meta property="og:image" content="https://lifetopicblog.com/assets/images/wp03-1219-table.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="738">
+<meta property="og:image:alt" content="시중은행·저축은행·상호금융별 예금자보호 1억원 적용 기준과 합산 범위를 정리한 표">
+<meta name="twitter:image" content="https://lifetopicblog.com/assets/images/wp03-1219-table.png">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="라이프토픽 RSS" href="../../../../feed.xml">
+<link rel="stylesheet" href="../../../../assets/css/style.css?v=20261211b">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S43Y756XKE"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-S43Y756XKE');
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://lifetopicblog.com/2026/12/19/%ec%98%88%ea%b8%88%ec%9e%90%eb%b3%b4%ed%98%b8-1%ec%96%b5%ec%9b%90-%eb%a7%8c%ea%b8%b0-%ec%9e%ac%ec%98%88%ec%b9%98-%eb%95%8c-%ea%b8%88%ec%9c%b5%ed%9a%8c%ec%82%ac%eb%b3%84-%eb%b6%84%ec%82%b0-%ec%98%88%ec%b9%98-%ea%b3%84%ec%82%b0%eb%b2%95/"}, "headline": "예금자보호 1억원 만기 재예치 때 금융회사별 분산 예치 계산법", "description": "예금자보호 한도는 2025년 9월 1일부터 금융회사별 1인당 원금과 이자를 합쳐 1억원이에요. 같은 금융회사 안의 통장은 몇 개든 하나로 합쳐 1억원까지만 보호돼요. 만기 원리금이 1억원을 넘는다면 넘는 부분은 다른 금융회사로 옮겨야 전액이 보호돼요. 재예치할 때 이자가 원금에 붙으면…", "datePublished": "2026-12-19T20:19:00+09:00", "dateModified": "2026-12-19T20:19:00+09:00", "author": {"@type": "Person", "name": "lifetopic_admin", "url": "https://lifetopicblog.com/author/lifetopic_admin/"}, "publisher": {"@type": "Organization", "name": "라이프토픽", "url": "https://lifetopicblog.com/", "logo": {"@type": "ImageObject", "url": "https://lifetopicblog.com/assets/images/logo-512.png", "width": 512, "height": 512}}, "inLanguage": "ko-KR", "articleSection": "생활정보", "url": "https://lifetopicblog.com/2026/12/19/%ec%98%88%ea%b8%88%ec%9e%90%eb%b3%b4%ed%98%b8-1%ec%96%b5%ec%9b%90-%eb%a7%8c%ea%b8%b0-%ec%9e%ac%ec%98%88%ec%b9%98-%eb%95%8c-%ea%b8%88%ec%9c%b5%ed%9a%8c%ec%82%ac%eb%b3%84-%eb%b6%84%ec%82%b0-%ec%98%88%ec%b9%98-%ea%b3%84%ec%82%b0%eb%b2%95/", "image": ["https://lifetopicblog.com/assets/images/wp03-1219-table.png"]}</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- AdSense 승인 대기: ca-pub-6306385580865292 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6306385580865292" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://lifetopicblog.com/"}, {"@type": "ListItem", "position": 2, "name": "경제·세무", "item": "https://lifetopicblog.com/category/economy-tax/"}, {"@type": "ListItem", "position": 3, "name": "예금자보호 1억원 만기 재예치 때 금융회사별 분산 예치 계산법", "item": "https://lifetopicblog.com/2026/12/19/%EC%98%88%EA%B8%88%EC%9E%90%EB%B3%B4%ED%98%B8-1%EC%96%B5%EC%9B%90-%EB%A7%8C%EA%B8%B0-%EC%9E%AC%EC%98%88%EC%B9%98-%EB%95%8C-%EA%B8%88%EC%9C%B5%ED%9A%8C%EC%82%AC%EB%B3%84-%EB%B6%84%EC%82%B0-%EC%98%88%EC%B9%98-%EA%B3%84%EC%82%B0%EB%B2%95"}]}</script>
+</head>
+<body class="single-post">
+<div class="site-header"><div class="inner">
+  <a class="brand" href="../../../../"><span class="dot"></span>라이프토픽</a>
+  <nav class="site-nav">
+    <a href="../../../../">전체 글</a>
+    <a href="../../../../#topics">주제별</a>
+    <a href="../../../../라이프토픽-소개/">소개</a>
+    <a href="../../../../연락처/">연락처</a>
+    <a href="../../../../개인정보처리방침/">개인정보처리방침</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <nav class="breadcrumb"><a href="../../../../">홈</a><span>›</span><a href="../../../../category/economy-tax/">경제·세무</a><span>›</span><span>예금자보호 1억원 만기 재예치 때 금융회사별 분산 예치 계산법</span></nav>
+  <article class="post">
+    <header class="post-head">
+      <a class="chip" href="../../../../category/economy-tax/">경제·세무</a>
+      <h1>예금자보호 1억원 만기 재예치 때 금융회사별 분산 예치 계산법</h1>
+      <div class="meta">
+        <time datetime="2026-12-19">2026년 12월 19일</time>
+        <span class="dotsep">·</span>
+        <span>10분 읽기</span>
+        <span class="dotsep">·</span>
+        <span>lifetopic_admin</span>
+      </div>
+    </header>
+    <div class="post-dates"><span>기준일 <time datetime="2026-12-19">2026년 12월 19일</time></span><span class="dotsep">·</span><span>최종 수정 <time datetime="2026-12-19">2026년 12월 19일</time></span></div>
+    
+    
+    
+    
+    <div class="post-body"><p>예금자보호 한도는 2025년 9월 1일부터 금융회사별 1인당 원금과 이자를 합쳐 1억원이에요. 같은 금융회사 안의 통장은 몇 개든 하나로 합쳐 1억원까지만 보호돼요. 만기 원리금이 1억원을 넘는다면 넘는 부분은 다른 금융회사로 옮겨야 전액이 보호돼요.</p>
+<p>재예치할 때 이자가 원금에 붙으면서 슬그머니 1억원을 넘는 경우가 많아요. 보호 단위와 분산 계산법을 정리했어요.</p>
+<div style="background:#f2f6fb;border-left:5px solid #2f6fb0;padding:14px 20px;margin:0 0 26px;border-radius:6px;">
+<p style="margin:0 0 8px;"><strong>핵심 요약</strong></p>
+<ul style="margin:0;padding-left:20px;">
+<li>예금자보호 한도는 금융회사별 1인당 원금과 이자를 합쳐 1억원까지예요.</li>
+<li>같은 은행의 여러 지점이나 상품은 모두 합산해 1억원으로 계산돼요.</li>
+<li>만기 원리금이 1억원을 넘으면 다른 금융회사로 분산 예치해야 전액 보호받아요.</li>
+</ul>
+</div>
+<figure class="wp-block-image size-large"><img decoding="async" src="../../../../assets/images/wp03-1219-table.png" alt="시중은행·저축은행·상호금융별 예금자보호 1억원 적용 기준과 합산 범위를 정리한 표" style="max-width:100%;height:auto;" width="1080" height="738" /><figcaption>자료: 예금보험공사 예금자보호제도 안내를 바탕으로 정리</figcaption></figure>
+<h2>2025년 9월부터 1억원, 가입 시점과 상관없이 적용</h2>
+<p>예금보호한도는 2001년부터 5천만원이었다가 24년 만인 2025년 9월 1일에 1억원으로 올랐어요. 그사이 경제 규모와 예금 자산이 커진 점을 반영한 조정이에요. 예금자보호법 시행령 등 6개 대통령령이 함께 바뀌었어요.</p>
+<p>9월 1일 전에 가입한 예·적금도 1억원까지 보호돼요. 언제 가입했는지가 아니라 금융회사에 문제가 생긴 시점의 한도를 적용하기 때문이에요.</p>
+<p>보호 한도는 예금보험공사가 보호하는 은행, 저축은행, 보험, 금융투자 업권뿐 아니라 각 중앙회가 보호하는 상호금융에도 똑같이 1억원이에요. 신협, 농협, 수협, 산림조합, 새마을금고가 여기에 들어가요.</p>
+<p>보호가 작동하는 상황은 금융회사가 영업정지나 파산으로 예금을 돌려주지 못할 때예요. 이때 예금보험공사나 각 중앙회가 한도 안에서 대신 지급해요.</p>
+<h2>같은 금융회사로 합쳐 보는 범위</h2>
+<p>한도는 금융회사 단위로 적용돼요. 같은 은행이라면 지점이 달라도, 상품이 달라도 모두 더해요. A은행 본점 정기예금 6천만원과 A은행 다른 지점 적금 5천만원은 합쳐 1억 1천만원으로 보고 1억원까지만 보호해요.</p>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;line-height:1.55">
+<thead>
+<tr><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">이렇게 나눴다면</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">보호 단위 판단</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">보호되는 금액</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">A은행 두 지점에 6천만원, 5천만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">같은 금융회사</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">1억원까지</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">A은행 6천만원, B은행 5천만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">다른 금융회사</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">각각 전액</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">C저축은행 9천만원, D저축은행 9천만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">각 저축은행이 별도 회사</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">각각 전액</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">E지역농협 8천만원, NH농협은행 8천만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">상호금융 조합과 은행은 별개</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">각각 전액</td></tr>
+</tbody>
+</table>
+<p>저축은행은 이름이 비슷해도 법인이 다르면 각각 1억원이에요. 상호금융은 조합이나 금고 하나하나가 단위예요. 지역농협과 NH농협은행은 이름이 비슷하지만 하나는 상호금융 조합, 하나는 은행이라 따로 봐요.</p>
+<p>예금자가 그 금융회사에서 대출을 받았다면 계산이 달라져요. 예금에서 대출을 먼저 갚고 남은 금액을 기준으로 보호해요. 예금이 7천만원이고 대출이 3천만원이면 보호 대상은 4천만원이에요. 예금을 담보로 대출을 받은 경우도 같은 방식으로 계산해요. 대출이 있는 금융회사에 큰돈을 맡길 때는 이 차감을 먼저 생각해야 해요.</p>
+<h2>일반 예금과 따로 1억원을 보는 상품</h2>
+<p>같은 금융회사 안이라도 일반 예금과 따로 한도를 적용하는 상품이 있어요. 퇴직연금, 연금저축, 사고보험금이에요. 사회보장 성격을 감안해 각각 별도로 1억원까지 보호해요.</p>
+<p>퇴직연금은 확정기여형 DC와 개인형 IRP 적립금 가운데 예금 같은 보호상품으로 운용하는 금액이 대상이에요. 같은 은행에 일반 예금 1억원과 IRP 정기예금 1억원이 있어도 둘 다 보호받아요.</p>
+<p>보험은 사고가 났을 때 받는 보험금뿐 아니라 해약할 때 돌려받는 환급금도 보호 대상이에요. 보험회사별로 따로 1억원이 적용되고, 같은 보험사 상품은 합쳐서 봐요. 증권사에 맡긴 투자자예탁금도 원금과 예탁금 이용료를 합쳐 1억원까지 보호돼요. 주식이나 펀드 자체가 아니라 계좌에 남아 있는 현금이 대상이에요.</p>
+<p>보호되지 않는 상품도 알아 둬야 해요. 펀드 같은 금융투자상품, 실적배당형 상품, 증권사 CMA, 후순위채권, 변액보험의 최저보증을 뺀 주계약은 보호 대상이 아니에요. 외화예금은 보호 대상이라 원화로 환산해 1억원까지 보호해요.</p>
+<h2>만기 재예치 때 1억원을 넘는 순간</h2>
+<p>보호 한도에는 이자도 포함돼요. 그래서 원금을 1억원에 딱 맞춰 넣으면 이자만큼은 한도 밖으로 나가요.</p>
+<p>예를 들어 원금 9,800만원을 연 2.8% 1년 정기예금에 넣으면 세전 이자는 274만 4천원이에요. 이자소득세 15.4%를 떼면 세후 이자는 약 232만원이고, 만기 원리금은 약 1억 32만원이 돼요. 이걸 그대로 자동 재예치하면 원금이 이미 1억원을 넘어요.</p>
+<p>보호되는 이자 계산은 약정이율과 예금보험공사가 정하는 이율 가운데 낮은 쪽을 적용해요. 은행과 저축은행은 은행 1년 만기 정기예금 평균 이자율이 기준이에요. 그래서 실제 보호 원리금은 통장에 찍힌 금액보다 조금 적게 계산될 수 있어요.</p>
+<p>자동 재예치를 걸어 두었다면 만기 전에 해지 후 분산할지, 재예치 원금을 줄일지 정해야 해요. 가장 간단한 방법은 재예치 원금을 9,700만원 안팎으로 줄이고, 남는 이자와 원금은 입출금 통장으로 받는 설정이에요. 대부분의 은행 앱에서 만기 처리 방법을 미리 바꿀 수 있어요. 만기 후 찾지 않고 두면 낮은 만기 후 이율이 붙는 상품이 많아 이자 손해도 생겨요.</p>
+<h2>금융회사별 분산 계산 사례</h2>
+<p>2027년 초에 2억 3천만원의 만기 원리금을 다시 맡긴다고 해 볼게요. 연 3% 1년 정기예금이라 가정하고, 만기 원리금이 각 금융회사에서 1억원을 넘지 않도록 나눠 볼게요.</p>
+<p>원금 9,700만원에 연 3%를 적용하면 세전 이자는 291만원이에요. 만기 원리금은 9,991만원으로 1억원 안에 들어와요. 그래서 한 곳에 넣는 원금 상한을 9,700만원 정도로 잡으면 안전해요.</p>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;line-height:1.55">
+<thead>
+<tr><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">맡길 곳</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">넣는 원금</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">1년 뒤 세전 원리금</th><th scope="col" style="border:1px solid #c9ced8;background:#eef1f6;padding:8px 10px;text-align:left;font-weight:600;vertical-align:top">보호 판단</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">A은행 정기예금</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">9,700만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">9,991만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">1억원 이내</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">B은행 정기예금</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">9,700만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">9,991만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">1억원 이내</td></tr>
+<tr><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">C저축은행 정기예금</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">3,600만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">3,708만원</td><td style="border:1px solid #c9ced8;padding:8px 10px;vertical-align:top">1억원 이내</td></tr>
+</tbody>
+</table>
+<p>세 곳 모두 1억원 안이라 2억 3천만원 전액이 보호 범위에 들어가요. 은행 두 곳 대신 상호금융 조합 한 곳을 섞어도 계산 방식은 같아요. 조합마다 1억원이 따로 적용되니 금리가 높은 조합을 골라 원금 상한만 지키면 돼요. 금리가 연 4%라면 한 곳 원금 상한은 9,600만원 정도로 낮춰야 해요. 금리가 높을수록 원금 상한을 조금씩 낮춘다고 기억하면 돼요.</p>
+<p>같은 계산을 두 사람 명의로 나누는 방식도 생각할 수 있어요. 보호 한도는 1인당이라 명의자가 다르면 따로 봐요. 다만 실제 돈의 주인이 누구인지에 따라 증여세 문제가 생길 수 있어 가족 간 명의 분산은 따로 확인이 필요해요.</p>
+<h2>만기를 나눠 두면 재예치가 쉬워져요</h2>
+<p>한꺼번에 큰돈이 만기를 맞으면 그날 여러 금융회사로 나누느라 바빠져요. 처음 넣을 때부터 금융회사별로 나누고 만기 달도 다르게 잡아 두면 해마다 한두 건씩만 처리하면 돼요.</p>
+<p>예를 들어 2억 3천만원을 A은행은 6개월, B은행은 1년, C저축은행은 1년 6개월로 나눌 수 있어요. 이렇게 하면 금리가 오를 때는 만기가 온 돈부터 높은 금리로 옮기고, 내릴 때는 남은 예금이 기존 금리를 지켜 줘요.</p>
+<p>만기 알림은 금융회사 앱 알림만 믿지 말고 휴대폰 달력에 따로 적어 두세요. 만기 다음 날부터 붙는 이율이 크게 낮아지는 상품이 많아 며칠만 늦어도 이자가 줄어요.</p>
+<h2>금리와 안전 사이에서 정하는 순서</h2>
+<p>저축은행이나 상호금융은 은행보다 금리가 높은 경우가 많아요. 보호 한도 안이라면 금리가 높은 곳을 고르는 게 합리적이에요. 한도를 넘는 금액까지 한 곳에 몰아넣는 건 금리 몇 푼보다 큰 위험을 지는 선택이에요. 금리 차이가 0.3%포인트라면 1억원 기준 1년 이자 차이는 30만원 정도예요. 이 금액과 한도 초과분을 잃을 위험을 나란히 놓고 판단하세요.</p>
+<p>새로 거래할 금융회사를 고를 때는 금리만 보지 말고 경영 공시도 한 번 보세요. 금융회사 누리집의 경영 공시에서 자기자본비율 같은 건전성 지표를 확인할 수 있어요. 한도 안에 맡긴다면 보호는 받지만, 영업정지가 생기면 지급까지 시간이 걸릴 수 있어요.</p>
+<p>통장이나 모바일 상품 화면에는 예금보험관계 표시가 있어요. 이 상품이 보호 대상인지, 어디서 보호하는지 적혀 있어요. 처음 거래하는 금융회사라면 가입 전에 이 표시부터 보세요.</p>
+<p>사업자 자금 관리 일정은 <a href="../../../../2026/12/18/간이과세-기준-1억400만원과-2027년-1월-25일-부가세-신고기한/">간이과세 기준 1억400만원과 2027년 1월 25일 부가세 신고기한</a>도 참고하세요.</p>
+<h2>자주 묻는 질문</h2>
+<h3><strong>같은 은행의 다른 지점에 나눠 넣으면 각각 1억원인지 궁금해요?</strong> 아니에요?</h3>
+<p>지점과 상품을 모두 합쳐 금융회사 단위로 1억원이에요. 정기예금, 적금, 입출금 통장 잔액까지 모두 더해서 봐요.</p>
+<h3><strong>9월 1일 전에 가입한 예금도 1억원까지 보호되는지 알고 싶어요?</strong> 가입 시점과 상관없이 2025년 9월 1일 이후에는 1억원까지 보호돼요?</h3>
+<p>따로 신청하거나 상품을 바꿀 필요는 없어요.</p>
+<h3><strong>인터넷전문은행도 예금자보호가 되는지 궁금해요?</strong> 인터넷전문은행도 은행이라 예금보험공사 보호 대상이에요?</h3>
+<p>다른 은행과 마찬가지로 회사별 1억원이 적용돼요. 파킹통장과 정기예금이 같은 회사라면 둘을 합쳐 계산해요.</p>
+<h3><strong>보호 한도를 넘는 돈은 전부 잃는 건지 알고 싶어요?</strong> 한도를 넘는 금액은 보험금으로 받지 못해요?</h3>
+<p>금융회사 파산 절차에서 남은 재산이 있으면 다른 채권자와 비율에 따라 일부를 돌려받을 수 있지만 금액은 장담할 수 없어요.</p>
+<h3><strong>연금저축을 같은 은행에 두면 일반 예금 한도가 줄어드는지 궁금해요?</strong> 연금저축은 일반 예금과 따로 1억원까지 보호해요?</h3>
+<p>일반 예금 한도에서 빠지지 않아요. 다만 연금저축 가운데 펀드형은 보호 대상이 아니에요.</p>
+<p>오늘은 만기가 가장 가까운 예금 하나의 금융회사 이름과 만기 원리금을 확인하고, 같은 회사에 든 다른 통장 잔액과 더해 1억원을 넘는지 계산해 보세요.</p>
+<p>공식 출처: <a href="https://www.kdic.or.kr" target="_blank" rel="noopener nofollow">예금보험공사</a>, <a href="https://www.law.go.kr/법령/예금자보호법" target="_blank" rel="noopener nofollow">예금자보호법</a>, <a href="https://www.fsc.go.kr" target="_blank" rel="noopener nofollow">금융위원회</a></p>
+</div>
+    <div class="tag-row"><a class="chip" href="../../../../tag/예금자보호-1억원/">#예금자보호 1억원</a><a class="chip" href="../../../../tag/예금자보호-한도/">#예금자보호 한도</a><a class="chip" href="../../../../tag/예금-분산-예치/">#예금 분산 예치</a><a class="chip" href="../../../../tag/정기예금-만기-재예치/">#정기예금 만기 재예치</a><a class="chip" href="../../../../tag/저축은행-예금자보호/">#저축은행 예금자보호</a><a class="chip" href="../../../../tag/상호금융-예금보호/">#상호금융 예금보호</a></div>
+      <div class="post-dates bottom"><span>기준일 <time datetime="2026-12-19">2026년 12월 19일</time></span><span class="dotsep">·</span><span>최종 수정 <time datetime="2026-12-19">2026년 12월 19일</time></span></div>
+  </article>
+  <nav class="pager"><span class="empty"></span><a class="next" href="../../../../2026/12/19/의료비-세액공제-총급여-3퍼센트-문턱과-실손보험금-차감-계산/"><span class="dir">이전 글 →</span><span class="ttl">의료비 세액공제 총급여 3퍼센트 문턱과 실손보험금 차감 계산</span></a></nav>
+  <section class="related"><h2>함께 보면 좋은 글</h2><ul class="post-list"><li>
+  <div class="entry">
+    <h3 class="entry-title"><a href="../../../../2026/12/18/연금저축-개인형-퇴직연금-12월-납입-900만원-한도와-환급액-계산/">연금저축 개인형 퇴직연금 12월 납입 900만원 한도와 환급액 계산</a></h3>
+    <p class="entry-sum">올해 연금저축과 IRP에 넣은 돈은 12월 31일 입금분까지 2026년 연말정산에 들어가요. 두 계좌를 합쳐 900만원까지 공제 대상이에요. 총급여 5,500만원 이하라면 넣은 돈의 16.5%를 돌려받아요. 900만원을 다 채우면 최대 148만 5천원이죠.</p>
+    <div class="entry-meta"><a class="chip" href="../../../../category/economy-tax/">경제·세무</a><time datetime="2026-12-18">2026년 12월 18일</time></div>
+  </div>
+</li><li>
+  <div class="entry">
+    <h3 class="entry-title"><a href="../../../../2026/12/18/간이과세-기준-1억400만원과-2027년-1월-25일-부가세-신고기한/">간이과세 기준 1억400만원과 2027년 1월 25일 부가세 신고기한</a></h3>
+    <p class="entry-sum">간이과세자는 2026년 1년 치 부가세를 2027년 1월 25일까지 신고하고 내요. 4,800만원 미만이면 낼 세금은 없지만 신고는 해야 하죠. 일반과세자의 7월부터 12월까지 2기 확정신고 기한도 같은 날이에요.</p>
+    <div class="entry-meta"><a class="chip" href="../../../../category/economy-tax/">경제·세무</a><time datetime="2026-12-18">2026년 12월 18일</time></div>
+  </div>
+</li></ul></section>
+</main>
+<footer class="site-footer"><div class="inner">
+  <div class="brand"><span class="dot"></span>라이프토픽</div>
+  <p>생활·경제·문화 알짜 정보 매거진</p>
+  <p>일상에 필요한 정보를, 더 쉽게 이해할 수 있도록.</p>
+  <div class="foot-links">
+    <a href="../../../../">전체 글</a>
+    <a href="../../../../라이프토픽-소개/">소개</a>
+    <a href="../../../../연락처/">연락처</a>
+    <a href="../../../../개인정보처리방침/">개인정보처리방침</a>
+    <a href="../../../../feed.xml">RSS</a>
+  </div>
+  <p class="copy">&copy; 라이프토픽 · LifeTopic</p>
+</div></footer>
+</body>
+</html>
