@@ -1287,3 +1287,193 @@
   .site-nav a { padding: 0 9px; font-size: 14px; }
   .site-nav a[aria-current="page"] { display: none; }
 }
+
+/* ── 계산기 결과 아래 맞춤 핫딜 1개 (build.py 가 data/deal_match.json + deals.json 으로 채운다) ── */
+.deal-match {
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--site-card, #FFFFFF);
+  border: 1px solid var(--site-line, #E7E3DC);
+  border-radius: 16px;
+  color: var(--site-ink, #1C1917);
+  font-family: var(--site-font, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif);
+  box-sizing: border-box;
+}
+
+.deal-match *,
+.deal-match *::before,
+.deal-match *::after {
+  box-sizing: border-box;
+}
+
+.deal-match__eyebrow {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 700;
+  color: var(--site-act-strong, #4C1D95);
+}
+
+.deal-match__lead {
+  margin: 4px 0 12px;
+  font-size: 17px;
+  line-height: 25px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.deal-match__card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px;
+  background: var(--site-card, #FFFFFF);
+  border: 1px solid var(--site-line, #E7E3DC);
+  border-radius: 16px;
+  color: var(--site-ink, #1C1917);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.deal-match__card:hover,
+.deal-match__card:active {
+  background: var(--site-line-2, #F4F1EC);
+}
+
+.deal-match__img {
+  flex: none;
+  display: block;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--site-line-2, #F4F1EC);
+}
+
+.deal-match__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deal-match__body {
+  flex: 1 1 auto;
+  display: block;
+  min-width: 0;
+}
+
+.deal-match__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.deal-match__meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--site-sub, #57534E);
+}
+
+.deal-match__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin-top: 4px;
+}
+
+.deal-match__price em {
+  font-style: normal;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--site-warn, #BE123C);
+}
+
+.deal-match__price b {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.deal-match__price s {
+  flex: 1 0 100%;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--site-mute, #8A857E);
+}
+
+.deal-match__bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: var(--site-line, #E7E3DC);
+  overflow: hidden;
+}
+
+.deal-match__bar i {
+  display: block;
+  height: 6px;
+  border-radius: 10px;
+  background: var(--site-act, #5B21B6);
+}
+
+.deal-match__arrow {
+  flex: none;
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--site-mute, #8A857E);
+}
+
+.deal-match__note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--site-mute, #8A857E);
+}
+
+/* 접어 둔 선택 입력 (상여금·연차수당 등) */
+details.field-group > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0 0;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+details.field-group[open] > summary {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 400px) {
+  .deal-match__img {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+/* hidden 속성이 flex 등 컴포넌트 display 에 지지 않게 */
+.site-body [hidden],
+[hidden] {
+  display: none !important;
+}
+
+/* fieldset(접이식 선택 입력) 기본 min-width 때문에 320px 에서 가로로 넘치지 않게 */
+.field-group {
+  min-width: 0;
+}

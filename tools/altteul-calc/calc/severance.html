@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금 계산기 — 2027년 기준 근속연수·평균임금으로 바로 계산</title>
+<meta name="description" content="입사일과 퇴사일, 최근 3개월 월급을 넣으면 근속연수와 1일 평균임금으로 퇴직금을 바로 계산합니다. 상여금·연차수당 합산과 1년 미만 0원 안내까지.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://lifetopicblog.com/tools/altteul-calc/calc/severance.html">
+<meta property="og:title" content="퇴직금 계산기 — 2027년 기준 근속연수·평균임금으로 바로 계산">
+<meta property="og:description" content="입사일과 퇴사일, 최근 3개월 월급을 넣으면 근속연수와 1일 평균임금으로 퇴직금을 바로 계산합니다.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/altteul-calc/calc/severance.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"퇴직금 계산기","url":"https://lifetopicblog.com/tools/altteul-calc/calc/severance.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/tools/altteul-calc/"},{"@type":"ListItem","position":2,"name":"퇴직금 계산기","item":"https://lifetopicblog.com/tools/altteul-calc/calc/severance.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퇴직금은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 동안 받은 임금 총액을 그 기간의 달력 일수로 나눈 값입니다."}},{"@type":"Question","name":"1년을 못 채우면 퇴직금을 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"근로자퇴직급여 보장법은 계속 근로기간이 1년 이상인 근로자에게 퇴직금을 주도록 합니다. 1년 미만이면 이 계산기에서도 0원으로 표시됩니다."}},{"@type":"Question","name":"상여금과 연차수당도 퇴직금에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직 전 3개월 동안 지급된 상여금과 연차수당은 평균임금에 포함됩니다. 상여금·연차수당 더하기를 열어 최근 3개월 합계를 넣으면 같이 계산합니다."}},{"@type":"Question","name":"2027년 최저임금도 퇴직금에 영향을 주나요?","acceptedAnswer":{"@type":"Answer","text":"네. 2027년 최저임금은 시간급 10,700원, 월 환산 2,236,300원(209시간 기준)입니다. 월급이 오르면 평균임금도 올라 퇴직금이 함께 늘어납니다."}},{"@type":"Question","name":"나오는 금액은 세전인가요?","acceptedAnswer":{"@type":"Answer","text":"세전 금액입니다. 퇴직소득세는 근속연수공제와 환산급여로 따로 계산해 회사가 원천징수합니다."}}]}</script>
+</head>
+<body class="site-body">
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../index.html">← 알뜰 계산소</a>
+    <nav class="site-nav" aria-label="계산기">
+      <a href="salary.html">실수령</a><a href="gift.html">경조사비</a><a href="annual.html">연차수당</a><a href="lunch.html">점심값</a><a href="severance.html" aria-current="page">퇴직금</a><a href="electricity.html">전기요금</a><a href="impulse.html">지름신</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap site-wrap--narrow">
+  <h1>퇴직금 계산기</h1>
+  <p class="lead">입사일·퇴사일과 최근 3개월 월급만 넣으면 근속연수와 1일 평균임금으로 퇴직금을 바로 계산합니다. 입력한 값은 저장하지도 보내지도 않습니다.</p>
+
+  <section class="result-hero" aria-label="결과 요약" aria-live="polite">
+    <p class="result-hero__eyebrow">세전 퇴직금</p>
+    <b class="result-hero__num" id="sev-result">14,681,954원</b>
+    <p class="result-hero__sub">
+      <span>근속 <b id="sev-years">5년 0개월</b></span>
+      <span>1일 평균임금 <b id="sev-daily">97,826원</b></span>
+    </p>
+  </section>
+
+<!-- DEALMATCH:START -->
+<section class="deal-match" aria-label="이 계산기와 함께 보는 오늘의 핫딜" data-deal-index="1" data-price="12800">
+  <p class="deal-match__eyebrow">이 계산기와 함께 보는 오늘의 핫딜 · 제휴 링크</p>
+  <p class="deal-match__lead">퇴직금 들어오면 소소하게 바꾸고 싶은 것</p>
+  <a class="deal-match__card" href="https://naver.me/F2LlNVfC" target="_blank" rel="sponsored nofollow noopener">
+    <span class="deal-match__img"><img src="https://shop-phinf.pstatic.net/20261013_245/1791860637363xsfwP_JPEG/64792768632583336_454392402.jpg" alt="샤오미 레드미 버즈 6 플레이 PLAY 무선 이어폰 인이어 블루투스 화이트" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+    <span class="deal-match__body">
+      <span class="deal-match__name">샤오미 레드미 버즈 6 플레이 PLAY 무선 이어폰 인이어 블루투스 화이트</span>
+      <span class="deal-match__meta">네이버 쇼핑커넥트, 평점 4.91 리뷰 445</span>
+      <span class="deal-match__price"><em>74%</em><b>12,800원</b><s>정가 48,800원</s></span>
+      <span class="deal-match__bar" role="img" aria-label="정가 대비 26%"><i style="width:26%"></i></span>
+    </span>
+    <span class="deal-match__arrow" aria-hidden="true">→</span>
+  </a>
+  <p class="deal-match__note">가격은 2026-12-21 11:45 기준이며 바뀔 수 있습니다. 결제 전 판매처에서 확인하세요.</p>
+</section>
+<!-- DEALMATCH:END -->
+
+  <section class="panel" aria-label="입력">
+    <div class="field">
+      <label for="sev-start">입사일</label>
+      <div class="field-input"><input type="date" id="sev-start" value="2022-01-01"></div>
+    </div>
+    <div class="field">
+      <label for="sev-end">퇴사일 (마지막으로 일한 날)</label>
+      <div class="field-input"><input type="date" id="sev-end" value="2026-12-31"></div>
+    </div>
+    <div class="field">
+      <label for="sev-monthly">최근 3개월 월 평균 급여 (세전)</label>
+      <div class="field-input"><input type="number" id="sev-monthly" value="3000000" min="0" step="10000" inputmode="numeric"><span>원</span></div>
+      <div class="chip-row" role="group" aria-label="월급 빠른 선택">
+        <button type="button" class="chip" data-target="sev-monthly" data-value="2236300" aria-pressed="false">2027 최저임금 2,236,300원</button>
+        <button type="button" class="chip" data-target="sev-monthly" data-value="2500000" aria-pressed="false">250만원</button>
+        <button type="button" class="chip is-on" data-target="sev-monthly" data-value="3000000" aria-pressed="true">300만원</button>
+        <button type="button" class="chip" data-target="sev-monthly" data-value="4000000" aria-pressed="false">400만원</button>
+      </div>
+    </div>
+    <details class="field-group sev-more">
+      <summary>상여금·연차수당 더하기 (선택)</summary>
+      <div class="field">
+        <label for="sev-bonus">최근 3개월 동안 받은 상여금·연차수당 합계</label>
+        <div class="field-input"><input type="number" id="sev-bonus" value="0" min="0" step="10000" inputmode="numeric"><span>원</span></div>
+      </div>
+      <p class="note">퇴직 전 3개월에 지급된 상여금과 연차수당은 평균임금에 포함됩니다. 3개월 밖의 상여금은 12개월 합계의 3/12로 넣으세요.</p>
+    </details>
+  </section>
+
+  <section class="panel" aria-label="계산 내역">
+    <p class="panel__title">계산 내역</p>
+    <ul class="result-rows">
+      <li><span class="result-rows__label">재직일수<small id="sev-row-days-note">2022-01-01 ~ 2026-12-31</small></span><span class="result-rows__val" id="sev-row-days">1,826일</span></li>
+      <li><span class="result-rows__label">근속연수<small>재직일수 ÷ 365</small></span><span class="result-rows__val" id="sev-row-years">5.00년</span></li>
+      <li><span class="result-rows__label">최근 3개월 급여 총액<small id="sev-row-total-note">월 3,000,000원 × 3개월 ÷ 92일</small></span><span class="result-rows__val" id="sev-row-total">9,000,000원</span></li>
+      <li><span class="result-rows__label">1일 평균임금<small>3개월 급여 총액 ÷ 92일</small></span><span class="result-rows__val" id="sev-row-daily">97,826원</span></li>
+      <li><span class="result-rows__label">1개월 치 평균임금<small>1일 평균임금 × 30일</small></span><span class="result-rows__val" id="sev-row-month">2,934,783원</span></li>
+      <li class="is-total"><span class="result-rows__label">퇴직금 (세전)<small id="sev-row-formula">1일 평균임금 × 30일 × 5.00년</small></span><span class="result-rows__val" id="sev-row-amount">14,681,954원</span></li>
+    </ul>
+    <p class="note" id="sev-warn" hidden>재직기간이 1년 미만이면 퇴직금은 0원입니다. (계속 근로기간 1년 이상)</p>
+  </section>
+
+  <div class="ad-slot" data-ad-placement="mid" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <h3>퇴직금은 어떻게 계산하나요?</h3>
+    <p>1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직 전 3개월 동안 받은 임금 총액을 그 기간의 달력 일수로 나눈 값입니다.</p>
+    <h3>1년을 못 채우면 퇴직금을 못 받나요?</h3>
+    <p>근로자퇴직급여 보장법은 계속 근로기간이 1년 이상인 근로자에게 퇴직금을 주도록 합니다. 1년 미만이면 이 계산기에서도 0원으로 표시됩니다.</p>
+    <h3>상여금과 연차수당도 퇴직금에 들어가나요?</h3>
+    <p>퇴직 전 3개월 동안 지급된 상여금과 연차수당은 평균임금에 포함됩니다. 위의 ‘상여금·연차수당 더하기’를 열어 최근 3개월 합계를 넣으면 같이 계산합니다.</p>
+    <h3>2027년 최저임금도 퇴직금에 영향을 주나요?</h3>
+    <p>네. 2027년 최저임금은 시간급 10,700원, 월 환산 2,236,300원(209시간 기준)입니다. 월급이 오르면 평균임금도 올라 퇴직금이 함께 늘어납니다.</p>
+    <h3>나오는 금액은 세전인가요?</h3>
+    <p>세전 금액입니다. 퇴직소득세는 근속연수공제와 환산급여로 따로 계산해 회사가 원천징수합니다.</p>
+  </section>
+
+  <p class="note">2027년 기준 · 근로자퇴직급여 보장법(계속 근로 1년 이상) · 세전 금액 · 퇴직소득세 별도. 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 봅니다(근로기준법 시행령 제2조).</p>
+
+  <div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<nav class="more-calcs" aria-label="관련 계산기">
+  <p class="more-calcs__title">다른 계산기도 써 보세요</p>
+  <div class="more-calcs__list"><a href="salary.html">실수령액 계산기</a><a href="gift.html">경조사비 계산기</a><a href="annual.html">연차수당 계산기</a><a href="lunch.html">점심값 계산기</a><a href="electricity.html">전기요금 계산기</a><a href="impulse.html">지름신 방어 계산기</a><a href="../index.html#table-h">오늘 핫딜 비교표</a></div>
+</nav>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가 3,700여 개를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+    <a href="https://raun-lifetip.blogspot.com" target="_blank" rel="noopener"><b>생활 꿀팁 &amp; 정보통</b><span>구글 블로거 생활 정보 글</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="../contact.html">문의</a></nav>
+  <p>이 페이지의 상품 링크는 제휴 링크이며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
+  <p>운영자 <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener">오늘의 핫딜 특가</a> · © 2026 알뜰 계산소</p>
+</div></footer>
+<script>
+(function () {
+  var DAY = 86400000;
+  function el(id) { return document.getElementById(id); }
+  function num(id) { var n = parseFloat(el(id).value); return isFinite(n) && n > 0 ? n : 0; }
+  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n) { return fmt(n) + '원'; }
+  function text(id, s) { el(id).textContent = s; }
+  function parseDate(id) {
+    var v = el(id).value;
+    if (!v) return null;
+    var p = v.split('-');
+    return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function iso(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+  }
+  function minusMonths(ms, n) {
+    var d = new Date(ms);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() - n, day = d.getUTCDate();
+    while (m < 0) { m += 12; y -= 1; }
+    var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    if (day > last) day = last;
+    return Date.UTC(y, m, day);
+  }
+  function yearsText(days) {
+    var y = Math.floor(days / 365);
+    var rest = days - y * 365;
+    var mo = Math.floor(rest / 30.4375);
+    return y + '년 ' + mo + '개월';
+  }
+  function syncChips() {
+    var chips = document.querySelectorAll('.chip[data-target]');
+    Array.prototype.forEach.call(chips, function (c) {
+      var input = el(c.getAttribute('data-target'));
+      var on = parseFloat(input.value) === parseFloat(c.getAttribute('data-value'));
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function render() {
+    var s = parseDate('sev-start'), e = parseDate('sev-end');
+    var monthly = num('sev-monthly'), bonus = num('sev-bonus');
+    var valid = s !== null && e !== null && e >= s;
+    var days = valid ? Math.floor((e - s) / DAY) + 1 : 0;
+    var months3Start = valid ? minusMonths(e, 3) : 0;
+    var d3 = valid ? Math.floor((e - months3Start) / DAY) : 0;
+    if (d3 <= 0) d3 = 92;
+    var total3 = monthly * 3 + bonus;
+    var daily = d3 > 0 ? total3 / d3 : 0;
+    var years = days / 365;
+    var eligible = days >= 365;
+    var amount = eligible ? daily * 30 * years : 0;
+
+    text('sev-result', won(amount));
+    text('sev-years', valid ? yearsText(days) : '—');
+    text('sev-daily', won(daily));
+    text('sev-row-days', fmt(days) + '일');
+    text('sev-row-days-note', valid ? iso(s) + ' ~ ' + iso(e) : '날짜를 확인하세요');
+    text('sev-row-years', years.toFixed(2) + '년');
+    text('sev-row-total', won(total3));
+    text('sev-row-total-note', '월 ' + won(monthly) + ' × 3개월' + (bonus > 0 ? ' + 상여 ' + won(bonus) : '') + ' ÷ ' + d3 + '일');
+    text('sev-row-daily', won(daily));
+    text('sev-row-month', won(daily * 30));
+    text('sev-row-formula', '1일 평균임금 × 30일 × ' + years.toFixed(2) + '년');
+    text('sev-row-amount', won(amount));
+    el('sev-warn').hidden = eligible;
+    syncChips();
+  }
+
+  ['sev-start', 'sev-end', 'sev-monthly', 'sev-bonus'].forEach(function (id) {
+    el(id).addEventListener('input', render);
+    el(id).addEventListener('change', render);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-target]'), function (c) {
+    c.addEventListener('click', function () {
+      var input = el(c.getAttribute('data-target'));
+      input.value = c.getAttribute('data-value');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+  render();
+})();
+</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/ads.js" defer></script>
+</body>
+</html>

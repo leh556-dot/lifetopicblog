@@ -20,6 +20,8 @@ DEFAULT_SITE = "https://raun-hub.pages.dev"
 DEALS_RE = re.compile(r"(<!-- DEALS:START -->)(.*?)(<!-- DEALS:END -->)", re.S)
 TABLE_RE = re.compile(r"(<!-- DEALSTABLE:START -->)(.*?)(<!-- DEALSTABLE:END -->)", re.S)
 JSONLD_RE = re.compile(r"(<!-- JSONLD:DEALS:START -->)(.*?)(<!-- JSONLD:DEALS:END -->)", re.S)
+MATCH_RE = re.compile(r"(<!-- DEALMATCH:START -->)(.*?)(<!-- DEALMATCH:END -->)", re.S)
+MATCH_CFG = ROOT / "data" / "deal_match.json"
 
 
 def won(n):
@@ -148,6 +150,69 @@ def inject(text, deals):
     return text
 
 
+def load_match_config():
+    if not MATCH_CFG.exists():
+        return {}
+    with open(MATCH_CFG, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def match_deal(deals, spec):
+    """주제별 맞춤 핫딜 1개. keys 가 상품 이름에 있으면 3점, 분류에 있으면 1점.
+    점수가 같으면 할인율 → 아끼는 돈 → 먼저 나온 순(결정론)."""
+    keys = [str(k) for k in (spec.get("keys") or [])]
+    best = None
+    for idx, d in enumerate(deals):
+        name = str(d.get("name") or "")
+        cat = str(d.get("cat") or "")
+        score = sum(3 for k in keys if k in name) + sum(1 for k in keys if k in cat)
+        rank = (score, off_percent(d), save_amount(d), -idx)
+        if best is None or rank > best[0]:
+            best = (rank, d)
+    return (best[0][0] if best else 0), (best[1] if best else None)
+
+
+def render_deal_match(deal, spec, deals):
+    """계산기 결과 영역 바로 아래에 붙는 맞춤 핫딜 1개(제휴 링크)."""
+    lead = esc(spec.get("lead") or "이 계산기와 함께 보는 오늘의 핫딜")
+    ratio = price_ratio(deal)
+    basis = str(deal.get("basis") or "").strip()
+    meta = '<span class="deal-match__meta">{}</span>'.format(esc(basis)) if basis else ""
+    checked = str(deal.get("checked") or "").strip() or "2026년 12월 26일"
+    return ("\n".join([
+        '<section class="deal-match" aria-label="이 계산기와 함께 보는 오늘의 핫딜" data-deal-index="{idx}" data-price="{price_n}">'.format(
+            idx=deals.index(deal), price_n=int(deal["price"])),
+        '  <p class="deal-match__eyebrow">이 계산기와 함께 보는 오늘의 핫딜 · 제휴 링크</p>',
+        '  <p class="deal-match__lead">{lead}</p>'.format(lead=lead),
+        '  <a class="deal-match__card" href="{url}" target="_blank" rel="sponsored nofollow noopener">'.format(url=esc(deal["url"])),
+        '    <span class="deal-match__img"><img src="{img}" alt="{name}" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>'.format(
+            img=esc(deal["img"]), name=esc(deal["name"])),
+        '    <span class="deal-match__body">',
+        '      <span class="deal-match__name">{name}</span>'.format(name=esc(deal["name"])),
+        '      {meta}'.format(meta=meta),
+        '      <span class="deal-match__price"><em>{off}%</em><b>{price}</b><s>정가 {was}</s></span>'.format(
+            off=off_percent(deal), price=won(deal["price"]), was=won(deal.get("was") or 0)),
+        '      <span class="deal-match__bar" role="img" aria-label="정가 대비 {ratio}%"><i style="width:{ratio}%"></i></span>'.format(ratio=ratio),
+        '    </span>',
+        '    <span class="deal-match__arrow" aria-hidden="true">→</span>',
+        '  </a>',
+        '  <p class="deal-match__note">가격은 {checked} 기준이며 바뀔 수 있습니다. 결제 전 판매처에서 확인하세요.</p>'.format(
+            checked=esc(checked)),
+        '</section>',
+    ]))
+
+
+def inject_deal_match(text, spec, deals):
+    if not MATCH_RE.search(text):
+        return text, False
+    score, deal = match_deal(deals, spec)
+    if deal is None:
+        return text, False
+    block = render_deal_match(deal, spec, deals)
+    new = MATCH_RE.sub(lambda m: m.group(1) + "\n" + block + "\n" + m.group(3), text)
+    return new, True
+
+
 def read(path):
     with open(path, "r", encoding="utf-8", newline="") as f:
         return f.read()
@@ -196,6 +261,29 @@ def main():
 
     index_path = ROOT / "index.html"
     write_if_changed(index_path, inject(read(index_path), deals))
+
+    # 계산기 결과 아래 맞춤 핫딜 1개 — calc/*.html 전부에 마커가 있어야 한다
+    cfg = load_match_config()
+    calc_files = sorted((ROOT / "calc").glob("*.html"))
+    missing, matched = [], []
+    for p in calc_files:
+        key = p.stem
+        spec = cfg.get(key) or {}
+        text = read(p)
+        if not MATCH_RE.search(text):
+            missing.append(p.name)
+            continue
+        new_text, ok = inject_deal_match(text, spec, deals)
+        if not ok:
+            missing.append(p.name)
+            continue
+        write_if_changed(p, new_text)
+        score, deal = match_deal(deals, spec)
+        matched.append("{}→{} ({}점)".format(key, deal["name"][:24], score))
+    if missing:
+        raise SystemExit("DEALMATCH 마커가 없는 계산기 페이지: " + ", ".join(missing))
+    for line in matched:
+        print("  맞춤 핫딜 " + line)
 
     replaced = 0
     site = current_site_url()

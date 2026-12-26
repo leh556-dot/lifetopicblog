@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지름신 방어 계산기 — 살까 말까 3초 만에 계산</title>
+<meta name="description" content="사고 싶은 물건 가격과 내 시급, 고민한 날을 넣으면 일해야 하는 시간, 지름신 방어 점수, 72시간 규칙까지 계산해 충동구매를 참게 도와줍니다.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://lifetopicblog.com/tools/altteul-calc/calc/impulse.html">
+<meta property="og:title" content="지름신 방어 계산기 — 살까 말까 3초 만에 계산">
+<meta property="og:description" content="물건 값을 시급으로 나눠 일한 시간과 지름신 방어 점수를 계산합니다. 72시간 규칙까지.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/altteul-calc/calc/impulse.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"지름신 방어 계산기","url":"https://lifetopicblog.com/tools/altteul-calc/calc/impulse.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/tools/altteul-calc/"},{"@type":"ListItem","position":2,"name":"지름신 방어 계산기","item":"https://lifetopicblog.com/tools/altteul-calc/calc/impulse.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"지름신 방어 점수는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"일해서 버는 시간, 갖고 싶은 마음의 강도, 고민한 날, 비슷한 물건 보유 여부, 월 실수령 대비 가격 비중 다섯 가지 점수를 더해 100점으로 맞춘 값입니다. 높을수록 하루 이틀 더 생각해 보라는 신호입니다."}},{"@type":"Question","name":"72시간 규칙이 뭐예요?","acceptedAnswer":{"@type":"Answer","text":"사고 싶은 물건은 장바구니에만 넣고 3일 뒤에 다시 보라는 충동구매 방지 규칙입니다. 며칠째 고민 칸에 3을 넣어 다시 계산해 보세요."}},{"@type":"Question","name":"점수가 낮으면 바로 사도 되나요?","acceptedAnswer":{"@type":"Answer","text":"점수는 참고 기준입니다. 꼭 필요한 물건인지, 이미 비슷한 게 있는지, 다음 달 카드값에 무리가 없는지는 한 번 더 따져 보세요."}},{"@type":"Question","name":"최저시급 10,700원은 무슨 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"2027년 적용 최저임금입니다(고용노동부고시 제2026-60호). 월 209시간 기준 2,236,300원이며, 시급이 다르면 내 시급 칸에 바꿔 넣으면 됩니다."}},{"@type":"Question","name":"일한 시간은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"물건 가격을 내 시급으로 나눈 뒤 60을 곱해 분으로 바꿉니다. 예를 들어 39,000원짜리를 시급 10,700원으로 사려면 218.7분, 약 3시간 39분을 일해야 합니다."}}]}</script>
+</head>
+<body class="site-body">
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../index.html">← 알뜰 계산소</a>
+    <nav class="site-nav" aria-label="계산기">
+      <a href="salary.html">실수령</a><a href="gift.html">경조사비</a><a href="annual.html">연차수당</a><a href="lunch.html">점심값</a><a href="severance.html">퇴직금</a><a href="electricity.html">전기요금</a><a href="impulse.html" aria-current="page">지름신</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap site-wrap--narrow">
+  <h1>지름신 방어 계산기</h1>
+  <p class="lead">물건 값과 내 시급을 넣으면 이 물건을 사기 위해 일해야 하는 시간과 ‘지금 사도 되는지’ 점수를 계산합니다. 입력한 값은 저장하지도 보내지도 않습니다.</p>
+
+  <section class="result-hero" aria-label="결과 요약" aria-live="polite">
+    <p class="result-hero__eyebrow">지름신 방어 점수 (100점 만점)</p>
+    <b class="result-hero__num" id="im-score">46점</b>
+    <p class="result-hero__sub">
+      <span>판정 <b id="im-verdict">장바구니에만 넣고 72시간</b></span>
+      <span>일해서 <b id="im-work">3시간 39분</b></span>
+    </p>
+  </section>
+
+<!-- DEALMATCH:START -->
+<section class="deal-match" aria-label="이 계산기와 함께 보는 오늘의 핫딜" data-deal-index="9" data-price="3900">
+  <p class="deal-match__eyebrow">이 계산기와 함께 보는 오늘의 핫딜 · 제휴 링크</p>
+  <p class="deal-match__lead">참은 김에, 오늘 핫딜 최저가 하나만</p>
+  <a class="deal-match__card" href="https://naver.me/G6Rgacwz" target="_blank" rel="sponsored nofollow noopener">
+    <span class="deal-match__img"><img src="https://shop-phinf.pstatic.net/20200514_178/1589420642100IJAaQ_JPEG/26781380732040308_1113165628.jpg" alt="1+1 마사지볼 땅콩 지압 무료배송" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+    <span class="deal-match__body">
+      <span class="deal-match__name">1+1 마사지볼 땅콩 지압 무료배송</span>
+      <span class="deal-match__meta">네이버 쇼핑커넥트, 평점 4.7 리뷰 308</span>
+      <span class="deal-match__price"><em>74%</em><b>3,900원</b><s>정가 15,000원</s></span>
+      <span class="deal-match__bar" role="img" aria-label="정가 대비 26%"><i style="width:26%"></i></span>
+    </span>
+    <span class="deal-match__arrow" aria-hidden="true">→</span>
+  </a>
+  <p class="deal-match__note">가격은 2026-12-25 11:50 기준이며 바뀔 수 있습니다. 결제 전 판매처에서 확인하세요.</p>
+</section>
+<!-- DEALMATCH:END -->
+
+  <section class="panel" aria-label="입력">
+    <div class="field">
+      <label for="im-price">사고 싶은 물건 가격</label>
+      <div class="field-input"><input type="number" id="im-price" value="39000" min="0" step="1000" inputmode="numeric"><span>원</span></div>
+      <div class="chip-row" role="group" aria-label="가격 빠른 선택">
+        <button type="button" class="chip" data-target="im-price" data-value="9900" aria-pressed="false">9,900원</button>
+        <button type="button" class="chip" data-target="im-price" data-value="19900" aria-pressed="false">19,900원</button>
+        <button type="button" class="chip is-on" data-target="im-price" data-value="39000" aria-pressed="true">39,000원</button>
+        <button type="button" class="chip" data-target="im-price" data-value="59000" aria-pressed="false">59,000원</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="im-wage">내 시급</label>
+      <div class="field-input"><input type="number" id="im-wage" value="10700" min="0" step="100" inputmode="numeric"><span>원</span></div>
+      <div class="chip-row" role="group" aria-label="시급 빠른 선택">
+        <button type="button" class="chip is-on" data-target="im-wage" data-value="10700" aria-pressed="true">2027 최저 10,700원</button>
+        <button type="button" class="chip" data-target="im-wage" data-value="12000" aria-pressed="false">12,000원</button>
+        <button type="button" class="chip" data-target="im-wage" data-value="15000" aria-pressed="false">15,000원</button>
+        <button type="button" class="chip" data-target="im-wage" data-value="20000" aria-pressed="false">20,000원</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="im-urge">갖고 싶은 마음 (1~10)</label>
+      <div class="field-input"><input type="number" id="im-urge" value="7" min="1" max="10" step="1" inputmode="numeric"><span>점</span></div>
+      <div class="chip-row" role="group" aria-label="마음 빠른 선택">
+        <button type="button" class="chip" data-target="im-urge" data-value="3" aria-pressed="false">3 조금</button>
+        <button type="button" class="chip" data-target="im-urge" data-value="5" aria-pressed="false">5 보통</button>
+        <button type="button" class="chip is-on" data-target="im-urge" data-value="7" aria-pressed="true">7 꽤</button>
+        <button type="button" class="chip" data-target="im-urge" data-value="10" aria-pressed="false">10 미침</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="im-days">며칠째 고민 중인가요</label>
+      <div class="field-input"><input type="number" id="im-days" value="0" min="0" max="60" step="1" inputmode="numeric"><span>일</span></div>
+      <div class="chip-row" role="group" aria-label="고민 날 빠른 선택">
+        <button type="button" class="chip is-on" data-target="im-days" data-value="0" aria-pressed="true">0 오늘</button>
+        <button type="button" class="chip" data-target="im-days" data-value="1" aria-pressed="false">1일</button>
+        <button type="button" class="chip" data-target="im-days" data-value="3" aria-pressed="false">3일</button>
+        <button type="button" class="chip" data-target="im-days" data-value="7" aria-pressed="false">7일</button>
+      </div>
+    </div>
+    <div class="field">
+      <label id="im-sim-label">비슷한 물건이 이미 있나요?</label>
+      <div class="chip-row" role="group" aria-labelledby="im-sim-label">
+        <button type="button" class="chip is-on" data-sim="no" aria-pressed="true">없어요</button>
+        <button type="button" class="chip" data-sim="yes" aria-pressed="false">있어요</button>
+      </div>
+      <input type="hidden" id="im-sim" value="no">
+    </div>
+  </section>
+
+  <section class="panel" aria-label="계산 내역">
+    <p class="panel__title">계산 내역</p>
+    <ul class="result-rows">
+      <li class="is-total"><span class="result-rows__label">사려면 일해야 하는 시간<small id="im-row-work-note">39,000원 ÷ 시급 10,700원</small></span><span class="result-rows__val" id="im-row-work">3시간 39분</span></li>
+      <li><span class="result-rows__label">하루로 나누면<small>가격 ÷ 30일</small></span><span class="result-rows__val" id="im-row-day">1,300원</span></li>
+      <li><span class="result-rows__label">월 실수령 대비<small id="im-row-share-note">시급 × 209시간 = 2,236,300원</small></span><span class="result-rows__val" id="im-row-share">1.7%</span></li>
+      <li><span class="result-rows__label">최저시급 기준<small>2027 최저임금 10,700원으로 나눈 시간</small></span><span class="result-rows__val" id="im-row-min">3시간 39분</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-label="방어 점수 구성">
+    <p class="panel__title">방어 점수는 이렇게 나왔어요 (높을수록 하나 더 고민)</p>
+    <ul class="result-rows">
+      <li><span class="result-rows__label">일한 시간<small id="im-part-work-note">4시간 이상이면 30점</small></span><span class="result-rows__val" id="im-part-work">+12점</span></li>
+      <li><span class="result-rows__label">갖고 싶은 마음<small id="im-part-urge-note">마음 7/10</small></span><span class="result-rows__val" id="im-part-urge">+12점</span></li>
+      <li><span class="result-rows__label">고민한 날<small id="im-part-days-note">오늘 처음 고민</small></span><span class="result-rows__val" id="im-part-days">+20점</span></li>
+      <li><span class="result-rows__label">비슷한 물건<small id="im-part-sim-note">없음</small></span><span class="result-rows__val" id="im-part-sim">+0점</span></li>
+      <li><span class="result-rows__label">월 실수령 대비 비중<small id="im-part-share-note">1.7%</small></span><span class="result-rows__val" id="im-part-share">+2점</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-label="72시간 규칙">
+    <p class="panel__title">72시간 규칙</p>
+    <p class="note" id="im-rule">오늘 바로 결제하지 말고 3일 뒤에 다시 계산해 보세요. 그때도 마음이 같으면 그때 사도 늦지 않습니다.</p>
+    <p class="note" id="im-rule-dday">D-3 · 3일 남았습니다.</p>
+    <p class="note" id="im-alts">같은 돈이면 최저시급 10,700원으로 3시간 39분을 일해야 합니다.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-placement="mid" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <h3>지름신 방어 점수는 어떻게 계산하나요?</h3>
+    <p>일해서 버는 시간, 갖고 싶은 마음의 강도, 고민한 날, 비슷한 물건 보유 여부, 월 실수령 대비 가격 비중 다섯 가지 점수를 더해 100점으로 맞춘 값입니다. 높을수록 하루 이틀 더 생각해 보라는 신호입니다.</p>
+    <h3>72시간 규칙이 뭐예요?</h3>
+    <p>사고 싶은 물건은 장바구니에만 넣고 3일 뒤에 다시 보라는 충동구매 방지 규칙입니다. ‘며칠째 고민’ 칸에 3을 넣어 다시 계산해 보세요.</p>
+    <h3>점수가 낮으면 바로 사도 되나요?</h3>
+    <p>점수는 참고 기준입니다. 꼭 필요한 물건인지, 이미 비슷한 게 있는지, 다음 달 카드값에 무리가 없는지는 한 번 더 따져 보세요.</p>
+    <h3>최저시급 10,700원은 무슨 기준인가요?</h3>
+    <p>2027년 적용 최저임금입니다(고용노동부고시 제2026-60호). 월 209시간 기준 2,236,300원이며, 시급이 다르면 내 시급 칸에 바꿔 넣으면 됩니다.</p>
+    <h3>일한 시간은 어떻게 계산하나요?</h3>
+    <p>물건 가격을 내 시급으로 나눈 뒤 60을 곱해 분으로 바꿉니다. 예를 들어 39,000원짜리를 시급 10,700원으로 사려면 218.7분, 약 3시간 39분을 일해야 합니다.</p>
+  </section>
+
+  <p class="note">2027년 최저임금 10,700원(고용노동부고시 제2026-60호) 기준 · 세전 · 참고용 계산입니다.</p>
+
+  <div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<nav class="more-calcs" aria-label="관련 계산기">
+  <p class="more-calcs__title">다른 계산기도 써 보세요</p>
+  <div class="more-calcs__list"><a href="salary.html">실수령액 계산기</a><a href="gift.html">경조사비 계산기</a><a href="annual.html">연차수당 계산기</a><a href="lunch.html">점심값 계산기</a><a href="severance.html">퇴직금 계산기</a><a href="electricity.html">전기요금 계산기</a><a href="../index.html#table-h">오늘 핫딜 비교표</a></div>
+</nav>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가 3,700여 개를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+    <a href="https://raun-lifetip.blogspot.com" target="_blank" rel="noopener"><b>생활 꿀팁 &amp; 정보통</b><span>구글 블로거 생활 정보 글</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="../contact.html">문의</a></nav>
+  <p>이 페이지의 상품 링크는 제휴 링크이며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
+  <p>운영자 <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener">오늘의 핫딜 특가</a> · © 2026 알뜰 계산소</p>
+</div></footer>
+<script>
+(function () {
+  function el(id) { return document.getElementById(id); }
+  function num(id) { var n = parseFloat(el(id).value); return isFinite(n) && n > 0 ? n : 0; }
+  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n) { return fmt(n) + '원'; }
+  function text(id, s) { el(id).textContent = s; }
+  function timeText(mins) {
+    if (mins <= 0) return '0분';
+    var h = Math.floor(mins / 60), m = mins % 60;
+    if (h === 0) return m + '분';
+    if (m === 0) return h + '시간';
+    return h + '시간 ' + m + '분';
+  }
+  function syncChips() {
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-target]'), function (c) {
+      var on = parseFloat(el(c.getAttribute('data-target')).value) === parseFloat(c.getAttribute('data-value'));
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var sim = el('im-sim').value;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-sim]'), function (c) {
+      var on = c.getAttribute('data-sim') === sim;
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function render() {
+    var price = num('im-price');
+    var wage = num('im-wage');
+    var urgeRaw = parseFloat(el('im-urge').value);
+    var urge = isFinite(urgeRaw) ? Math.min(10, Math.max(1, urgeRaw)) : 1;
+    var daysRaw = parseFloat(el('im-days').value);
+    var days = isFinite(daysRaw) && daysRaw > 0 ? daysRaw : 0;
+    var sim = el('im-sim').value === 'yes';
+    var mins = wage > 0 ? Math.round(price / wage * 60) : 0;
+    var monthly = wage * 209;
+    var share = monthly > 0 ? price / monthly : 0;
+
+    var workScore = mins >= 480 ? 30 : (mins >= 240 ? 22 : (mins >= 120 ? 12 : (price > 0 ? 4 : 0)));
+    var urgeScore = urge >= 9 ? 20 : (urge >= 7 ? 12 : (urge >= 4 ? 6 : 2));
+    var daysScore = days <= 0 ? 20 : (days <= 2 ? 12 : (days < 7 ? 5 : 0));
+    var simScore = sim ? 18 : 0;
+    var shareScore = share >= 0.2 ? 15 : (share >= 0.1 ? 8 : 2);
+    var score = Math.min(100, workScore + urgeScore + daysScore + simScore + shareScore);
+    var verdict = score >= 70 ? '일주일 더 고민' : (score >= 40 ? '장바구니에만 넣고 72시간' : '지금 사도 괜찮아요');
+
+    text('im-score', score + '점');
+    text('im-verdict', verdict);
+    text('im-work', timeText(mins));
+    text('im-row-work', timeText(mins));
+    text('im-row-work-note', won(price) + ' ÷ 시급 ' + won(wage));
+    text('im-row-day', won(price / 30));
+    text('im-row-share', (share * 100).toFixed(1) + '%');
+    text('im-row-share-note', '시급 × 209시간 = ' + won(monthly));
+    var minMins = Math.round(price / 10700 * 60);
+    text('im-row-min', timeText(minMins));
+
+    text('im-part-work', '+' + workScore + '점');
+    text('im-part-work-note', timeText(mins) + ' · 4시간 이상 30점');
+    text('im-part-urge', '+' + urgeScore + '점');
+    text('im-part-urge-note', '마음 ' + urge + '/10');
+    text('im-part-days', '+' + daysScore + '점');
+    text('im-part-days-note', days <= 0 ? '오늘 처음 고민' : days + '일째 고민');
+    text('im-part-sim', '+' + simScore + '점');
+    text('im-part-sim-note', sim ? '이미 비슷한 물건 있음' : '없음');
+    text('im-part-share', '+' + shareScore + '점');
+    text('im-part-share-note', (share * 100).toFixed(1) + '%');
+
+    var left = Math.max(0, 3 - days);
+    if (days >= 3) {
+      text('im-rule', '3일을 넘겼습니다. 지금도 갖고 싶다면 장바구니에 남은 이유를 한 줄로 적어 보세요.');
+      text('im-rule-dday', 'D+' + fmt(days - 3) + ' · 72시간 규칙을 넘겼습니다.');
+    } else {
+      text('im-rule', '오늘 바로 결제하지 말고 ' + fmt(left) + '일 뒤에 다시 계산해 보세요. 그때도 마음이 같으면 그때 사도 늦지 않습니다.');
+      text('im-rule-dday', 'D-' + fmt(left) + ' · ' + fmt(left) + '일 남았습니다.');
+    }
+
+    var altText = '같은 돈이면 최저시급 10,700원으로 ' + timeText(minMins) + '을 일해야 합니다.';
+    var deal = document.querySelector('.deal-match');
+    var dp = deal ? parseFloat(deal.getAttribute('data-price')) : 0;
+    if (dp > 0 && price >= dp) {
+      altText += ' 오늘 핫딜 최저가 ' + won(dp) + ' 상품으로 바꾸면 ' + fmt(Math.floor(price / dp)) + '개입니다.';
+    }
+    text('im-alts', altText);
+    syncChips();
+  }
+
+  ['im-price', 'im-wage', 'im-urge', 'im-days'].forEach(function (id) {
+    el(id).addEventListener('input', render);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-target]'), function (c) {
+    c.addEventListener('click', function () {
+      var input = el(c.getAttribute('data-target'));
+      input.value = c.getAttribute('data-value');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-sim]'), function (c) {
+    c.addEventListener('click', function () {
+      el('im-sim').value = c.getAttribute('data-sim');
+      render();
+    });
+  });
+  render();
+})();
+</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/ads.js" defer></script>
+</body>
+</html>
