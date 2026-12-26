@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 연말정산 세액공제 계산기 — 자녀·연금·월세·혼인 공제와 준비서류</title>
+<meta name="description" content="2026년 귀속(2027년 신고) 연말정산에서 총급여·자녀 수·연금계좌·월세를 넣으면 자녀·연금계좌·월세·혼인·표준 세액공제 추정액과 챙길 서류를 바로 보여 줍니다.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://lifetopicblog.com/tools/altteul-calc/calc/yearend-tax.html">
+<meta property="og:title" content="2027 연말정산 세액공제 계산기 — 자녀·연금·월세·혼인 공제와 준비서류">
+<meta property="og:description" content="2026년 귀속 연말정산 세액공제를 추정하고 챙길 서류를 모아 줍니다.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/altteul-calc/calc/yearend-tax.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2027 연말정산 세액공제 계산기","url":"https://lifetopicblog.com/tools/altteul-calc/calc/yearend-tax.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/tools/altteul-calc/"},{"@type":"ListItem","position":2,"name":"2027 연말정산 세액공제 계산기","item":"https://lifetopicblog.com/tools/altteul-calc/calc/yearend-tax.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027 연말정산은 어느 연도 소득 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 1월 1일부터 12월 31일까지 번 소득을 2027년 1~2월에 회사에서 정산하는 것입니다. 이 계산기의 세액공제 금액은 2026년 귀속 기준입니다."}},{"@type":"Question","name":"자녀세액공제는 자녀가 몇 명일 때 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 귀속에는 기본공제 대상 자녀(9세 이상)가 1명이면 연 25만원, 2명이면 55만원, 3명 이상이면 55만원에 2명을 넘는 1명당 40만원을 더합니다. 2027년 귀속부터 나이 기준이 10세 이상으로 바뀝니다."}},{"@type":"Question","name":"월세 세액공제는 얼마까지 받나요?","acceptedAnswer":{"@type":"Answer","text":"총급여 5,500만원 이하면 월세액의 17%, 5,500만원 초과 8,000만원 이하면 15%입니다. 월세액은 연 1,000만원(세대주와 배우자 합산)까지 인정되어 최대 170만원입니다."}},{"@type":"Question","name":"혼인세액공제(결혼세액공제)는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 31일 이전에 혼인신고를 한 거주자가 혼인신고한 해에 생애 1회 50만원을 종합소득산출세액에서 공제받습니다. 부부가 각자 요건을 갖추면 각자 공제받을 수 있습니다."}},{"@type":"Question","name":"표준세액공제 13만원은 언제 받나요?","acceptedAnswer":{"@type":"Answer","text":"근로소득이 있는 거주자가 의료비·교육비·기부금·월세액 세액공제 등 특별소득·특별세액공제를 신청하지 않으면 연 13만원을 받습니다. 이 계산기에서는 월세액을 0원으로 두면 자동으로 13만원을 반영합니다."}},{"@type":"Question","name":"연금계좌 세액공제 한도는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"연금저축 600만원, 연금저축과 퇴직연금(IRP·DC) 합산 900만원까지 세액공제 대상입니다. 공제율은 총급여 5,500만원 이하면 15%, 초과면 12%입니다."}}]}</script>
+<style>
+.field select{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.field select:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:0}
+.yj-list{display:grid;gap:8px}
+.yj-check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.yj-check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.yj-check b{display:block;font-size:15px;line-height:22px}
+.yj-check__d{display:block;font-size:13px;line-height:19px;color:var(--ink-2)}
+.yj-check__docs{display:block;font-size:12px;line-height:18px;color:var(--ink-3)}
+.yj-check.is-auto{background:var(--accent-soft);cursor:default}
+.yj-warn{margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#FFF7ED;font-size:14px;line-height:21px}
+.yj-table-wrap{overflow-x:auto}
+.yj-table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.yj-table th,.yj-table td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.yj-table th{white-space:nowrap;color:var(--ink-2);font-weight:600}
+.hub-chips a.hub-chip{display:inline-flex;align-items:center;text-decoration:none}
+</style>
+</head>
+<body class="site-body">
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../index.html">← 알뜰 계산소</a>
+    <nav class="site-nav" aria-label="계산기">
+      <a href="salary.html">실수령</a><a href="gift.html">경조사비</a><a href="annual.html">연차수당</a><a href="lunch.html">점심값</a><a href="severance.html">퇴직금</a><a href="electricity.html">전기요금</a><a href="impulse.html">지름신</a><a href="yearend-tax.html" aria-current="page">연말정산</a><a href="youth-benefit.html">청년혜택</a><a href="freelancer-refund.html">3.3% 환급</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap site-wrap--narrow">
+  <h1>2027 연말정산 세액공제 계산기</h1>
+  <p class="lead">2026년 귀속(2027년 1~2월 연말정산) 기준입니다. 총급여·자녀 수·연금계좌·월세를 넣으면 받을 수 있는 세액공제를 추정하고, 체크한 항목의 준비서류를 모아 줍니다. 입력한 값은 저장하지도 보내지도 않습니다.</p>
+
+  <section class="result-hero" aria-label="결과 요약" aria-live="polite">
+    <p class="result-hero__eyebrow">예상 세액공제 합계 (추정)</p>
+    <b class="result-hero__num" id="yj-total">2,374,000원</b>
+    <p class="result-hero__sub">
+      <span>자녀 <b id="yj-sub-child">250,000원</b></span>
+      <span>연금계좌 <b id="yj-sub-pension">900,000원</b></span>
+      <span>월세 <b id="yj-sub-rent">1,224,000원</b></span>
+      <span>표준 <b id="yj-sub-standard">0원</b></span>
+    </p>
+  </section>
+
+  <!-- DEALMATCH:START -->
+<section class="deal-match" aria-label="이 계산기와 함께 보는 오늘의 핫딜" data-deal-index="0" data-price="9900">
+  <p class="deal-match__eyebrow">이 계산기와 함께 보는 오늘의 핫딜 · 제휴 링크</p>
+  <p class="deal-match__lead">환급받은 세금, 겨울 집에서 편하게 신을 것</p>
+  <a class="deal-match__card" href="https://naver.me/xoG6AnVr" target="_blank" rel="sponsored nofollow noopener">
+    <span class="deal-match__img"><img src="https://shop-phinf.pstatic.net/20250930_193/1759220614208fMbTU_JPEG/13799111097933948_18654125.jpg" alt="[도씨] 윈터 벨벳 룸슈즈 실내화 슬리퍼" width="160" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+    <span class="deal-match__body">
+      <span class="deal-match__name">[도씨] 윈터 벨벳 룸슈즈 실내화 슬리퍼</span>
+      <span class="deal-match__meta">네이버 쇼핑커넥트, 평점 4.84 리뷰 256</span>
+      <span class="deal-match__price"><em>75%</em><b>9,900원</b><s>정가 39,900원</s></span>
+      <span class="deal-match__bar" role="img" aria-label="정가 대비 25%"><i style="width:25%"></i></span>
+    </span>
+    <span class="deal-match__arrow" aria-hidden="true">→</span>
+  </a>
+  <p class="deal-match__note">가격은 2026-12-26 11:41 기준이며 바뀔 수 있습니다. 결제 전 판매처에서 확인하세요.</p>
+</section>
+<!-- DEALMATCH:END -->
+
+  <section class="panel" aria-label="입력">
+    <p class="panel__title">공제 금액에 들어가는 값 (원)</p>
+    <div class="field">
+      <label for="yj-salary">총급여 (연, 원)</label>
+      <div class="field-input"><input type="number" id="yj-salary" value="50000000" min="0" step="1000000" inputmode="numeric"><span>원</span></div>
+      <div class="chip-row" role="group" aria-label="총급여 빠른 선택">
+        <button type="button" class="chip" data-target="yj-salary" data-value="30000000" aria-pressed="false">3,000만</button>
+        <button type="button" class="chip is-on" data-target="yj-salary" data-value="50000000" aria-pressed="true">5,000만</button>
+        <button type="button" class="chip" data-target="yj-salary" data-value="70000000" aria-pressed="false">7,000만</button>
+        <button type="button" class="chip" data-target="yj-salary" data-value="90000000" aria-pressed="false">9,000만</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="yj-kids">자녀 수 (9세 이상 기본공제 대상, 0~4명)</label>
+      <select id="yj-kids"><option value="0">0명</option><option value="1" selected>1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select>
+    </div>
+    <div class="field">
+      <label for="yj-pension">연금계좌 납입액 (연, 원)</label>
+      <div class="field-input"><input type="number" id="yj-pension" value="6000000" min="0" step="1000000" inputmode="numeric"><span>원</span></div>
+      <div class="chip-row" role="group" aria-label="연금계좌 납입액 빠른 선택">
+        <button type="button" class="chip" data-target="yj-pension" data-value="0" aria-pressed="false">0원</button>
+        <button type="button" class="chip" data-target="yj-pension" data-value="3000000" aria-pressed="false">300만</button>
+        <button type="button" class="chip is-on" data-target="yj-pension" data-value="6000000" aria-pressed="true">600만</button>
+        <button type="button" class="chip" data-target="yj-pension" data-value="9000000" aria-pressed="false">900만</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="yj-ptype">연금계좌 종류</label>
+      <select id="yj-ptype"><option value="saving" selected>연금저축만 (한도 600만원)</option><option value="irp">연금저축 + 퇴직연금 IRP·DC (합산 한도 900만원)</option></select>
+    </div>
+    <div class="field">
+      <label for="yj-rent">월세액 (연, 원)</label>
+      <div class="field-input"><input type="number" id="yj-rent" value="7200000" min="0" step="600000" inputmode="numeric"><span>원</span></div>
+      <div class="chip-row" role="group" aria-label="월세액 빠른 선택">
+        <button type="button" class="chip" data-target="yj-rent" data-value="0" aria-pressed="false">0원</button>
+        <button type="button" class="chip" data-target="yj-rent" data-value="6000000" aria-pressed="false">600만</button>
+        <button type="button" class="chip is-on" data-target="yj-rent" data-value="7200000" aria-pressed="true">720만</button>
+        <button type="button" class="chip" data-target="yj-rent" data-value="10000000" aria-pressed="false">1,000만</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="yj-marry">혼인세액공제 (2024~2026년 혼인신고 · 생애 1회 50만원)</label>
+      <select id="yj-marry"><option value="no" selected>아니오</option><option value="yes">예 — 혼인신고를 했어요</option></select>
+    </div>
+    <p class="note">표준세액공제 13만원은 월세액을 0원으로 두면 자동으로 반영됩니다(월세액 세액공제를 받으면 함께 받지 못합니다).</p>
+  </section>
+
+  <section class="panel" aria-label="세액공제 내역">
+    <p class="panel__title">세액공제 내역</p>
+    <ul class="result-rows" id="yj-rows"></ul>
+    <div id="yj-warn"></div>
+    <p class="note">공제액은 산출세액 범위 안에서만 받을 수 있습니다. 최종 세액과 자격은 국세청 홈택스·회사 연말정산에서 확인하세요. 근거: 소득세법 제59조의2·제59조의3·제59조의4, 조세특례제한법 제92조·제95조의2(2026년 귀속).</p>
+  </section>
+
+  <section class="panel" aria-label="공제 체크리스트">
+    <p class="panel__title">공제 체크리스트 — 해당 항목을 체크하면 준비서류가 바뀝니다</p>
+    <div id="yj-list" class="yj-list"></div>
+  </section>
+
+  <section class="panel" aria-label="내가 챙길 서류">
+    <p class="panel__title">내가 챙길 서류 <span id="yj-doc-count">0개</span></p>
+    <ul class="result-rows" id="yj-docs"></ul>
+  </section>
+
+  <section class="panel" aria-label="기준과 가정">
+    <p class="panel__title">적용 기준 (2026년 귀속 · 2026년 12월 확인)</p>
+    <div class="yj-table-wrap">
+      <table class="yj-table" id="yj-assume">
+        <thead><tr><th>항목</th><th>적용 기준</th><th>금액</th></tr></thead>
+        <tbody>
+          <tr><td>자녀세액공제</td><td>소득세법 제59조의2 · 2026년 과세기간 자녀 나이 9세 이상</td><td>1명 25만 / 2명 55만 / 3명 이상 55만 + 2명 초과 1명당 40만원</td></tr>
+          <tr><td>연금계좌 세액공제</td><td>소득세법 제59조의3 · 총급여 5,500만원 이하 15%, 초과 12%</td><td>연금저축 600만원, 퇴직연금 합산 900만원 한도</td></tr>
+          <tr><td>월세액 세액공제</td><td>조세특례제한법 제95조의2 · 총급여 8,000만원 이하(종합소득금액 7,000만원 이하) 무주택 세대주 등</td><td>총급여 5,500만원 이하 17%, 초과 15% · 월세액 연 1,000만원 한도</td></tr>
+          <tr><td>혼인세액공제</td><td>조세특례제한법 제92조 · 2026년 12월 31일 이전 혼인신고, 생애 1회</td><td>50만원</td></tr>
+          <tr><td>표준세액공제</td><td>소득세법 제59조의4 제9항 · 특별소득·특별세액공제를 신청하지 않은 근로자</td><td>연 13만원</td></tr>
+          <tr><td>출산·입양 세액공제</td><td>소득세법 제59조의2 제3항 · 해당 과세기간에 출산·입양 신고한 공제대상 자녀</td><td>첫째 30만 / 둘째 50만 / 셋째 이상 70만원 (계산에 넣지 않음)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">이 계산기는 자녀·연금계좌·월세·혼인·표준 세액공제만 계산합니다. 의료비·교육비·기부금·신용카드 소득공제 등은 해당 여부만 체크하고 금액은 더하지 않았습니다. 종합소득금액 요건, 부양가족 나이·소득 요건, 세대주 여부 등은 직접 확인해야 합니다.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-placement="mid" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <h3>2027 연말정산은 어느 연도 소득 기준인가요?</h3>
+    <p>2026년 1월 1일부터 12월 31일까지 번 소득을 2027년 1~2월에 회사에서 정산하는 것입니다. 이 계산기의 세액공제 금액은 2026년 귀속 기준입니다.</p>
+    <h3>자녀세액공제는 자녀가 몇 명일 때 얼마인가요?</h3>
+    <p>2026년 귀속에는 기본공제 대상 자녀(9세 이상)가 1명이면 연 25만원, 2명이면 55만원, 3명 이상이면 55만원에 2명을 넘는 1명당 40만원을 더합니다. 2027년 귀속부터 나이 기준이 10세 이상으로 바뀝니다.</p>
+    <h3>월세 세액공제는 얼마까지 받나요?</h3>
+    <p>총급여 5,500만원 이하면 월세액의 17%, 5,500만원 초과 8,000만원 이하면 15%입니다. 월세액은 연 1,000만원(세대주와 배우자 합산)까지 인정되어 최대 170만원입니다.</p>
+    <h3>혼인세액공제(결혼세액공제)는 얼마인가요?</h3>
+    <p>2026년 12월 31일 이전에 혼인신고를 한 거주자가 혼인신고한 해에 생애 1회 50만원을 종합소득산출세액에서 공제받습니다. 부부가 각자 요건을 갖추면 각자 공제받을 수 있습니다.</p>
+    <h3>표준세액공제 13만원은 언제 받나요?</h3>
+    <p>근로소득이 있는 거주자가 의료비·교육비·기부금·월세액 세액공제 등 특별소득·특별세액공제를 신청하지 않으면 연 13만원을 받습니다. 이 계산기에서는 월세액을 0원으로 두면 자동으로 13만원을 반영합니다.</p>
+    <h3>연금계좌 세액공제 한도는 얼마인가요?</h3>
+    <p>연금저축 600만원, 연금저축과 퇴직연금(IRP·DC) 합산 900만원까지 세액공제 대상입니다. 공제율은 총급여 5,500만원 이하면 15%, 초과면 12%입니다.</p>
+  </section>
+
+  <section aria-labelledby="src-h">
+    <h2 id="src-h">공식 확인처</h2>
+    <nav class="hub-chips" aria-label="공식 확인처">
+      <a class="hub-chip" href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>
+      <a class="hub-chip" href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a>
+      <a class="hub-chip" href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a>
+      <a class="hub-chip" href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a>
+    </nav>
+  </section>
+
+  <p class="note">2026년 귀속(2027년 신고) 기준 · 2026년 12월 국세청 안내와 소득세법·조세특례제한법 조문 대조 · 참고용 추정입니다.</p>
+
+  <div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<nav class="more-calcs" aria-label="관련 계산기">
+  <p class="more-calcs__title">다른 계산기도 써 보세요</p>
+  <div class="more-calcs__list"><a href="salary.html">실수령액 계산기</a><a href="gift.html">경조사비 계산기</a><a href="annual.html">연차수당 계산기</a><a href="lunch.html">점심값 계산기</a><a href="severance.html">퇴직금 계산기</a><a href="electricity.html">전기요금 계산기</a><a href="impulse.html">지름신 방어 계산기</a><a href="youth-benefit.html">청년혜택 자가진단</a><a href="freelancer-refund.html">프리랜서 3.3% 환급 계산기</a><a href="../index.html#table-h">오늘 핫딜 비교표</a></div>
+</nav>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가 3,700여 개를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+    <a href="https://raun-lifetip.blogspot.com" target="_blank" rel="noopener"><b>생활 꿀팁 &amp; 정보통</b><span>구글 블로거 생활 정보 글</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="../contact.html">문의</a></nav>
+  <p>이 페이지의 상품 링크는 제휴 링크이며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
+  <p>운영자 <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener">오늘의 핫딜 특가</a> · © 2026 알뜰 계산소</p>
+</div></footer>
+<script>
+(function () {
+  var RULES = {
+    // 소득세법 제59조의2 (2026년 과세기간 자녀 나이 9세 이상, 법률 제21548호 부칙)
+    child: { one: 250000, two: 550000, threeBase: 550000, extra: 400000 },
+    // 소득세법 제59조의3 (2026년 귀속)
+    pensionLimit: { saving: 6000000, irp: 9000000 },
+    pensionRate: { threshold: 55000000, low: 0.15, high: 0.12 },
+    // 조세특례제한법 제95조의2 (2026년 귀속)
+    rent: { salaryMax: 80000000, threshold: 55000000, low: 0.17, high: 0.15, limit: 10000000 },
+    // 조세특례제한법 제92조 (2026년 12월 31일 이전 혼인신고, 생애 1회)
+    marriage: 500000,
+    // 소득세법 제59조의4 제9항 제1호 (근로소득자)
+    standard: 130000
+  };
+
+  var ITEMS = [
+    { id: 'basic', t: '인적공제(기본공제)', d: '본인·배우자·부양가족 1명당 150만원 소득공제. 나이와 연 소득금액 요건을 충족해야 합니다.', docs: ['가족관계증명서', '주민등록등본'] },
+    { id: 'single', t: '부녀자·한부모 공제', d: '배우자가 없는 세대주 등 요건을 갖춘 근로자. 종합소득금액 3,000만원 이하 등 조건이 있습니다.', docs: ['가족관계증명서', '주민등록등본'] },
+    { id: 'medical', t: '의료비 세액공제', d: '총급여의 3%를 넘는 의료비. 본인·6세 이하·65세 이상·장애인은 문턱 없이 공제합니다.', docs: ['의료비 납입증명서', '국세청 간소화 자료'] },
+    { id: 'edu', t: '교육비 세액공제', d: '본인·부양가족의 교육비. 대학생 1명당 900만원, 초·중·고 1명당 300만원 한도입니다.', docs: ['교육비 납입증명서', '국세청 간소화 자료'] },
+    { id: 'donation', t: '기부금 세액공제', d: '법정·지정 기부금을 낸 경우. 1,000만원 초과분은 30%를 공제합니다.', docs: ['기부금 영수증', '국세청 간소화 자료'] },
+    { id: 'card', t: '신용카드 등 소득공제', d: '총급여의 25%를 넘게 쓴 카드·현금영수증·체크카드 사용분.', docs: ['신용카드 사용내역', '현금영수증 내역'] },
+    { id: 'subscription', t: '주택청약종합저축 소득공제', d: '무주택 세대주 등 요건을 갖춘 근로자. 납입액 한도는 연 300만원입니다.', docs: ['주택청약 납입증명서', '무주택 확인서류'] },
+    { id: 'housing', t: '주택자금(전세대출 이자 등) 소득공제', d: '주택임차차입금 원리금 상환액, 장기주택저당차입금 이자상환액 등.', docs: ['전세자금대출 이자 납입증명서', '임대차계약서 사본'] },
+    { id: 'insurance', t: '장애인전용보장성보험료', d: '기본공제 대상 장애인을 피보험자로 한 보험료. 연 100만원 한도로 15% 공제합니다.', docs: ['보험료 납입증명서'] },
+    { id: 'sme', t: '중소기업취업자 소득세 감면', d: '요건을 갖춘 청년·고령자·장애인 등 중소기업 취업자. 신청해야 적용됩니다.', docs: ['소득세 감면신청서', '근로계약서'] },
+    { id: 'maternity', t: '출산·입양 세액공제', d: '해당 과세기간에 출산하거나 입양 신고한 공제대상 자녀가 있으면 첫째 30만·둘째 50만·셋째 이상 70만원.', docs: ['가족관계증명서', '입양관계증명서'] }
+  ];
+
+  function el(id) { return document.getElementById(id); }
+  function num(id) { var n = parseFloat(el(id).value); return isFinite(n) && n > 0 ? n : 0; }
+  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n) { return fmt(n) + '원'; }
+  function text(id, s) { el(id).textContent = s; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function childCredit(n) {
+    if (n <= 0) return 0;
+    if (n === 1) return RULES.child.one;
+    if (n === 2) return RULES.child.two;
+    return RULES.child.threeBase + (n - 2) * RULES.child.extra;
+  }
+  function rentCredit(salary, rent) {
+    if (rent <= 0) return { credit: 0, base: 0, rate: 0, over: false };
+    if (salary > RULES.rent.salaryMax) return { credit: 0, base: 0, rate: 0, over: true };
+    var rate = salary <= RULES.rent.threshold ? RULES.rent.low : RULES.rent.high;
+    var base = Math.min(rent, RULES.rent.limit);
+    return { credit: Math.floor(base * rate), base: base, rate: rate, over: false };
+  }
+
+  function syncChips() {
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-target]'), function (c) {
+      var on = parseFloat(el(c.getAttribute('data-target')).value) === parseFloat(c.getAttribute('data-value'));
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function render() {
+    var salary = num('yj-salary');
+    var kids = parseInt(el('yj-kids').value, 10) || 0;
+    var paid = num('yj-pension');
+    var ptype = el('yj-ptype').value;
+    var rent = num('yj-rent');
+    var marry = el('yj-marry').value === 'yes';
+
+    var rows = [];
+    var warns = [];
+    var total = 0;
+
+    // 자녀세액공제
+    var child = childCredit(kids);
+    if (child > 0) {
+      rows.push({ label: '자녀세액공제 (' + kids + '명)', note: '9세 이상 기본공제 대상 자녀 · 소득세법 제59조의2', val: child, cls: '' });
+      total += child;
+    }
+
+    // 연금계좌 세액공제
+    var pension = 0;
+    if (paid > 0) {
+      if (salary <= 0) {
+        warns.push('연금계좌 세액공제율은 총급여에 따라 달라집니다. 총급여를 입력해 주세요.');
+      } else {
+        var limit = RULES.pensionLimit[ptype];
+        var base = Math.min(paid, limit);
+        var rate = salary <= RULES.pensionRate.threshold ? RULES.pensionRate.low : RULES.pensionRate.high;
+        pension = Math.floor(base * rate);
+        rows.push({ label: '연금계좌 세액공제 (' + Math.round(rate * 100) + '%)', note: '공제대상 ' + won(base) + ' · 한도 ' + won(limit) + (paid > limit ? ' (한도 초과분 제외)' : ''), val: pension, cls: '' });
+        total += pension;
+      }
+    }
+
+    // 월세액 세액공제
+    var rc = rentCredit(salary, rent);
+    if (rent > 0) {
+      if (salary <= 0) {
+        warns.push('월세액 세액공제율은 총급여에 따라 달라집니다. 총급여를 입력해 주세요.');
+      } else if (rc.over) {
+        warns.push('총급여 8,000만원을 넘으면 월세액 세액공제 대상이 아닙니다. 계산에서 뺐습니다.');
+      } else {
+        rows.push({ label: '월세액 세액공제 (' + Math.round(rc.rate * 100) + '%)', note: '공제대상 월세 ' + won(rc.base) + ' · 연 1,000만원 한도', val: rc.credit, cls: '' });
+        total += rc.credit;
+        if (salary > 55000000) warns.push('총급여 5,500만원을 넘어 15%를 적용했습니다. 종합소득금액 7,000만원 이하 요건도 확인하세요.');
+      }
+    }
+
+    // 혼인세액공제
+    var marriage = 0;
+    if (marry) {
+      marriage = RULES.marriage;
+      rows.push({ label: '혼인세액공제', note: '2024~2026년 혼인신고 · 생애 1회 · 조세특례제한법 제92조', val: marriage, cls: '' });
+      total += marriage;
+    }
+
+    // 표준세액공제 (월세액 세액공제를 받지 않을 때만)
+    var standard = 0;
+    if (rent <= 0) {
+      standard = RULES.standard;
+      rows.push({ label: '표준세액공제', note: '특별소득·특별세액공제를 신청하지 않은 근로자 · 소득세법 제59조의4 제9항', val: standard, cls: 'is-total' });
+      total += standard;
+    } else if (rc.credit > 0) {
+      warns.push('월세액 세액공제를 받으면 표준세액공제 13만원은 함께 받지 못합니다. 월세액 세액공제가 더 유리한지 회사에서 확인하세요.');
+    }
+
+    text('yj-total', won(total));
+    text('yj-sub-child', won(child));
+    text('yj-sub-pension', won(pension));
+    text('yj-sub-rent', won(rc.credit));
+    text('yj-sub-standard', won(standard));
+
+    var h = '';
+    rows.forEach(function (r) {
+      h += '<li class="' + r.cls + '"><span class="result-rows__label">' + esc(r.label) + '<small>' + esc(r.note) + '</small></span><span class="result-rows__val">' + won(r.val) + '</span></li>';
+    });
+    if (!rows.length) h = '<li><span class="result-rows__label">입력한 값이 없습니다<small>총급여·자녀 수·연금계좌·월세 중 하나를 넣으면 공제액이 나옵니다.</small></span><span class="result-rows__val">0원</span></li>';
+    el('yj-rows').innerHTML = h;
+
+    el('yj-warn').innerHTML = warns.map(function (w) { return '<div class="yj-warn">' + esc(w) + '</div>'; }).join('');
+
+    renderDocs(kids, pension > 0, rent > 0, marry);
+    syncChips();
+  }
+
+  function renderDocs(kids, hasPension, hasRent, marry) {
+    var docs = [];
+    function add(d) { if (d && docs.indexOf(d) < 0) docs.push(d); }
+    ITEMS.forEach(function (i) {
+      var cb = el('yj-c-' + i.id);
+      if (cb && cb.checked) i.docs.forEach(add);
+    });
+    if (kids > 0) add('가족관계증명서');
+    if (hasPension) add('연금계좌 납입확인서');
+    if (hasRent) { add('임대차계약서 사본'); add('월세 이체 내역'); add('주민등록등본'); }
+    if (marry) add('혼인관계증명서');
+    text('yj-doc-count', docs.length + '개');
+    el('yj-docs').innerHTML = docs.length
+      ? docs.map(function (d) { return '<li><span class="result-rows__label">' + esc(d) + '</span><span class="result-rows__val">준비</span></li>'; }).join('')
+      : '<li><span class="result-rows__label">체크한 항목이 없습니다<small>해당하는 공제 항목을 체크하면 준비서류가 나옵니다.</small></span><span class="result-rows__val">0개</span></li>';
+  }
+
+  function buildList() {
+    el('yj-list').innerHTML = ITEMS.map(function (i) {
+      return '<label class="yj-check" for="yj-c-' + i.id + '"><input type="checkbox" id="yj-c-' + i.id + '">' +
+        '<span><b>' + esc(i.t) + '</b><span class="yj-check__d">' + esc(i.d) + '</span><span class="yj-check__docs">준비서류: ' + esc(i.docs.join(', ')) + '</span></span></label>';
+    }).join('');
+    ITEMS.forEach(function (i) {
+      el('yj-c-' + i.id).addEventListener('change', render);
+    });
+  }
+
+  function init() {
+    buildList();
+    ['yj-salary', 'yj-pension', 'yj-rent'].forEach(function (id) { el(id).addEventListener('input', render); });
+    ['yj-kids', 'yj-ptype', 'yj-marry'].forEach(function (id) { el(id).addEventListener('change', render); });
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-target]'), function (c) {
+      c.addEventListener('click', function () {
+        var input = el(c.getAttribute('data-target'));
+        input.value = c.getAttribute('data-value');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+    render();
+  }
+  init();
+})();
+</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/ads.js" defer></script>
+</body>
+</html>

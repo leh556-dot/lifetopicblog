@@ -38,6 +38,9 @@ PATHS = [
     "/calc/severance.html",
     "/calc/electricity.html",
     "/calc/impulse.html",
+    "/calc/yearend-tax.html",
+    "/calc/youth-benefit.html",
+    "/calc/freelancer-refund.html",
     "/about.html",
     "/privacy.html",
     "/contact.html",
@@ -58,6 +61,9 @@ REQUIRED_TYPES = {
     "/calc/severance.html": {"WebApplication", "FAQPage"},
     "/calc/electricity.html": {"WebApplication", "FAQPage"},
     "/calc/impulse.html": {"WebApplication", "FAQPage"},
+    "/calc/yearend-tax.html": {"WebApplication", "FAQPage"},
+    "/calc/youth-benefit.html": {"WebApplication", "FAQPage"},
+    "/calc/freelancer-refund.html": {"WebApplication", "FAQPage"},
 }
 
 
@@ -217,8 +223,8 @@ def visit(context, base, host, path, rep, label, full_checks=True):
     # 페이지별 동작
     if path == "/":
         rep.check(tag + " .deal 카드 10개", page.locator(".deal").count() == 10, page.locator(".deal").count())
-        rep.check(tag + " 계산기 7개", page.locator(".calc-list .row").count() == 7, page.locator(".calc-list .row").count())
-        rep.check(tag + " 내비 7개", page.locator(".site-nav a").count() == 7, page.locator(".site-nav a").count())
+        rep.check(tag + " 계산기 10개", page.locator(".calc-list .row").count() == 10, page.locator(".calc-list .row").count())
+        rep.check(tag + " 내비 10개", page.locator(".site-nav a").count() == 10, page.locator(".site-nav a").count())
         slots = page.locator(".ad-slot").count()
         rep.check(tag + " .ad-slot ≥ 2", slots >= 2, slots)
         h = page.evaluate("Math.min(...Array.from(document.querySelectorAll('.ad-slot')).map(e => e.getBoundingClientRect().height))")
@@ -312,9 +318,9 @@ def visit(context, base, host, path, rep, label, full_checks=True):
     # 계산기 7종 공통: 헤더 내비 7개, 결과 영역 바로 아래 맞춤 핫딜 1개(제휴 링크, deals.json 상품)
     if path.startswith("/calc/"):
         nav_n = page.locator(".site-nav a").count()
-        rep.check(tag + " 내비 7개", nav_n == 7, nav_n)
+        rep.check(tag + " 내비 10개", nav_n == 10, nav_n)
         more_n = page.locator(".more-calcs__list a").count()
-        rep.check(tag + " 관련 계산기 7개", more_n == 7, more_n)
+        rep.check(tag + " 관련 계산기 10개", more_n == 10, more_n)
         dm = page.locator(".deal-match").count()
         rep.check(tag + " 맞춤 핫딜 1개", dm == 1, dm)
         if dm == 1:
@@ -403,6 +409,59 @@ def visit(context, base, host, path, rep, label, full_checks=True):
         if label == "mobile":
             SHOTS.mkdir(exist_ok=True)
             page.screenshot(path=str(SHOTS / "impulse_mobile.png"), full_page=True)
+
+    if path == "/calc/yearend-tax.html":
+        rep.check(tag + " 기본 세액공제 2,374,000원", "2,374,000원" in page.inner_text("#yj-total"), page.inner_text("#yj-total"))
+        page.evaluate("""() => { const s = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change', {bubbles: true})); }; s('yj-kids', '2'); }""")
+        rep.check(tag + " 자녀 2명 → 2,674,000원", "2,674,000원" in page.inner_text("#yj-total"), page.inner_text("#yj-total"))
+        page.evaluate("""() => { const s = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); }; s('yj-salary', '60000000'); }""")
+        rep.check(tag + " 자녀 2명·총급여 6,000만 → 2,350,000원", "2,350,000원" in page.inner_text("#yj-total"), page.inner_text("#yj-total"))
+        page.evaluate("""() => { const s = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); }; s('yj-salary', '50000000'); s('yj-rent', '0'); const k = document.getElementById('yj-kids'); k.value = '1'; k.dispatchEvent(new Event('change', {bubbles: true})); }""")
+        rep.check(tag + " 월세 0·자녀 1명 → 표준세액공제 포함 1,280,000원", "1,280,000원" in page.inner_text("#yj-total") and "130,000원" in page.inner_text("#yj-sub-standard"), page.inner_text("#yj-total") + " / " + page.inner_text("#yj-sub-standard"))
+        page.evaluate("""() => { const s = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change', {bubbles: true})); }; s('yj-marry', 'yes'); }""")
+        rep.check(tag + " 혼인세액공제 → 1,780,000원", "1,780,000원" in page.inner_text("#yj-total"), page.inner_text("#yj-total"))
+        page.evaluate("""() => { const s = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change', {bubbles: true})); }; s('yj-marry', 'no'); s('yj-kids', '1'); const r = document.getElementById('yj-rent'); r.value = '7200000'; r.dispatchEvent(new Event('input', {bubbles: true})); const x = document.getElementById('yj-salary'); x.value = '90000000'; x.dispatchEvent(new Event('input', {bubbles: true})); }""")
+        rep.check(tag + " 총급여 9,000만 → 월세 공제 제외 970,000원", "970,000원" in page.inner_text("#yj-total"), page.inner_text("#yj-total"))
+        rep.check(tag + " 총급여 8,000만 초과 안내", "8,000만원을 넘으면" in page.inner_text("#yj-warn"), page.inner_text("#yj-warn")[:120])
+        page.evaluate("""() => { const c = document.getElementById('yj-c-medical'); c.checked = true; c.dispatchEvent(new Event('change', {bubbles: true})); }""")
+        rep.check(tag + " 체크리스트 → 준비서류 표시", "의료비 납입증명서" in page.inner_text("#yj-docs"), page.inner_text("#yj-docs")[:120])
+        if label == "mobile":
+            SHOTS.mkdir(exist_ok=True)
+            page.screenshot(path=str(SHOTS / "yearend-tax_mobile.png"), full_page=True)
+
+    if path == "/calc/youth-benefit.html":
+        rep.check(tag + " 기본 가능성 높음 3개", "가능성 높음 3개" in page.inner_text("#yt-sum"), page.inner_text("#yt-sum"))
+        rep.check(tag + " 기본 확인 필요 3개", "3개" in page.inner_text("#yt-sub-check"), page.inner_text("#yt-sub-check"))
+        rep.check(tag + " 기본 해당 없음 2개", "2개" in page.inner_text("#yt-sub-no"), page.inner_text("#yt-sub-no"))
+        rep.check(tag + " 8개 제도 카드", page.locator("#yt-list .yt-card").count() == 8, page.locator("#yt-list .yt-card").count())
+        rep.check(tag + " 국민취업지원 가능성 높음", page.locator('.yt-card[data-prog="kua"] .yt-badge').inner_text() == "가능성 높음", page.locator('.yt-card[data-prog="kua"] .yt-badge').inner_text())
+        page.evaluate("""() => { const e = document.getElementById('yt-age'); e.value = '40'; e.dispatchEvent(new Event('input', {bubbles: true})); }""")
+        rep.check(tag + " 만 40세 → 가능성 높음 1개", "가능성 높음 1개" in page.inner_text("#yt-sum"), page.inner_text("#yt-sum"))
+        rep.check(tag + " 만 40세 → 확인 필요 2개", "2개" in page.inner_text("#yt-sub-check"), page.inner_text("#yt-sub-check"))
+        rep.check(tag + " 만 40세 → 해당 없음 5개", "5개" in page.inner_text("#yt-sub-no"), page.inner_text("#yt-sub-no"))
+        rep.check(tag + " 만 40세 청년월세 해당 없음", page.locator('.yt-card[data-prog="rent"] .yt-badge').inner_text() == "해당 없음", page.locator('.yt-card[data-prog="rent"] .yt-badge').inner_text())
+        page.evaluate("""() => { const s = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change', {bubbles: true})); }; const a = document.getElementById('yt-age'); a.value = '27'; a.dispatchEvent(new Event('input', {bubbles: true})); s('yt-job', 'employed'); const inc = document.getElementById('yt-income'); inc.value = '2400'; inc.dispatchEvent(new Event('input', {bubbles: true})); }""")
+        rep.check(tag + " 재직 → 청년내일저축 확인 필요", page.locator('.yt-card[data-prog="savings"] .yt-badge').inner_text() == "확인 필요", page.locator('.yt-card[data-prog="savings"] .yt-badge').inner_text())
+        rep.check(tag + " 재직 → 국민취업 해당 없음", page.locator('.yt-card[data-prog="kua"] .yt-badge').inner_text() == "해당 없음", page.locator('.yt-card[data-prog="kua"] .yt-badge').inner_text())
+        if label == "mobile":
+            SHOTS.mkdir(exist_ok=True)
+            page.screenshot(path=str(SHOTS / "youth-benefit_mobile.png"), full_page=True)
+
+    if path == "/calc/freelancer-refund.html":
+        rep.check(tag + " 기본 추가 납부", "추가 납부" in page.inner_text("#fr-eyebrow"), page.inner_text("#fr-eyebrow"))
+        rep.check(tag + " 기본 764,500원", "764,500원" in page.inner_text("#fr-amount"), page.inner_text("#fr-amount"))
+        rep.check(tag + " 기본 기납부 990,000원", "990,000원" in page.inner_text("#fr-paid"), page.inner_text("#fr-paid"))
+        page.evaluate("""() => { const s = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change', {bubbles: true})); }; s('fr-dep', '1'); const u = document.getElementById('fr-umb'); u.value = '5000000'; u.dispatchEvent(new Event('input', {bubbles: true})); }""")
+        rep.check(tag + " 부양가족 1 + 노란우산 500만 → 예상 환급 209,000원", "예상 환급" in page.inner_text("#fr-eyebrow") and "209,000원" in page.inner_text("#fr-amount"), page.inner_text("#fr-eyebrow") + " " + page.inner_text("#fr-amount"))
+        page.evaluate("""() => { const e = document.getElementById('fr-sincere'); e.value = 'yes'; e.dispatchEvent(new Event('change', {bubbles: true})); }""")
+        rep.check(tag + " 성실사업자 → 264,000원", "264,000원" in page.inner_text("#fr-amount"), page.inner_text("#fr-amount"))
+        page.evaluate("""() => { const u = document.getElementById('fr-umb'); u.value = '10000000'; u.dispatchEvent(new Event('input', {bubbles: true})); }""")
+        rep.check(tag + " 노란우산 한도 초과 안내", "한도" in page.inner_text("#fr-warn"), page.inner_text("#fr-warn")[:120])
+        page.evaluate("""() => { const e = document.getElementById('fr-sincere'); e.value = 'no'; e.dispatchEvent(new Event('change', {bubbles: true})); const u = document.getElementById('fr-umb'); u.value = '0'; u.dispatchEvent(new Event('input', {bubbles: true})); const d = document.getElementById('fr-dep'); d.value = '0'; d.dispatchEvent(new Event('change', {bubbles: true})); const x = document.getElementById('fr-exp'); x.value = '40000000'; x.dispatchEvent(new Event('input', {bubbles: true})); }""")
+        rep.check(tag + " 필요경비 > 총수입 안내", "필요경비가 총수입보다 큽니다" in page.inner_text("#fr-warn"), page.inner_text("#fr-warn")[:120])
+        if label == "mobile":
+            SHOTS.mkdir(exist_ok=True)
+            page.screenshot(path=str(SHOTS / "freelancer-refund_mobile.png"), full_page=True)
 
     page.close()
     return True
