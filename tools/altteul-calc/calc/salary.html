@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실수령액 계산기 — 2027년 최저임금 기준</title>
+<meta name="description" content="시급과 근무시간을 넣으면 주휴수당과 4대보험을 뺀 월 실수령액을 바로 계산합니다. 2026년·2027년 최저임금 비교, 3.3% 프리랜서 비교 포함.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://lifetopicblog.com/tools/altteul-calc/calc/salary.html">
+<meta property="og:title" content="실수령액 계산기 — 2027년 최저임금 기준">
+<meta property="og:description" content="시급과 근무시간을 넣으면 주휴수당과 4대보험을 뺀 월 실수령액을 바로 계산합니다. 2026년·2027년 최저임금 비교, 3.3% 프리랜서 비교 포함.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/altteul-calc/calc/salary.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"실수령액 계산기","url":"https://lifetopicblog.com/tools/altteul-calc/calc/salary.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/tools/altteul-calc/"},{"@type":"ListItem","position":2,"name":"실수령액 계산기","item":"https://lifetopicblog.com/tools/altteul-calc/calc/salary.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027년 최저임금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"시간급 10,700원입니다. 2026년 8월 5일 고시됐고 고시 제2026-60호이며, 2027년 1월 1일부터 12월 31일까지 적용됩니다. 월 209시간으로 환산하면 2,236,300원입니다."}},{"@type":"Question","name":"2026년과 2027년, 같은 조건이면 실수령이 얼마나 늘어나나요?","acceptedAnswer":{"@type":"Answer","text":"하루 8시간, 주 5일 기준으로 세전 월급은 79,420원, 실수령은 약 66,110원 늘어납니다. 국민연금 요율이 4.75%에서 5.0%로 올라 공제액도 함께 늘기 때문에 세전 인상분보다 실수령 증가폭이 작습니다. 한 해로 보면 79만 원 안팎입니다."}},{"@type":"Question","name":"주 15시간만 넘으면 주휴수당이 나오나요?","acceptedAnswer":{"@type":"Answer","text":"15시간 이상 일했더라도 그 주의 소정근로일을 모두 일해야 주휴수당이 발생합니다. 결근이 있으면 그 주의 주휴수당은 없습니다."}},{"@type":"Question","name":"4대보험 9.7%는 어떻게 나온 숫자인가요?","acceptedAnswer":{"@type":"Answer","text":"국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%), 고용보험 0.9%를 더한 9.717%입니다. 산재보험은 회사가 전부 냅니다."}},{"@type":"Question","name":"프리랜서 3.3%가 근로자 9.7%보다 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"떼는 돈만 보면 3.3%가 적습니다. 시급 10,320원에 주 5일 8시간 일하면 근로자 실수령은 1,947,310원, 3.3%는 1,734,520원으로 212,790원 차이가 납니다. 여기에 주휴수당과 퇴직금, 회사가 절반을 내주는 건강보험까지 생각하면 3.3%가 유리하다고 단정하기 어렵습니다."}},{"@type":"Question","name":"수습 기간에는 최저임금의 90%만 줘도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 1년 이상의 기간을 정해 근로계약을 맺고 수습을 시작한 날부터 3개월 이내인 사람만 10%를 뺄 수 있습니다. 단순노무업무로 고시된 직종은 1년 계약이어도 감액할 수 없습니다. 둘 중 하나라도 해당하지 않으면 최저임금 100%를 지급해야 합니다."}},{"@type":"Question","name":"식대 20만원을 비과세로 받으면 얼마나 남나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 요율 기준으로 4대보험료가 1만 9천 원쯤 줄어 실수령은 21만 9천 원 안팎 늘어납니다. 다만 식대는 최저임금 산입 범위에서 빠지므로, 식대를 포함해 계산하면 최저임금에 못 미칠 수 있습니다."}},{"@type":"Question","name":"통장에 찍힌 금액으로 시급을 거꾸로 계산할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"역산 칸에 실수령액을 넣으면 지금 설정한 근무시간과 요율로 시급을 풀어 줍니다. 근로소득세를 넣지 않아 실제 시급보다 조금 낮게 나올 수 있습니다."}},{"@type":"Question","name":"계산 결과가 급여명세서와 다른 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 근로소득세와 지방소득세를 넣지 않았습니다. 비과세 수당, 두루누리 지원, 국민연금 상한과 하한, 업종별 산재보험료율도 실제 공제액을 바꿉니다."}}]}</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --ps-bg:#FAF8F5; --ps-panel:#ffffff; --ps-panel-2:#F4F1EC; --ps-ink:#1C1917; --ps-muted:#57534E;
+  --ps-line:#E7E3DC; --ps-accent:#5B21B6; --ps-accent-2:#4C1D95; --ps-accent-soft:#F1ECFB;
+  --ps-amber:#b45309; --ps-rose:#be3a1b;
+  --ps-shadow:0 14px 36px rgba(15,26,44,.10); --ps-shadow-sm:0 4px 14px rgba(15,26,44,.06);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  background:var(--ps-bg); color:var(--ps-ink); line-height:1.5;
+  -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ps-wrap{max-width:940px;margin:0 auto;padding:14px 14px 52px}
+
+.ps-hero{
+  background:#241A44;
+  color:#f4fbff;border-radius:24px;padding:22px 20px 18px;box-shadow:var(--ps-shadow);
+  position:relative;overflow:hidden;
+}
+.ps-hero>*{position:relative;z-index:1}
+.ps-eyebrow{margin:0 0 6px;font-size:12px;color:#C4B5FD;font-weight:700;letter-spacing:.02em}
+.ps-hero h1{margin:0 0 6px;font-size:clamp(20px,4.6vw,28px);letter-spacing:-.03em;line-height:1.25;color:#fff}
+.ps-benefit{margin:0 0 14px;font-size:13px;color:#DDD6FE;max-width:620px}
+.ps-big-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ps-big{font-size:clamp(38px,9.5vw,64px);font-weight:900;letter-spacing:-.045em;line-height:1.05;
+  font-variant-numeric:tabular-nums;color:#fff;min-height:1.05em}
+.ps-big-sub{font-size:13px;color:#C7BFE8;font-weight:600}
+.ps-insight{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:#dceff5;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 12px;max-width:680px}
+.ps-insight:empty{display:none}
+
+.ps-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 16px}
+@media(min-width:760px){.ps-kpis{grid-template-columns:repeat(4,1fr)}}
+.ps-kpi{background:var(--ps-panel);border:1px solid var(--ps-line);border-radius:16px;padding:12px 13px;
+  box-shadow:var(--ps-shadow-sm);min-width:0}
+.ps-kpi-label{display:block;font-size:11.5px;color:var(--ps-muted);font-weight:700;margin-bottom:4px}
+.ps-kpi strong{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.25}
+.ps-kpi-sub{display:block;font-size:11.5px;color:var(--ps-muted);margin-top:3px}
+
+.ps-main{display:block;min-width:0}
+.ps-prose{margin-top:18px}
+.ps-prose h2{font-size:18px;letter-spacing:-.02em;margin:26px 0 8px;line-height:1.35}
+.ps-prose h3{font-size:16px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.4}
+.ps-prose p{margin:0 0 10px;font-size:14.5px;line-height:1.7}
+.ps-prose ul,.ps-prose ol{margin:6px 0 12px;padding-left:20px;font-size:14px;line-height:1.7}
+.ps-prose li{margin-bottom:5px}
+.ps-prose table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:14px;background:var(--ps-panel);border-radius:12px;overflow:hidden}
+.ps-prose th,.ps-prose td{border:1px solid #e2e8f1;padding:8px 10px;text-align:left;vertical-align:top}
+.ps-prose thead th{background:#F4F1EC;font-weight:700}
+@media(max-width:560px){.ps-prose table{font-size:12.5px}.ps-prose th,.ps-prose td{padding:6px 5px}}
+
+.ps-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--ps-line);font-size:12px;color:var(--ps-muted);line-height:1.65}
+.ps-foot b{color:var(--ps-ink)}
+
+/* 복사 기능 대체: 선택 가능한 안내 상자 */
+.ps-selectbox{margin-top:10px}
+.ps-selectbox label{display:block;font-size:12.5px;font-weight:700;color:var(--ps-muted);margin-bottom:4px}
+.ps-selectbox textarea{width:100%;min-height:92px;border:1px solid #DDD3F7;border-radius:12px;background:#fff;
+  padding:10px 12px;font-size:13.5px;line-height:1.55;color:var(--ps-ink);resize:vertical}
+.ps-selectbox .ps-tip{display:block;font-size:11.5px;color:var(--ps-muted);margin-top:4px}
+
+@media(max-width:560px){
+  .ps-hero{padding:18px 15px 15px;border-radius:20px}
+  .ps-kpi{padding:10px 11px;border-radius:14px}
+  .ps-kpi strong{font-size:17px}
+}
+</style>
+<style>
+.wg{--wg-ink:#16202b;--wg-soft:#41566e;--wg-muted:#6b7d90;--wg-line:#dbe4ef;--wg-accent:#5B21B6;--wg-accent-d:#3B1A7A;
+  --wg-bg:#f7fafd;--wg-bad:#b3392c;--wg-good:#1a7a53;--wg-hol:#8B5CF6;--wg-meal:#84b79a;
+  font-size:16px;line-height:1.65;color:var(--wg-ink);margin:30px 0 36px;letter-spacing:-.1px}
+.wg-box{border:1px solid var(--wg-line);border-radius:18px;background:var(--wg-bg);padding:20px 20px 18px}
+.wg-head{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+.wg-head strong{font-size:18px;letter-spacing:-.4px}
+.wg-head span{font-size:13.5px;color:var(--wg-muted);line-height:1.55}
+.wg-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.wg-presets button{font:inherit;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid #DDD3F7;
+  background:#fff;color:var(--wg-soft);cursor:pointer;font-variant-numeric:tabular-nums}
+.wg-presets button.is-on{background:var(--wg-accent-d);border-color:var(--wg-accent-d);color:#fff}
+.wg-presets--sm{margin:2px 0 8px}
+.wg-presets--sm button{font-size:13px;padding:6px 11px;font-weight:600}
+.wg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.wg-row--tight{grid-template-columns:1fr;max-width:320px}
+.wg-row--3{grid-template-columns:repeat(3,1fr)}
+.wg-field{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--wg-soft)}
+.wg-field--wide{margin-bottom:12px}
+.wg-input{position:relative;display:flex;align-items:center}
+.wg-input input,.wg-input select{width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--wg-ink);
+  padding:11px 38px 11px 12px;border:1px solid #DDD3F7;border-radius:11px;background:#fff;
+  font-variant-numeric:tabular-nums;min-width:0}
+.wg-input select{padding-right:12px}
+.wg-input em{position:absolute;right:12px;font-style:normal;font-weight:600;font-size:13px;color:var(--wg-muted)}
+.wg-input:focus-within input,.wg-input:focus-within select{border-color:var(--wg-accent);outline:2px solid rgba(91,33,182,.18)}
+.wg-input--sm{min-width:132px}
+.wg-seg{display:flex;gap:5px;background:#F1ECFB;padding:4px;border-radius:12px}
+.wg-seg button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:10px 8px;border:0;border-radius:9px;
+  background:transparent;color:var(--wg-soft);cursor:pointer}
+.wg-seg button[aria-pressed="true"]{background:#fff;color:var(--wg-accent-d);box-shadow:0 1px 4px rgba(59,26,122,.16)}
+.wg-meal{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  border:1px solid var(--wg-line);background:#fff;border-radius:12px;padding:11px 13px;margin-bottom:12px;transition:opacity .15s}
+.wg-meal.is-dim{opacity:.5}
+.wg-switch{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:200px}
+.wg-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.wg-switch__ui{position:relative;flex:0 0 42px;height:24px;border-radius:999px;background:#DDD3F7;transition:background .15s}
+.wg-switch__ui::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+.wg-switch input:checked + .wg-switch__ui{background:var(--wg-accent)}
+.wg-switch input:checked + .wg-switch__ui::after{transform:translateX(18px)}
+.wg-switch input:focus-visible + .wg-switch__ui{outline:2px solid var(--wg-accent);outline-offset:2px}
+.wg-switch__label{font-size:14px;font-weight:700;color:var(--wg-soft);line-height:1.4}
+.wg-switch__label em{display:block;font-style:normal;font-weight:500;font-size:12.5px;color:var(--wg-muted);margin-top:2px}
+.wg-note{margin-top:12px;font-size:13.5px;color:var(--wg-soft)}
+.wg-note summary{cursor:pointer;font-weight:600;color:var(--wg-soft);padding:4px 0}
+.wg-note summary::marker{color:var(--wg-muted)}
+.wg-small{font-size:13px;line-height:1.6;color:var(--wg-muted);margin:8px 0 0}
+.wg-hero{margin-top:6px;border-radius:16px;padding:18px 18px 16px;color:#fff;
+  background:#3B1A7A}
+.wg-hero__label{display:block;font-size:13.5px;color:#DDD6FE;margin-bottom:2px}
+.wg-hero__label em{font-style:normal;font-size:12px;opacity:.8;margin-left:5px}
+.wg-hero__num{display:block;font-size:32px;font-weight:800;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;line-height:1.2}
+.wg-hero__chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.22);
+  font-size:13px;color:#DDD6FE}
+.wg-hero__chips b{color:#fff;font-variant-numeric:tabular-nums;font-weight:700}
+.wg-hero__flag{margin:10px 0 0;font-size:13px;line-height:1.5;background:rgba(255,255,255,.14);border-radius:9px;padding:8px 10px}
+.wg-hero__flag.is-bad{background:#7d2a20}
+.wg-hero__flag.is-ok{background:rgba(255,255,255,.14)}
+.wg-ratio{margin:16px 0 4px}
+.wg-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#F1ECFB;gap:2px}
+.wg-bar--thin{height:8px;margin-top:12px}
+.wg-bar span{display:block;height:100%;min-width:2px}
+.wg-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12.5px;color:var(--wg-soft)}
+.wg-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
+.wg-legend b{font-variant-numeric:tabular-nums}
+.wg-table{width:100%;margin:14px 0 0;border-collapse:collapse;font-size:14.5px;table-layout:fixed}
+.wg-table th,.wg-table td{padding:9px 4px;border-bottom:1px solid #e6e9ee;text-align:left;vertical-align:top}
+.wg-table th{font-weight:600;color:var(--wg-soft);width:45%}
+.wg-table td{font-weight:700;color:var(--wg-accent-d);text-align:right;font-variant-numeric:tabular-nums;word-break:keep-all}
+.wg-table tr:last-child th,.wg-table tr:last-child td{border-bottom:0}
+.wg-msg{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--wg-soft);min-height:0}
+.wg-msg:empty{display:none}
+.wg-copy{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.wg-copy button{font:inherit;font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:11px;
+  border:1px solid var(--wg-accent);background:#fff;color:var(--wg-accent-d);cursor:pointer}
+.wg-copy button:active{background:#F1ECFB}
+.wg-copy button.is-done{background:var(--wg-good);border-color:var(--wg-good);color:#fff}
+.wg-copy__ok{font-size:13px;color:var(--wg-good);font-weight:600}
+.wg-card{border:1px solid var(--wg-line);border-radius:18px;background:#fff;padding:18px;margin-top:14px}
+.wg-card h3{margin:0 0 2px;font-size:17px;letter-spacing:-.4px;line-height:1.4}
+.wg-card--limits{background:#fbfcfe}
+.wg-card--limits ul{margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.65;color:var(--wg-soft)}
+.wg-card--limits li{margin-bottom:7px}
+.wg-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wg-mini{border:1px solid var(--wg-line);border-radius:12px;padding:12px;background:#f9fbfe}
+.wg-mini.is-next{background:#F1ECFB;border-color:#DDD3F7}
+.wg-mini span{display:block;font-size:12.5px;color:var(--wg-muted);font-weight:600}
+.wg-mini b{display:block;font-size:21px;font-weight:800;color:var(--wg-accent-d);font-variant-numeric:tabular-nums;letter-spacing:-.6px;margin-top:3px}
+.wg-mini em{display:block;font-style:normal;font-size:12px;color:var(--wg-muted);margin-top:2px}
+.wg-diff{margin:12px 0 0;font-size:15px;font-weight:700;color:var(--wg-ink);font-variant-numeric:tabular-nums}
+.wg-diff b{color:#0f6b46}
+.wg-cmp{margin-top:12px;border:1px solid var(--wg-line);border-radius:12px;overflow:hidden}
+.wg-cmp__head,.wg-cmp__row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;padding:9px 12px;font-size:14px;align-items:center}
+.wg-cmp__head{background:#F4F1EC;font-size:12.5px;font-weight:700;color:var(--wg-soft)}
+.wg-cmp__head span:not(:first-child){text-align:right}
+.wg-cmp__row{border-top:1px solid #eef1f5}
+.wg-cmp__row span{color:var(--wg-soft);font-size:13px}
+.wg-cmp__row b{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--wg-ink);font-weight:700}
+.wg-cmp__row.is-strong{background:#f8fbff}
+.wg-cmp__row.is-strong span{font-weight:700;color:var(--wg-ink)}
+.wg-cmp__row.is-strong b{color:var(--wg-accent-d);font-size:15px}
+.wg-gap{margin-top:10px;border-top:1px dashed #d6dfe9;padding-top:10px}
+.wg-gap p{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:13.5px;color:var(--wg-soft)}
+.wg-gap b{font-variant-numeric:tabular-nums;color:var(--wg-ink)}
+.wg-gap p.is-total{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--wg-line);font-weight:700;color:var(--wg-ink)}
+.wg-gap p.is-total b{color:var(--wg-bad);font-size:15px}
+.wg-q{margin-top:12px}
+.wg-q p{margin:0 0 7px;font-size:14px;font-weight:700;color:var(--wg-ink)}
+.wg-yn{display:flex;gap:6px}
+.wg-yn button{font:inherit;font-size:13.5px;font-weight:700;padding:8px 18px;border-radius:9px;
+  border:1px solid #DDD3F7;background:#fff;color:var(--wg-soft);cursor:pointer}
+.wg-yn button[aria-pressed="true"]{background:var(--wg-accent-d);border-color:var(--wg-accent-d);color:#fff}
+.wg-verdict{margin-top:14px;border-radius:12px;padding:12px 14px;background:#f2f5f9;border:1px solid var(--wg-line)}
+.wg-verdict b{display:block;font-size:14.5px;line-height:1.5;color:var(--wg-soft)}
+.wg-verdict p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--wg-muted)}
+.wg-verdict.is-good{background:#eef8f2;border-color:#bfe3cf}
+.wg-verdict.is-good b{color:var(--wg-good)}
+.wg-verdict.is-bad{background:#fdf0ee;border-color:#f0c8c1}
+.wg-verdict.is-bad b{color:var(--wg-bad)}
+.wg-verdict.is-bad p{color:#8a4a41}
+.wg-rev{margin-top:10px;border-radius:12px;padding:12px 14px;background:#f7fafd;border:1px solid var(--wg-line);font-size:14px;color:var(--wg-soft)}
+.wg-rev p{margin:0}
+.wg-rev b{font-size:22px;font-weight:800;color:var(--wg-accent-d);font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+.wg-rev em{font-style:normal;display:block;font-size:12.5px;color:var(--wg-muted);margin-top:4px}
+.wg-rev .is-bad{color:var(--wg-bad);font-weight:700}
+.wg-rev .is-ok{color:var(--wg-good);font-weight:700}
+/* 본문 표(연도·보험료·비교) 스타일: page 템플릿에는 표 기본 스타일이 없다 */
+.page-body>table{width:100%;border-collapse:collapse;margin:4px 0 26px;font-size:16px}
+.page-body>table th,.page-body>table td{border:1px solid #e6e9ee;padding:10px 12px;text-align:left;vertical-align:top}
+.page-body>table thead th{background:#f6f8fb;font-weight:700;color:#1c1f23}
+@media (max-width:560px){
+  .page-body>table{font-size:13.5px}
+  .page-body>table th,.page-body>table td{padding:8px 5px}
+}
+/* 본문 표(연도·보험료·비교) 끝 */
+@media (max-width:560px){
+  .wg{font-size:15.5px;margin:24px 0 30px}
+  .wg-box{padding:16px 14px 15px;border-radius:16px}
+  .wg-row,.wg-row--3{grid-template-columns:1fr}
+  .wg-head strong{font-size:17px}
+  .wg-hero__num{font-size:28px}
+  .wg-hero{padding:16px 14px 14px}
+  .wg-duo{grid-template-columns:1fr}
+  .wg-mini b{font-size:20px}
+  .wg-table{font-size:14px}
+  .wg-table th{width:48%}
+  .wg-cmp__head,.wg-cmp__row{padding:8px 9px;gap:4px;font-size:13px}
+  .wg-cmp__row b{font-size:13px}
+  .wg-cmp__row.is-strong b{font-size:13.5px}
+  .wg-card{padding:15px 14px;border-radius:16px}
+  .wg-meal{padding:10px 12px}
+  .wg-copy button{flex:1;justify-content:center}
+  .wg-diff{font-size:14px}
+  .wg-rev b{font-size:20px}
+}
+</style>
+<style>
+/* 허브 보정: 터치 대상 44px */
+.wg-presets button,.wg-seg button,.wg-yn button{min-height:44px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../index.html">← 알뜰 계산소</a>
+    <nav class="site-nav" aria-label="계산기">
+      <a href="salary.html" aria-current="page">실수령</a><a href="gift.html">경조사비</a><a href="annual.html">연차수당</a><a href="lunch.html">점심값</a>
+    </nav>
+  </div>
+</header>
+<div class="ps-wrap">
+<section class="ps-hero"><p class="ps-eyebrow">2027년 최저임금 10,700원 기준 · 무료 계산기</p><h1>실수령액 계산기</h1><p class="ps-benefit">시급과 근무시간만 넣으면 주휴수당과 4대보험을 떼고 통장에 들어오는 돈을 바로 계산해요.</p><div class="ps-big-row"><span class="ps-big" id="ps-big">—</span><span class="ps-big-sub" id="ps-big-sub"></span></div><p class="ps-insight" id="ps-insight"></p></section>
+<section class="ps-kpis" aria-label="핵심 요약"><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k1-l">세전 월급</span><strong id="ps-k1">—</strong><span class="ps-kpi-sub">주휴수당 포함</span></div><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k2-l">공제 합계</span><strong id="ps-k2">—</strong><span class="ps-kpi-sub">4대보험 근로자 부담</span></div><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k3-l">주휴수당</span><strong id="ps-k3">—</strong><span class="ps-kpi-sub">주 15시간 이상</span></div><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k4-l">2027년 최저임금</span><strong id="ps-k4">—</strong><span class="ps-kpi-sub">시급 10,700원 · 월 209시간</span></div></section>
+<main class="ps-main" id="ps-main-root">
+<div class="wg" id="wg-root">
+        <div class="wg-box">
+          <div class="wg-head">
+            <strong>내 월급, 떼인 돈까지 확인하기</strong>
+            <span>2026년 최저임금 버튼을 누르면 시급과 그 해 요율이 함께 적용됩니다. 숫자는 서버로 보내지 않습니다.</span>
+          </div>
+
+          <div class="wg-presets" role="group" aria-label="연도별 최저임금">
+            <button type="button" class="is-on" data-wage="10320" data-year="2026">2026년 10,320원</button>
+            <button type="button" data-wage="10700" data-year="2027">2027년 10,700원</button>
+          </div>
+          <div class="hub-chips" role="group" aria-label="시급 빠른 선택">
+            <span class="hub-chips__label">시급 빠른 선택</span>
+            <button type="button" class="hub-chip is-on" data-hub-wage="10320" aria-pressed="true">10,320원</button>
+            <button type="button" class="hub-chip" data-hub-wage="10700" aria-pressed="false">10,700원</button>
+            <button type="button" class="hub-chip" data-hub-wage="12000" aria-pressed="false">12,000원</button>
+            <button type="button" class="hub-chip" data-hub-wage="15000" aria-pressed="false">15,000원</button>
+          </div>
+
+          <div class="wg-row wg-row--3">
+            <label class="wg-field">시급
+              <span class="wg-input"><input type="number" id="wg-hourly" value="10320" inputmode="numeric" min="0" step="10"><em>원</em></span>
+            </label>
+            <label class="wg-field">하루 근무시간
+              <span class="wg-input"><input type="number" id="wg-hpd" value="8" inputmode="decimal" min="1" max="24" step="0.5"><em>시간</em></span>
+            </label>
+            <label class="wg-field">주 근무일수
+              <span class="wg-input"><select id="wg-days">
+                <option value="1">주 1일</option>
+                <option value="2">주 2일</option>
+                <option value="3">주 3일</option>
+                <option value="4">주 4일</option>
+                <option value="5" selected>주 5일</option>
+                <option value="6">주 6일</option>
+                <option value="7">주 7일</option>
+              </select></span>
+            </label>
+          </div>
+
+          <div class="wg-field wg-field--wide">고용 형태
+            <div class="wg-seg" role="group" aria-label="고용 형태">
+              <button type="button" data-mode="employee" aria-pressed="true">근로자 · 4대보험</button>
+              <button type="button" data-mode="freelance" aria-pressed="false">프리랜서 · 3.3%</button>
+            </div>
+          </div>
+
+          <div class="wg-meal" id="wg-meal-wrap">
+            <label class="wg-switch">
+              <input type="checkbox" id="wg-meal">
+              <span class="wg-switch__ui" aria-hidden="true"></span>
+              <span class="wg-switch__label">식대를 비과세로 받고 있어요<em>월 20만원까지 비과세 · 4대보험료를 매기는 보수에서 빠집니다</em></span>
+            </label>
+            <span class="wg-input wg-input--sm"><input type="number" id="wg-meal-amt" value="200000" inputmode="numeric" min="0" max="200000" step="10000" disabled><em>원</em></span>
+          </div>
+
+          <details class="wg-note">
+            <summary>요율 직접 수정 (2026년 기본값)</summary>
+            <div class="wg-row">
+              <label class="wg-field">국민연금<span class="wg-input"><input type="number" id="wg-r-np" value="4.75" step="0.05" min="0" max="10"><em>%</em></span></label>
+              <label class="wg-field">건강보험<span class="wg-input"><input type="number" id="wg-r-hi" value="3.595" step="0.005" min="0" max="10"><em>%</em></span></label>
+              <label class="wg-field">장기요양 (건보료 대비)<span class="wg-input"><input type="number" id="wg-r-ltc" value="13.14" step="0.01" min="0" max="30"><em>%</em></span></label>
+              <label class="wg-field">고용보험<span class="wg-input"><input type="number" id="wg-r-ei" value="0.9" step="0.05" min="0" max="5"><em>%</em></span></label>
+            </div>
+            <div class="wg-presets wg-presets--sm">
+              <button type="button" data-rate="2026">2026년 요율</button>
+              <button type="button" data-rate="2027">2027년 요율</button>
+            </div>
+            <p class="wg-small">2027년은 국민연금이 5.0%로 오르고 건강보험료율은 7.19%로 동결됐습니다. 장기요양보험료율은 2026년 12월 기준 확정 전이라 2026년 배수(13.14%)를 그대로 두었습니다.</p>
+          </details>
+
+          <div class="wg-hero" id="wg-hero">
+            <span class="wg-hero__label">예상 실수령액 <em>월 기준</em></span>
+            <b class="wg-hero__num" id="wg-net">-</b>
+            <div class="wg-hero__chips">
+              <span>세전 월급 <b id="wg-gross">-</b></span>
+              <span>공제 <b id="wg-ded">-</b></span>
+              <span>공제율 <b id="wg-rate">-</b></span>
+            </div>
+            <p class="wg-hero__flag" id="wg-flag" hidden></p>
+          </div>
+
+          <div class="wg-ratio">
+            <div class="wg-bar" id="wg-bar1" aria-hidden="true"></div>
+            <div class="wg-legend" id="wg-legend1"></div>
+            <div class="wg-bar wg-bar--thin" id="wg-bar2" aria-hidden="true"></div>
+            <div class="wg-legend" id="wg-legend2"></div>
+          </div>
+
+          <table class="wg-table">
+            <tbody>
+              <tr><th scope="row">주 소정근로시간</th><td id="wg-weekly">-</td></tr>
+              <tr><th scope="row">주휴수당 (월 환산)</th><td id="wg-holiday">-</td></tr>
+              <tr><th scope="row">예상 월급 (세전)</th><td id="wg-gross2">-</td></tr>
+              <tr><th scope="row">공제액</th><td id="wg-ded2">-</td></tr>
+              <tr><th scope="row">예상 실수령액</th><td id="wg-net2">-</td></tr>
+            </tbody>
+          </table>
+
+          <p class="wg-msg" id="wg-msg" aria-live="polite"></p>
+
+          <div class="ps-selectbox">
+            <label for="wg-sel-hr">사장님·인사팀에 보낼 요약 (길게 눌러 전체 선택 → 복사)</label>
+            <textarea id="wg-sel-hr" readonly></textarea>
+          </div>
+          <div class="ps-selectbox">
+            <label for="wg-sel-memo">개인 메모용 요약 (길게 눌러 전체 선택 → 복사)</label>
+            <textarea id="wg-sel-memo" readonly></textarea>
+          </div>
+
+          <details class="wg-note">
+            <summary>공제 내역과 계산 기준</summary>
+            <table class="wg-table">
+              <tbody>
+                <tr><th scope="row">국민연금</th><td id="wg-d-np">-</td></tr>
+                <tr><th scope="row">건강보험</th><td id="wg-d-hi">-</td></tr>
+                <tr><th scope="row">장기요양보험</th><td id="wg-d-ltc">-</td></tr>
+                <tr><th scope="row">고용보험</th><td id="wg-d-ei">-</td></tr>
+              </tbody>
+            </table>
+            <p class="wg-small">월 환산은 1주 평균 4.345주를 곱합니다. 주 40시간 근무는 고용노동부가 쓰는 월 209시간(주휴 8시간 포함)을 그대로 적용합니다. 각 보험료는 10원 미만을 버립니다. 근로소득세와 지방소득세는 넣지 않았습니다.</p>
+          </details>
+        </div>
+
+        <div class="wg-card">
+          <h3>2026년과 2027년, 같은 시간 일하면</h3>
+          <p class="wg-small">지금 넣은 근무조건(<span id="wg-cmp-cond">하루 8시간 · 주 5일</span>)으로 최저임금만 받는다고 했을 때입니다.</p>
+          <div class="wg-duo">
+            <div class="wg-mini">
+              <span>2026년 10,320원</span>
+              <b id="wg-cmp-net26">-</b>
+              <em>세전 <span id="wg-cmp-gross26">-</span></em>
+            </div>
+            <div class="wg-mini is-next">
+              <span>2027년 10,700원</span>
+              <b id="wg-cmp-net27">-</b>
+              <em>세전 <span id="wg-cmp-gross27">-</span></em>
+            </div>
+          </div>
+          <p class="wg-diff" id="wg-cmp-diff">-</p>
+          <p class="wg-small" id="wg-cmp-why"></p>
+        </div>
+
+        <div class="wg-card">
+          <h3>3.3% 계약, 근로자보다 얼마나 차이 날까</h3>
+          <p class="wg-small">같은 시급·같은 근무시간으로 근로자와 프리랜서를 나란히 계산했습니다. 식대는 빼고 시급만으로 비교했고, 사업주 부담은 고용보험 1.15%, 산재보험 1.0%로 가정했습니다.</p>
+          <div class="wg-cmp">
+            <div class="wg-cmp__head"><span></span><span>근로자</span><span>3.3%</span></div>
+            <div class="wg-cmp__row"><span>세전 월급</span><b id="wg-fr-gross-emp">-</b><b id="wg-fr-gross-free">-</b></div>
+            <div class="wg-cmp__row"><span>공제</span><b id="wg-fr-ded-emp">-</b><b id="wg-fr-ded-free">-</b></div>
+            <div class="wg-cmp__row is-strong"><span>실수령</span><b id="wg-fr-net-emp">-</b><b id="wg-fr-net-free">-</b></div>
+            <div class="wg-cmp__row"><span>주휴수당</span><b id="wg-fr-hol-emp">-</b><b>없음</b></div>
+          </div>
+          <div class="wg-gap">
+            <p><span>통장에 들어오는 돈 차이</span><b id="wg-fr-cash">-</b></p>
+            <p><span>회사가 대신 내주던 4대보험</span><b id="wg-fr-burden">-</b></p>
+            <p><span>퇴직금 적립 (1년 이상 근무 시)</span><b id="wg-fr-sever">-</b></p>
+            <p class="is-total"><span>합계</span><b id="wg-fr-total">-</b></p>
+          </div>
+          <p class="wg-small">정해진 시간에 출근하고 지휘·감독을 받으면서 일했다면, 계약서에 프리랜서라고 적혀 있어도 근로자로 판단될 수 있습니다. 3개월을 넘겨 일했는데 3.3%만 떼였다면 주휴수당과 퇴직금을 따로 받을 수 있는지 노무사 상담을 권합니다.</p>
+        </div>
+
+        <div class="wg-card">
+          <h3>수습 90%, 내 경우에 해당할까</h3>
+          <p class="wg-small">최저임금법 제5조 제2항과 시행령 제3조는 1년 이상 계약, 단순노무 아님, 수습 3개월 이내를 모두 갖춘 사람에게만 10% 감액을 허용합니다.</p>
+          <div class="wg-q">
+            <p>1년 이상 기간을 정한 근로계약인가요?</p>
+            <div class="wg-yn" role="group" aria-label="1년 이상 계약 여부" data-q="q1">
+              <button type="button" data-val="1" aria-pressed="false">예</button>
+              <button type="button" data-val="0" aria-pressed="false">아니오</button>
+            </div>
+          </div>
+          <div class="wg-q">
+            <p>단순노무 업무가 아닌가요?</p>
+            <div class="wg-yn" role="group" aria-label="단순노무 여부" data-q="q2">
+              <button type="button" data-val="1" aria-pressed="false">예</button>
+              <button type="button" data-val="0" aria-pressed="false">아니오</button>
+            </div>
+          </div>
+          <div class="wg-q">
+            <p>수습을 시작한 지 3개월이 넘었나요?</p>
+            <div class="wg-yn" role="group" aria-label="수습 3개월 경과 여부" data-q="q3">
+              <button type="button" data-val="1" aria-pressed="false">예</button>
+              <button type="button" data-val="0" aria-pressed="false">아니오</button>
+            </div>
+          </div>
+          <div class="wg-verdict" id="wg-verdict">
+            <b>세 질문에 답하면 감액 가능 여부를 판정합니다.</b>
+            <p>청소, 주방보조, 단순 포장, 퀵서비스처럼 고용노동부장관이 고시한 단순노무 직종은 1년 계약이어도 감액할 수 없습니다.</p>
+          </div>
+        </div>
+
+        <div class="wg-card">
+          <h3>통장 금액으로 시급 되짚기</h3>
+          <p class="wg-small">이번 달에 실제로 받은 금액을 넣으면, 지금 설정한 근무시간과 요율로 시급이 얼마였는지 거꾸로 풀어 봅니다.</p>
+          <div class="wg-row wg-row--tight">
+            <label class="wg-field">이번 달 실수령액
+              <span class="wg-input"><input type="number" id="wg-rev" inputmode="numeric" min="0" step="1000" placeholder="예: 1850000"><em>원</em></span>
+            </label>
+          </div>
+          <div class="wg-rev" id="wg-rev-out">
+            <p>실수령액을 넣으면 역산 시급이 나옵니다.</p>
+          </div>
+          <p class="wg-small">근로소득세와 지방소득세를 넣지 않아 실제 시급보다 조금 낮게 나올 수 있습니다. 최저임금에 가까운 급여라면 소득세는 월 몇천 원 수준이라 차이가 작습니다. 주휴수당을 받은 달을 기준으로 계산합니다.</p>
+        </div>
+
+        <div class="wg-card wg-card--limits">
+          <h3>이 계산기가 넣지 않은 것</h3>
+          <ul>
+            <li>근로소득세와 지방소득세. 부양가족 수와 비과세 수당에 따라 달라져 간이세액표를 옮기지 않았습니다. 명세서의 실수령은 이 계산기보다 조금 적습니다.</li>
+            <li>2027년 장기요양보험료율. 2026년 12월 기준 아직 고시 전이라 2026년 배수(건강보험료의 13.14%)를 그대로 적용했습니다. 확정되면 숫자가 달라집니다.</li>
+            <li>사업주 부담 4대보험은 고용보험 1.15%, 산재보험 1.0%로 가정했습니다. 산재보험료율은 업종별로 0.7~1.8% 차이가 납니다.</li>
+            <li>두루누리 사회보험료 지원, 65세 이후 새로 고용된 사람의 고용보험 예외, 국민연금 기준소득월액 상한(659만 원)과 하한(41만 원)은 계산에 넣었지만 개별 사업장 규정은 반영하지 않았습니다.</li>
+            <li>식대 비과세는 월 20만원까지입니다. 초과분은 과세 대상이고 4대보험료도 붙습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+<div class="ad-slot" data-ad-placement="mid" aria-label="광고">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+
+<div class="ps-prose">
+<h2>2027년 최저임금은 10,700원</h2>
+      <p>고용노동부는 2026년 8월 5일 2027년 적용 최저임금을 시간급 10,700원으로 고시했습니다. 고용노동부고시 제2026-60호이고, 2026년 10,320원보다 380원(3.7%) 오른 금액입니다. 2027년 1월 1일부터 12월 31일까지 모든 사업장에 사업 종류 구분 없이 똑같이 적용됩니다.</p>
+      <table>
+        <thead>
+          <tr><th>연도</th><th>시간급</th><th>일급(8시간)</th><th>월급(209시간)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026년</td><td>10,320원</td><td>82,560원</td><td>2,156,880원</td></tr>
+          <tr><td>2027년</td><td>10,700원</td><td>85,600원</td><td>2,236,300원</td></tr>
+        </tbody>
+      </table>
+      <p>월급 209시간은 주 40시간 근무에 주휴 8시간을 더한 48시간에 1년 평균 주 수를 곱해 나온 값입니다. 주 40시간보다 적게 일하면 근무시간에 따라 월급이 줄어듭니다.</p>
+
+      <h2>2026년과 2027년, 같은 시간 일하면 실수령은 얼마나 늘까</h2>
+      <p>시급이 380원 오르면 세전 월급은 주 40시간 기준으로 79,420원 늘어납니다. 그런데 통장에 찍히는 금액은 그만큼 늘지 않습니다. 2027년에는 국민연금 요율이 4.75%에서 5.0%로 오르기 때문에 공제액도 같이 늘어나기 때문입니다.</p>
+      <p>하루 8시간, 주 5일 근무를 기준으로 2026년 실수령은 1,947,310원, 2027년은 2,013,420원입니다. 한 달에 66,110원, 1년으로 치면 79만 원 안팎이 늘어납니다. 세전 인상분 79,420원 가운데 13,310원은 늘어난 4대보험료로 다시 나가는 셈입니다.</p>
+      <p>월급이 최저임금보다 높은 사람도 인상 폭은 같지 않습니다. 근로계약서에 적힌 시급이 최저임금을 웃돌면 회사가 그대로 둘 수도 있고, 최저임금 인상률만큼만 올려 줄 수도 있습니다. 2027년 1월 급여명세서에서 시급이 10,700원을 넘는지, 주휴수당이 함께 올랐는지 확인해 보세요.</p>
+
+      <h2>주휴수당은 주 15시간이 기준</h2>
+      <p>주휴수당은 한 주에 15시간 이상 일하고 그 주의 소정근로일을 모두 일한 근로자에게 하루치 임금을 더 주는 제도입니다. 근로기준법 제55조와 같은 법 시행령 제30조에 있습니다. 15시간을 채우지 못하면 주휴수당이 없습니다.</p>
+      <p>금액은 시급에 주휴시간을 곱해 구합니다. 주휴시간은 1주 소정근로시간을 40으로 나눈 값에 8을 곱하고, 40시간을 넘으면 8시간으로 맞춥니다. 주 20시간 일하면 4시간, 주 30시간이면 6시간, 주 40시간이면 8시간입니다. 주 5일 하루 8시간 일하는 사람이 2026년 최저임금을 받으면 주휴수당만 월 35만 원 안팎이 됩니다.</p>
+      <p>결근이 있으면 그 주의 주휴수당은 나오지 않습니다. 지각과 조퇴를 개근 위반으로 볼지는 회사 취업규칙과 판례에 따라 갈리므로, 급여명세서에서 주휴수당이 빠졌다면 그 주 근무 기록을 먼저 확인하는 편이 좋습니다. 아르바이트라도 주 15시간을 넘기고 정해진 요일에 나왔다면 받을 수 있습니다.</p>
+
+      <h2>4대보험은 월급의 9.7% 정도</h2>
+      <p>2026년 기준으로 근로자 본인이 급여에서 떼는 4대보험료는 월급의 9.717%입니다. 국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%), 고용보험 0.9%를 더한 값입니다. 산재보험은 회사가 전부 내므로 급여에서는 빠지지 않습니다.</p>
+      <table>
+        <thead>
+          <tr><th>보험</th><th>총 요율</th><th>근로자</th><th>사업주</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>국민연금</td><td>9.5%</td><td>4.75%</td><td>4.75%</td></tr>
+          <tr><td>건강보험</td><td>7.19%</td><td>3.595%</td><td>3.595%</td></tr>
+          <tr><td>장기요양보험</td><td>건보료의 13.14%</td><td>건보료의 13.14%</td><td>건보료의 13.14%</td></tr>
+          <tr><td>고용보험(실업급여)</td><td>1.8%</td><td>0.9%</td><td>0.9%</td></tr>
+        </tbody>
+      </table>
+      <p>2027년에는 국민연금이 5.0%로 오릅니다. 2025년 연금개혁 때 법에 연도별로 적어 둔 값이라 확정된 일정이고, 2033년 6.5%까지 매년 0.25%포인트씩 오릅니다. 건강보험료율은 7.19%로 동결됐습니다. 장기요양보험료율은 2026년 12월 10일 기준 아직 확정되지 않아, 계산기의 2027년 설정에는 2026년 배수(13.14%)를 넣어 두었습니다.</p>
+
+      <h2>수습 90%, 아무 때나 쓸 수 있는 감액이 아니다</h2>
+      <p>수습 기간에는 최저임금의 90%만 줘도 된다는 말이 널리 퍼져 있지만, 조건이 있습니다. 최저임금법 제5조 제2항은 1년 이상의 기간을 정해 근로계약을 체결하고 수습 중인 사람으로서 수습을 시작한 날부터 3개월 이내인 경우로 한정합니다. 시행령 제3조는 여기에 단순노무업무 종사자를 빼는 규정을 두고 있습니다.</p>
+      <p>정리하면 세 가지를 모두 만족해야 합니다. 계약 기간이 1년 이상이어야 하고, 고용노동부장관이 고시한 단순노무 직종이 아니어야 하고, 수습을 시작한 날부터 3개월 안이어야 합니다. 청소, 주방보조, 단순 포장, 퀵서비스, 주차 관리처럼 몸을 쓰는 단순 업무는 1년 계약을 맺었더라도 90%로 깎을 수 없습니다. 하나라도 어긋나면 최저임금 100%를 지급해야 하고, 이미 덜 받았다면 차액을 청구할 수 있습니다.</p>
+      <p>2027년 최저임금 10,700원을 90%로 깎아 적용하면 9,630원입니다. 하루 8시간, 주 5일 일하는 사람이면 한 달에 22만 원 안팎을 덜 받는 셈입니다. 감액이 가능한 경우에도 3개월이 지나면 100%로 돌아가야 합니다. 계약서에 수습 기간을 6개월로 적어 두었다면 4개월째부터는 100%를 받아야 맞습니다.</p>
+
+      <h2>식대 20만원 비과세, 4대보험에서 얼마 빠지나</h2>
+      <p>소득세법 제12조 제3호 러목은 근로자가 받는 월 20만원 이하의 식사대를 비과세로 둡니다. 식대가 비과세면 소득세만 빠지는 게 아니라 4대보험료를 매기는 기준인 보수에서도 빠집니다. 2026년 요율 기준으로 20만원을 비과세로 받으면 4대보험료가 1만 9천 원쯤 줄어듭니다.</p>
+      <p>월급이 200만 원대라면 식대 20만원이 비과세일 때 실수령은 21만 9천 원 안팎 늘어납니다. 같은 돈을 식대가 아닌 수당으로 받으면 20만원 전액에 세금과 4대보험이 붙기 때문에 손에 쥐는 돈이 그만큼 줄어듭니다. 회사가 급여 규정에 식대를 정해 두고 지급해야 비과세가 인정되고, 규정 없이 주는 돈은 과세됩니다.</p>
+      <p>주의할 점이 하나 있습니다. 식대와 상여금은 최저임금 산입 범위에서 빠집니다. 시급 10,320원을 받는 사람이 식대 20만원을 따로 받는다면, 최저임금 판단에서 식대는 빼고 계산합니다. 그래서 급여명세서의 식대가 최저임금을 채우는 용도로 쓰이고 있지는 않은지 확인해야 합니다.</p>
+
+      <h2>근로자와 프리랜서는 남는 돈이 다릅니다</h2>
+      <p>같은 시급이라도 근로자와 프리랜서는 통장에 찍히는 금액이 다릅니다. 프리랜서는 근로자가 아니어서 주휴수당이 없고, 4대보험 대신 사업소득 3%와 지방소득세 0.3%를 합친 3.3%를 원천징수합니다.</p>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>근로자</th><th>프리랜서</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>세전 월급</td><td>2,156,880원</td><td>1,793,710원</td></tr>
+          <tr><td>주휴수당(월)</td><td>359,480원</td><td>없음</td></tr>
+          <tr><td>공제액</td><td>209,570원</td><td>59,190원</td></tr>
+          <tr><td>실수령액</td><td>1,947,310원</td><td>1,734,520원</td></tr>
+        </tbody>
+      </table>
+      <p>시급 10,320원에 하루 8시간, 주 5일 일하는 조건입니다. 떼는 돈만 보면 프리랜서가 15만 원쯤 적게 빠지지만, 근로자는 주휴수당과 퇴직금, 실업급여, 회사가 절반을 부담하는 건강보험을 함께 받습니다. 프리랜서는 건강보험료를 지역가입자로 혼자 내고, 실업급여와 퇴직금이 없습니다.</p>
+      <p>회사가 부담하는 4대보험료를 더하면 차이는 더 벌어집니다. 근로자 한 사람을 두면 회사는 국민연금·건강보험·장기요양·고용보험·산재보험으로 월 23만 원 안팎을 더 냅니다. 3.3% 계약은 이 부담을 없애는 대신, 일한 사람 몫에서 주휴수당과 퇴직금이 빠지는 구조입니다. 어느 쪽이 유리한지는 받는 돈과 혜택을 같이 놓고 따져야 합니다.</p>
+
+      <h2>통장 금액으로 시급 되짚는 법</h2>
+      <p>급여명세서를 받지 못하거나 주휴수당이 빠진 것 같을 때는 통장에 찍힌 금액부터 거꾸로 계산해 볼 수 있습니다. 실수령액을 알고 근무시간을 알면 시급을 역산할 수 있습니다. 계산기의 역산 칸에 금액을 넣으면 지금 설정한 근무조건과 요율로 시급이 얼마였는지 풀어 줍니다.</p>
+      <p>예를 들어 하루 8시간, 주 5일 일했는데 통장에 180만 원이 들어왔다면 역산 시급은 9,500원 안팎으로 나옵니다. 2026년 최저임금 10,320원에 못 미치는 금액입니다. 이때는 세 가지를 확인하세요. 주휴수당이 명세서에 있는지, 공제 항목이 실제 가입한 보험과 맞는지, 근무시간이 기록과 같은지입니다.</p>
+      <p>역산은 근로소득세를 넣지 않은 계산이라 실제 시급보다 1% 안쪽으로 낮게 나올 수 있습니다. 차이가 크게 벌어진다면 세금 때문이 아니라 주휴수당이나 공제 항목을 먼저 의심하는 편이 맞습니다. 최저임금에 못 미치는 금액을 받았다면 사업장 관할 고용노동청에 진정을 넣을 수 있고, 임금채권 소멸시효는 3년입니다.</p>
+
+      <h2>명세서 금액과 다른 이유</h2>
+      <p>이 계산기에 넣지 않은 것이 하나 있습니다. 근로소득세와 지방소득세입니다. 세액은 부양가족 수와 비과세 수당에 따라 달라져서 간이세액표를 그대로 옮기지 않았습니다. 월급이 최저임금 수준이면 소득세는 몇천 원에서 몇만 원 수준이지만, 연봉이 높아지면 차이가 커집니다.</p>
+      <p>국민연금은 기준소득월액의 상한과 하한이 있습니다. 2026년 7월부터 2027년 6월까지 하한 41만 원, 상한 659만 원이고, 계산기도 이 범위를 적용했습니다. 그래서 아주 적게 일하는 달에도 국민연금은 41만 원의 4.75%인 19,475원이 기준이 됩니다. 다만 주 15시간 미만인 초단시간 근로자는 국민연금과 건강보험 가입 대상이 아니어서, 계산기에서 이 경우 공제액을 0원으로 처리했습니다. 3개월 이상 계속 일하면 가입 대상이 될 수 있습니다.</p>
+      <p>식대처럼 비과세인 수당을 받거나, 두루누리 사회보험료 지원을 받는 사업장이거나, 고용보험료를 내지 않는 65세 이후 새로 고용된 경우에는 실제 공제액이 또 달라집니다. 정확한 금액은 급여명세서와 사업장의 4대보험 고지 내역을 기준으로 보세요.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <p>2027년 최저임금은 얼마인가요?<br />시간급 10,700원입니다. 2026년 8월 5일 고시됐고 고시 제2026-60호이며, 2027년 1월 1일부터 12월 31일까지 적용됩니다. 월 209시간으로 환산하면 2,236,300원입니다.</p>
+      <p>2026년과 2027년, 같은 조건이면 실수령이 얼마나 늘어나나요?<br />하루 8시간, 주 5일 기준으로 세전 월급은 79,420원, 실수령은 약 66,110원 늘어납니다. 국민연금 요율이 4.75%에서 5.0%로 올라 공제액도 함께 늘기 때문에 세전 인상분보다 실수령 증가폭이 작습니다. 한 해로 보면 79만 원 안팎입니다.</p>
+      <p>주 15시간만 넘으면 주휴수당이 나오나요?<br />15시간 이상 일했더라도 그 주의 소정근로일을 모두 일해야 주휴수당이 발생합니다. 결근이 있으면 그 주의 주휴수당은 없습니다.</p>
+      <p>4대보험 9.7%는 어떻게 나온 숫자인가요?<br />국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%), 고용보험 0.9%를 더한 9.717%입니다. 산재보험은 회사가 전부 냅니다.</p>
+      <p>프리랜서 3.3%가 근로자 9.7%보다 유리한가요?<br />떼는 돈만 보면 3.3%가 적습니다. 시급 10,320원에 주 5일 8시간 일하면 근로자 실수령은 1,947,310원, 3.3%는 1,734,520원으로 212,790원 차이가 납니다. 여기에 주휴수당과 퇴직금, 회사가 절반을 내주는 건강보험까지 생각하면 3.3%가 유리하다고 단정하기 어렵습니다.</p>
+      <p>수습 기간에는 최저임금의 90%만 줘도 되나요?<br />아닙니다. 1년 이상의 기간을 정해 근로계약을 맺고 수습을 시작한 날부터 3개월 이내인 사람만 10%를 뺄 수 있습니다. 단순노무업무로 고시된 직종은 1년 계약이어도 감액할 수 없습니다. 둘 중 하나라도 해당하지 않으면 최저임금 100%를 지급해야 합니다.</p>
+      <p>식대 20만원을 비과세로 받으면 얼마나 남나요?<br />2026년 요율 기준으로 4대보험료가 1만 9천 원쯤 줄어 실수령은 21만 9천 원 안팎 늘어납니다. 다만 식대는 최저임금 산입 범위에서 빠지므로, 식대를 포함해 계산하면 최저임금에 못 미칠 수 있습니다.</p>
+      <p>통장에 찍힌 금액으로 시급을 거꾸로 계산할 수 있나요?<br />역산 칸에 실수령액을 넣으면 지금 설정한 근무시간과 요율로 시급을 풀어 줍니다. 근로소득세를 넣지 않아 실제 시급보다 조금 낮게 나올 수 있습니다.</p>
+      <p>계산 결과가 급여명세서와 다른 이유는 무엇인가요?<br />이 계산기는 근로소득세와 지방소득세를 넣지 않았습니다. 비과세 수당, 두루누리 지원, 국민연금 상한과 하한, 업종별 산재보험료율도 실제 공제액을 바꿉니다.</p>
+<p>공식 출처: 고용노동부 2027년도 적용 최저임금 시간급 10,700원, 최저임금위원회, 4대사회보험 정보연계센터 모의계산, 국민건강보험공단 2026년도 보험료율 안내</p>
+</div>
+</main>
+<footer class="ps-foot"><b>입력한 값은 이 기기 밖으로 나가지 않아요.</b> 서버·계정이 없고, 브라우저 안에서만 계산합니다. 결과는 공개된 기준을 바탕으로 한 참고용 정보이며 최종 판단과 신청은 공식 기관의 안내를 따르세요.  최저임금 고시·4대보험 요율은 매년 바뀌니 신청·정산 전에 공식 고시를 한 번 더 확인해 주세요.</footer>
+<div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+</div>
+<nav class="more-calcs" aria-label="관련 계산기">
+  <p class="more-calcs__title">다른 계산기도 써 보세요</p>
+  <div class="more-calcs__list"><a href="gift.html">경조사비 계산기</a><a href="annual.html">연차수당 계산기</a><a href="lunch.html">점심값 계산기</a><a href="../index.html#table-h">오늘 핫딜 비교표</a></div>
+</nav>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가 3,700여 개를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+    <a href="https://raun-lifetip.blogspot.com" target="_blank" rel="noopener"><b>생활 꿀팁 &amp; 정보통</b><span>구글 블로거 생활 정보 글</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="../contact.html">문의</a></nav>
+  <p>이 페이지의 상품 링크는 제휴 링크이며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
+  <p>운영자 <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener">오늘의 핫딜 특가</a> · © 2026 알뜰 계산소</p>
+</div></footer>
+<script>
+
+(function(){
+  var MIN={'2026':10320,'2027':10700};
+  var RATES={'2026':{np:4.75,hi:3.595,ltc:13.14,ei:0.9},'2027':{np:5.0,hi:3.595,ltc:13.14,ei:0.9}};
+  var MF=365/7/12, PEN_MIN=410000, PEN_MAX=6590000;
+
+  function el(id){return document.getElementById(id)}
+  var hEl=el('wg-hourly'),hpEl=el('wg-hpd'),dEl=el('wg-days'),
+      mealEl=el('wg-meal'),mealAmtEl=el('wg-meal-amt'),
+      rNp=el('wg-r-np'),rHi=el('wg-r-hi'),rLtc=el('wg-r-ltc'),rEi=el('wg-r-ei'),
+      revEl=el('wg-rev');
+  var S={mode:'employee',year:2026,q1:null,q2:null,q3:null};
+
+  function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+  function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+  function floor10(n){return Math.floor(n/10)*10}
+  function pct(a,b){return b>0?(a/b*100):0}
+  function rates(){return {np:num(rNp.value),hi:num(rHi.value),ltc:num(rLtc.value),ei:num(rEi.value)}}
+
+  function compute(h,hp,d,mode,rt,mealOn,mealAmt){
+    var isEmp=mode==='employee';
+    var weekly=hp*d;
+    var holH=(isEmp&&weekly>=15)?Math.min(weekly/40*8,8):0;
+    var weekTotal=weekly+holH;
+    var factor=(Math.abs(weekTotal-48)<1e-9)?209/48:MF;
+    var monthHours=weekTotal*factor;
+    var baseGross=floor10(monthHours*h);
+    var holMonth=floor10(holH*factor*h);
+    var baseOnly=baseGross-holMonth;
+    var p={np:0,hi:0,ltc:0,ei:0};
+    var note='',empOn=isEmp&&weekly>=15;
+    if(empOn){
+      var npBase=Math.min(Math.max(baseGross,PEN_MIN),PEN_MAX);
+      p.np=floor10(npBase*rt.np/100);
+      p.hi=floor10(baseGross*rt.hi/100);
+      p.ltc=floor10(p.hi*rt.ltc/100);
+      p.ei=floor10(baseGross*rt.ei/100);
+    }else if(!isEmp){
+      var s=floor10(baseGross*3.3/100);
+      p.sum3=s;
+    }
+    var ded=empOn?(p.np+p.hi+p.ltc+p.ei):(isEmp?0:(p.sum3||0));
+    var meal=(isEmp&&mealOn)?mealAmt:0;
+    var gross=baseGross+meal;
+    var net=gross-ded;
+    return {h:h,weekly:weekly,holH:holH,weekTotal:weekTotal,monthHours:monthHours,baseGross:baseGross,
+      holMonth:holMonth,baseOnly:baseOnly,p:p,ded:ded,meal:meal,gross:gross,net:net,empOn:empOn,isEmp:isEmp};
+  }
+
+  function dedOn(base,rt){
+    // 주어진 과세 급여에 대한 근로자 4대보험료 합계
+    var npBase=Math.min(Math.max(base,PEN_MIN),PEN_MAX);
+    var np=floor10(npBase*rt.np/100),hi=floor10(base*rt.hi/100);
+    return np+hi+floor10(hi*rt.ltc/100)+floor10(base*rt.ei/100);
+  }
+
+  function seg(w,color,label){
+    if(w<=0)return '';
+    return '<span style="flex:'+w+' 0 0;background:'+color+'" title="'+label+'"></span>';
+  }
+  function legend(color,label,amount,total){
+    return '<span><i style="background:'+color+'"></i>'+label+' <b>'+won(amount)+'</b> ('+pct(amount,total).toFixed(1)+'%)</span>';
+  }
+
+  function render(){
+    var h=num(hEl.value),hp=num(hpEl.value),d=parseInt(dEl.value,10)||0;
+    var rt=rates(),mealOn=mealEl.checked,mealAmt=Math.min(num(mealAmtEl.value),200000);
+    var r=compute(h,hp,d,S.mode,rt,mealOn,mealAmt);
+    var minW=MIN[S.year];
+
+    el('wg-net').textContent=won(r.net);
+    el('wg-gross').textContent=won(r.gross);
+    el('wg-ded').textContent=won(r.ded);
+    el('wg-rate').textContent=(r.gross>0?(r.ded/r.gross*100).toFixed(2):'0')+'%';
+    el('wg-gross2').textContent=won(r.gross)+(r.monthHours>0?' ('+r.monthHours.toFixed(1)+'시간)':'');
+    el('wg-ded2').textContent=won(r.ded);
+    el('wg-net2').textContent=won(r.net);
+    el('wg-weekly').textContent=(r.weekly?r.weekly.toFixed(1).replace(/\.0$/,'')+'시간':'0시간')+
+      (r.holH?' (주휴 '+r.holH.toFixed(1).replace(/\.0$/,'')+'시간 포함)':'');
+    el('wg-holiday').textContent=r.empOn?(r.holH?won(r.holMonth):'없음 (주 15시간 미만)'):(r.isEmp?'없음 (주 15시간 미만)':'없음 (근로자 아님)');
+    el('wg-d-np').textContent=r.empOn?won(r.p.np):'-';
+    el('wg-d-hi').textContent=r.empOn?won(r.p.hi):'-';
+    el('wg-d-ltc').textContent=r.empOn?won(r.p.ltc):'-';
+    el('wg-d-ei').textContent=r.empOn?won(r.p.ei):'-';
+
+    // 고지 문구
+    var msg='';
+    if(r.gross<=0||r.weekly<=0){msg='시급과 근무시간을 넣으면 계산됩니다.'}
+    else if(r.isEmp&&r.weekly<15){msg='주 15시간 미만이라 주휴수당이 없고, 국민연금·건강보험 가입 대상도 아니어서 공제 0원으로 계산했습니다. 3개월 이상 계속 일하면 가입 대상이 될 수 있습니다.'}
+    else if(r.isEmp){
+      msg='식대 '+won(r.meal)+'을(를) 비과세로 넣어 4대보험료를 매기는 보수에서 뺐습니다. 실제로는 소득세·지방소득세가 더 빠집니다.';
+      if(r.meal>0){
+        var dedIfTax=dedOn(r.baseGross+r.meal,rt),save=dedIfTax-r.ded;
+        msg='식대 '+won(r.meal)+'을(를) 비과세로 처리해 4대보험료 '+won(save)+'을(를) 아꼈습니다. 식대까지 과세였다면 공제가 '+won(dedIfTax)+'이 되고, 같은 식대를 세전으로 받으면서 쥐는 돈은 '+won(r.meal+save)+' 더 많아집니다.';
+      }else{
+        msg='공제는 국민연금·건강보험·장기요양·고용보험 순으로 계산했습니다. 실제로는 소득세·지방소득세가 더 빠집니다. 식대를 비과세로 받는다면 위 스위치를 켜면 바로 반영됩니다.';
+      }
+    }
+    else{msg='프리랜서는 주휴수당이 없고, 4대보험 대신 3.3%를 원천징수합니다. 지역가입자 건강보험료는 따로 냅니다.'}
+    el('wg-msg').textContent=msg;
+
+    // 최저임금 경고
+    var flag=el('wg-flag');
+    if(h>0&&S.mode==='employee'&&h<minW-0.5){
+      flag.hidden=false;flag.className='wg-hero__flag is-bad';
+      flag.textContent='입력한 시급 '+won(h)+'은(는) '+S.year+'년 최저임금 '+won(minW)+'보다 '+won(minW-h)+' 낮습니다. 수습 감액이나 주휴수당 누락이 원인인지 확인하세요.';
+    }else if(h>0&&S.mode==='employee'&&h===minW){
+      flag.hidden=false;flag.className='wg-hero__flag is-ok';
+      flag.textContent='입력한 시급이 '+S.year+'년 최저임금과 같습니다. 주휴수당이 명세서에 따로 찍히는지 확인하세요.';
+    }else{flag.hidden=true;flag.textContent=''}
+
+    // 비율 바 1: 세전 구성
+    var parts=[[r.baseOnly,'#5B21B6','기본급'],[r.holMonth,'#8B5CF6','주휴수당'],[r.meal,'#84b79a','식대(비과세)']];
+    var b1='',l1='',tot=r.gross;
+    if(tot>0){
+      for(var i=0;i<parts.length;i++){b1+=seg(parts[i][0]/tot*100,parts[i][1],parts[i][2]);}
+      for(var j=0;j<parts.length;j++){if(parts[j][0]>0){l1+=legend(parts[j][1],parts[j][2],parts[j][0],tot)}}
+    }
+    el('wg-bar1').innerHTML=b1||'<span style="flex:1;background:#F1ECFB"></span>';
+    el('wg-legend1').innerHTML=l1||'<span>금액을 넣으면 구성이 나옵니다</span>';
+
+    var b2='',l2='';
+    if(tot>0){
+      b2=seg(Math.max(pct(r.net,tot),0.5),'#5B21B6','실수령')+seg(pct(r.ded,tot),'#d97a7a','공제액');
+      l2=legend('#5B21B6','실수령',r.net,tot)+legend('#d97a7a','공제액',r.ded,tot);
+    }
+    el('wg-bar2').innerHTML=b2||'<span style="flex:1;background:#F1ECFB"></span>';
+    el('wg-legend2').innerHTML=l2||'';
+
+    // 프리랜서 모드에서는 식대 비과세가 적용되지 않는다
+    mealEl.disabled=!r.isEmp;
+    el('wg-meal-wrap').classList.toggle('is-dim',!r.isEmp);
+
+    // 2026 vs 2027
+    var c=compute(MIN['2026'],hp,d,S.mode,RATES['2026'],mealOn,mealAmt);
+    var n=compute(MIN['2027'],hp,d,S.mode,RATES['2027'],mealOn,mealAmt);
+    el('wg-cmp-cond').textContent='하루 '+hp+'시간 · 주 '+d+'일';
+    el('wg-cmp-net26').textContent=won(c.net);
+    el('wg-cmp-gross26').textContent=won(c.gross);
+    el('wg-cmp-net27').textContent=won(n.net);
+    el('wg-cmp-gross27').textContent=won(n.gross);
+    var dn=n.net-c.net, dg=n.gross-c.gross;
+    el('wg-cmp-diff').innerHTML='한 달 <b>+'+Math.round(dn).toLocaleString('ko-KR')+'원</b> · 1년 <b>+'+Math.round(dn*12).toLocaleString('ko-KR')+'원</b>';
+    el('wg-cmp-why').textContent=dg>0
+      ? (S.mode==='employee'
+        ? '세전은 '+won(dg)+' 늘지만, 2027년 국민연금 요율이 '+RATES['2026'].np+'%에서 '+RATES['2027'].np+'%로 올라 공제가 '+won(n.ded-c.ded)+' 더 빠집니다. 그래서 실수령 증가폭이 세전보다 작습니다.'
+        : '3.3% 원천징수는 요율이 그대로지만 떼는 기준 금액이 커져 공제가 '+won(n.ded-c.ded)+' 늘어납니다. 실수령은 세전 인상분보다 '+won(dg-(n.net-c.net))+' 적게 오릅니다.')
+      : '근무시간이 0이거나 시급이 비어 있으면 비교할 수 없습니다.';
+
+    // 근로자 vs 3.3%
+    var e=compute(h,hp,d,'employee',rt,false,0);
+    var f=compute(h,hp,d,'freelance',rt,false,0);
+    el('wg-fr-gross-emp').textContent=won(e.gross);
+    el('wg-fr-gross-free').textContent=won(f.gross);
+    el('wg-fr-ded-emp').textContent=won(e.ded);
+    el('wg-fr-ded-free').textContent=won(f.ded);
+    el('wg-fr-net-emp').textContent=won(e.net);
+    el('wg-fr-net-free').textContent=won(f.net);
+    el('wg-fr-hol-emp').textContent=e.empOn?won(e.holMonth):'없음';
+
+    var burdenBase=e.gross;
+    var bHi=floor10(burdenBase*rt.hi/100);
+    var burden=floor10(burdenBase*rt.np/100)+bHi+floor10(bHi*rt.ltc/100)+floor10(burdenBase*1.15/100)+floor10(burdenBase*1.0/100);
+    var sever=Math.round(e.gross/12);
+    var cash=Math.round(e.net-f.net);
+    el('wg-fr-cash').textContent=(cash>=0?'+':'')+cash.toLocaleString('ko-KR')+'원';
+    el('wg-fr-burden').textContent=won(burden);
+    el('wg-fr-sever').textContent=won(sever);
+    el('wg-fr-total').textContent='근로자 쪽이 '+won(Math.round((cash+burden+sever)/10)*10);
+
+    // 수습 판정
+    var v=el('wg-verdict'),w90=Math.round(minW*0.9);
+    var g100=compute(minW,hp,d,'employee',RATES[String(S.year)],false,0);
+    var g90=compute(w90,hp,d,'employee',RATES[String(S.year)],false,0);
+    var gap=g100.gross-g90.gross;
+    var why=[];
+    if(S.q1===0){why.push('계약 기간이 1년 미만')}
+    if(S.q2===0){why.push('단순노무 직종')}
+    if(S.q3===1){why.push('수습 3개월 경과')}
+    if(why.length){
+      v.className='wg-verdict is-bad';
+      v.innerHTML='<b>수습 90% 감액 불가, 최저임금 100% 지급 필수</b><p>'+why.join(' · ')+'에 해당합니다. '+
+        S.year+'년 기준 100%는 '+won(minW)+', 90%는 '+won(w90)+'입니다. 지금 조건(하루 '+hp+'시간·주 '+d+'일)이면 한 달에 '+won(gap)+'을 덜 받는 셈입니다.</p>';
+    }else if(S.q1===1&&S.q2===1&&S.q3===0){
+      v.className='wg-verdict is-good';
+      v.innerHTML='<b>감액 가능 조건을 갖췄습니다. 단, 수습 시작 후 3개월까지입니다.</b><p>'+S.year+'년 최저임금 '+won(minW)+'의 90%는 '+won(w90)+'입니다. 3개월이 지나면 100%로 돌아가야 하고, 계약서에 수습을 6개월로 적었더라도 4개월째부터는 100%를 받아야 합니다.</p>';
+    }else{
+      v.className='wg-verdict';
+      v.innerHTML='<b>세 질문에 답하면 감액 가능 여부를 판정합니다.</b><p>청소, 주방보조, 단순 포장, 퀵서비스처럼 고용노동부장관이 고시한 단순노무 직종은 1년 계약이어도 감액할 수 없습니다.</p>';
+    }
+
+    // 역산
+    var target=num(revEl.value),out=el('wg-rev-out');    if(target<=0){
+      out.innerHTML='<p>실수령액을 넣으면 역산 시급이 나옵니다.</p>';
+    }else{
+      var lo=0,hi=200000,mid=0,found=-1;
+      for(var k=0;k<60;k++){
+        mid=(lo+hi)/2;
+        var val=compute(mid,hp,d,S.mode,rt,mealOn,mealAmt).net;
+        if(val<target){lo=mid}else{hi=mid}
+        if(Math.abs(val-target)<0.5){found=mid;break}
+      }
+      var implied=found>0?found:(lo+hi)/2;
+      var gapMin=implied-MIN[S.year];
+      out.innerHTML='<p>역산 시급 <b>'+won(Math.round(implied/10)*10)+'</b></p>'+
+        '<em>'+(gapMin>=0
+          ? '<span class="is-ok">'+S.year+'년 최저임금 '+won(MIN[S.year])+'보다 '+won(gapMin)+' 높습니다.</span>'
+          : '<span class="is-bad">'+S.year+'년 최저임금 '+won(MIN[S.year])+'보다 '+won(-gapMin)+' 낮습니다. 주휴수당 누락과 공제 항목을 확인하세요.</span>')+
+        ' 근무시간(하루 '+hp+'시간·주 '+d+'일)이 실제와 같을 때의 값입니다.</em>';
+    }
+  }
+
+  function currentSummary(kind){
+    var h=num(hEl.value),hp=num(hpEl.value),d=parseInt(dEl.value,10)||0;
+    var rt=rates(),mealOn=mealEl.checked,mealAmt=Math.min(num(mealAmtEl.value),200000);
+    var r=compute(h,hp,d,S.mode,rt,mealOn,mealAmt);
+    var modeName=r.isEmp?'근로자(4대보험)':'프리랜서(3.3%)';
+    if(kind==='memo'){
+      var lines=['['+S.year+'년 최저임금 기준] '+modeName,
+        '시급 '+won(h)+' · 하루 '+hp+'시간 · 주 '+d+'일',
+        '세전 '+won(r.gross)+' → 실수령 '+won(r.net)+' (공제 '+(r.gross>0?(r.ded/r.gross*100).toFixed(2):'0')+'%)',
+        '주휴 포함 월 '+r.monthHours.toFixed(1)+'시간'];
+      if(r.meal>0){lines.push('식대 비과세 '+won(r.meal)+' 포함')}
+      return lines.join('\n');
+    }
+    var dLines=[];
+    if(r.empOn){
+      dLines=['  국민연금 '+won(r.p.np),'  건강보험 '+won(r.p.hi),'  장기요양 '+won(r.p.ltc),'  고용보험 '+won(r.p.ei)];
+    }
+    var t=['[근무조건] '+S.year+'년 요율 적용',
+      '시급 '+won(h)+' · 하루 '+hp+'시간 · 주 '+d+'일 ('+modeName+')',
+      '주 소정근로 '+r.weekly+'시간'+(r.holH?' + 주휴 '+r.holH+'시간':'')+' = 월 '+r.monthHours.toFixed(1)+'시간 환산',
+      '',
+      '[월 급여]',
+      '세전 '+won(r.gross)+(r.holMonth>0?' (기본급 '+won(r.baseOnly)+' + 주휴수당 '+won(r.holMonth)+')':''),
+      '공제 '+won(r.ded)].concat(dLines);
+    if(r.meal>0){t.push('식대 비과세 '+won(r.meal)+'은 보수에 포함하지 않음')}
+    t.push('실수령 '+won(r.net));
+    t.push('');
+    t.push('※ 근로소득세·지방소득세 미포함, 4대보험료 10원 미만 버림.');
+    return t.join('\n');
+  }
+
+  // 이벤트
+  document.querySelectorAll('[data-wage]').forEach(function(b){
+    b.addEventListener('click',function(){
+      hEl.value=b.getAttribute('data-wage');
+      S.year=parseInt(b.getAttribute('data-year'),10);
+      var rr=RATES[b.getAttribute('data-year')];
+      rNp.value=rr.np;rHi.value=rr.hi;rLtc.value=rr.ltc;rEi.value=rr.ei;
+      document.querySelectorAll('[data-wage]').forEach(function(x){x.classList.remove('is-on')});
+      b.classList.add('is-on');
+      render();
+    });
+  });
+  document.querySelectorAll('[data-rate]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var rr=RATES[b.getAttribute('data-rate')];
+      rNp.value=rr.np;rHi.value=rr.hi;rLtc.value=rr.ltc;rEi.value=rr.ei;
+      render();
+    });
+  });
+  document.querySelectorAll('[data-mode]').forEach(function(b){
+    b.addEventListener('click',function(){
+      S.mode=b.getAttribute('data-mode');
+      document.querySelectorAll('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      if(S.mode==='freelance'){mealEl.checked=false;mealAmtEl.disabled=true}
+      else{mealAmtEl.disabled=!mealEl.checked}
+      render();
+    });
+  });
+  document.querySelectorAll('.wg-yn').forEach(function(g){
+    g.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){
+        g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+        b.setAttribute('aria-pressed','true');
+        S[g.getAttribute('data-q')]=parseInt(b.getAttribute('data-val'),10);
+        render();
+      });
+    });
+  });
+  mealEl.addEventListener('change',function(){mealAmtEl.disabled=!mealEl.checked;render()});
+  [hEl,hpEl,dEl,mealAmtEl,rNp,rHi,rLtc,rEi,revEl].forEach(function(x){
+    x.addEventListener('input',render);x.addEventListener('change',render);
+  });
+  window.__psSummary=currentSummary;
+
+  [hEl,hpEl,dEl].forEach(function(x){
+    x.addEventListener('change',function(){
+    });
+  });
+
+  render();
+})();
+
+</script>
+<script>
+(function(){
+  function tx(id){var e=document.getElementById(id);return e?e.textContent.replace(/\s+/g,' ').trim():''}
+  function put(id,v){var e=document.getElementById(id);if(e)e.textContent=(v&&String(v).trim())?String(v).trim():'—'}
+  function cls(id){var e=document.getElementById(id);return e?e.className:''}
+  function sync(){
+    put('ps-big',tx('wg-net'));
+    put('ps-big-sub', tx('wg-gross')?('세전 '+tx('wg-gross')+' · 공제율 '+tx('wg-rate')):'');
+    put('ps-k1',tx('wg-gross'));
+    put('ps-k2',tx('wg-ded'));
+    put('ps-k3',tx('wg-holiday'));
+    put('ps-k4','10,700원');
+    var ins=document.getElementById('ps-insight'); if(ins) ins.textContent=tx('wg-msg');
+    var a=document.getElementById('wg-sel-hr'), b=document.getElementById('wg-sel-memo');
+    if(a&&b&&window.__psSummary){a.value=window.__psSummary('hr'); b.value=window.__psSummary('memo');}
+  }
+  var root=document.getElementById('ps-main-root');
+  if(root&&window.MutationObserver){
+    var pend=false;
+    new MutationObserver(function(){if(pend)return;pend=true;window.requestAnimationFrame(function(){pend=false;sync();});})
+      .observe(root,{subtree:true,childList:true,characterData:true});
+  }
+  sync();
+})();
+
+</script>
+<script>
+/* 허브 v2: 시급 빠른 선택 칩 — 값을 넣고 input 이벤트만 보낸다(계산 로직은 건드리지 않는다) */
+(function(){
+  var input=document.getElementById('wg-hourly');
+  var chips=document.querySelectorAll('[data-hub-wage]');
+  if(!input||!chips.length)return;
+  function sync(){
+    Array.prototype.forEach.call(chips,function(c){
+      var on=parseFloat(input.value)===parseFloat(c.getAttribute('data-hub-wage'));
+      c.classList.toggle('is-on',on);
+      c.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  Array.prototype.forEach.call(chips,function(c){
+    c.addEventListener('click',function(){
+      input.value=c.getAttribute('data-hub-wage');
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+  });
+  input.addEventListener('input',sync);
+  input.addEventListener('change',sync);
+  document.addEventListener('click',function(){window.setTimeout(sync,0)});
+  sync();
+})();
+</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/ads.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1289 @@
+/* 알뜰 계산소 v2 — 허브 공용 디자인 시스템
+ * 라이트 전용 · 그라데이션 0 · 이모지 0 · 왼쪽 색 띠 0 · 모달 0
+ * 라운드 3종(10 · 16 · 24px) · 그림자 1단계(--shadow) · 카드는 면과 1px 선
+ * 계산기 시드 페이지의 :root·body 스타일과 겹치지 않게 헤더·푸터·관련 계산기·칩은 site-/hub- 접두사와
+ * 하드 값(--site-*)만 쓴다. .site-body 안에서만 쓰는 컴포넌트는 스펙 토큰(--bg, --ink …)을 쓴다.
+ */
+:root {
+  /* 스펙 토큰 */
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-2: #F4F1EC;
+  --line: #E7E3DC;
+  --ink: #1C1917;
+  --ink-2: #57534E;
+  --ink-3: #8A857E;
+  --accent: #5B21B6;
+  --accent-strong: #4C1D95;
+  --accent-soft: #F1ECFB;
+  --accent-line: #DDD3F7;
+  --deal: #BE123C;
+  --deal-soft: #FFF1F3;
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 24px;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+
+  /* 시드 페이지에서도 안전한 하드 값 */
+  --site-bg: #FAF8F5;
+  --site-card: #FFFFFF;
+  --site-line: #E7E3DC;
+  --site-line-2: #F4F1EC;
+  --site-ink: #1C1917;
+  --site-sub: #57534E;
+  --site-mute: #8A857E;
+  --site-act: #5B21B6;
+  --site-act-strong: #4C1D95;
+  --site-act-soft: #F1ECFB;
+  --site-act-line: #DDD3F7;
+  --site-warn: #BE123C;
+  --site-warn-soft: #FFF1F3;
+  --site-amber: #B45309;
+  --site-amber-wash: #FEF6E7;
+  --site-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+  --site-font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+/* ── 공용 헤더·푸터·관련 계산기 (계산기 시드 페이지에도 들어간다) ───── */
+
+.site-header,
+.site-footer,
+.more-calcs {
+  font-family: var(--site-font);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--site-ink);
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+
+.site-header *,
+.site-footer *,
+.more-calcs * {
+  box-sizing: border-box;
+}
+
+.site-header {
+  background: var(--site-card);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.site-header__in {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1120px;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 0 8px 0 16px;
+}
+
+.site-brand {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-right: 8px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--site-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.site-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--site-sub);
+  text-decoration: none;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--site-act);
+  font-weight: 700;
+}
+
+.site-header a:focus-visible,
+.site-footer a:focus-visible,
+.more-calcs a:focus-visible {
+  outline: 2px solid var(--site-act);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+.site-footer {
+  margin-top: 40px;
+  background: var(--site-card);
+  border-top: 1px solid var(--site-line);
+}
+
+.site-footer__in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+}
+
+/* 함께 보면 좋은 곳: 모바일 세로 목록, 데스크톱 3열 */
+.site-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.site-links a {
+  display: block;
+  min-height: 56px;
+  padding: 10px 16px;
+  background: var(--site-bg);
+  border: 1px solid var(--site-line);
+  border-radius: 16px;
+  color: var(--site-ink);
+  text-decoration: none;
+}
+
+.site-links a:hover,
+.site-links a:active {
+  background: var(--site-line-2);
+}
+
+.site-links b {
+  display: block;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.site-links span {
+  display: block;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--site-sub);
+}
+
+@media (min-width: 768px) {
+  .site-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0 -8px;
+}
+
+.site-footer__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--site-ink);
+  text-decoration: none;
+}
+
+.site-footer p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--site-sub);
+  overflow-wrap: anywhere;
+}
+
+.site-footer p a {
+  color: var(--site-sub);
+  text-decoration: underline;
+}
+
+/* 다른 계산기·핫딜로 바로 이동 (푸터 바로 위) */
+.more-calcs {
+  max-width: 1120px;
+  margin: 32px auto 0;
+  padding: 0 16px;
+}
+
+.more-calcs__title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  color: var(--site-sub);
+}
+
+.more-calcs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.more-calcs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--site-card);
+  border: 1px solid var(--site-line);
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--site-ink);
+  text-decoration: none;
+}
+
+.more-calcs a:hover,
+.more-calcs a:active {
+  background: var(--site-act-soft);
+  border-color: var(--site-act-line);
+}
+
+/* 시드 계산기 페이지용 프리셋 칩 (.site-body 밖) */
+.hub-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--site-font);
+}
+
+.hub-chips__label {
+  flex: 1 0 100%;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 700;
+  color: var(--site-sub);
+}
+
+.hub-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--site-card);
+  border: 1px solid var(--site-act-line);
+  border-radius: 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--site-act-strong);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hub-chip:active {
+  background: var(--site-act-soft);
+}
+
+.hub-chip.is-on {
+  background: var(--site-act-strong);
+  border-color: var(--site-act-strong);
+  color: #FFFFFF;
+}
+
+.hub-chip:focus-visible {
+  outline: 2px solid var(--site-act);
+  outline-offset: 2px;
+}
+
+/* ── 허브 본문 (body.site-body 에서만) ──────────────────────── */
+
+.site-body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--site-font);
+  font-size: 16px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(91, 33, 182, 0.12);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.site-body * {
+  box-sizing: border-box;
+}
+
+.site-body a {
+  color: var(--accent);
+}
+
+.site-body a:focus-visible,
+.site-body input:focus-visible,
+.site-body button:focus-visible,
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-wrap--narrow {
+  max-width: 720px;
+}
+
+/* 타이포 스케일 */
+.site-body h1 {
+  margin: 28px 0 8px;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.site-body h2 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.site-body h3 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.display {
+  font-size: clamp(34px, 7.2vw, 52px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.small {
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.caption {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink-2);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.lead {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 40px 0 12px;
+}
+
+.sec-head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sec-sub {
+  margin: -8px 0 12px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink-2);
+}
+
+/* 히어로 */
+.hero {
+  margin: 20px 0 0;
+  padding: 24px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.hero__eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 7.2vw, 40px);
+  line-height: 1.25;
+}
+
+.hero .lead {
+  font-size: 16px;
+}
+
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.hero__chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+.hero__chips a:active {
+  background: var(--accent-line);
+}
+
+/* 광고 슬롯: 높이를 미리 잡아 레이아웃이 흔들리지 않게 */
+.ad-slot {
+  display: block;
+  min-height: 110px;
+  margin: 24px 0;
+  overflow: hidden;
+}
+
+.ad-slot .adsbygoogle {
+  display: block;
+  min-height: 110px;
+}
+
+/* 계산기 목록 */
+.calc-list {
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.calc-list .row:first-child {
+  border-top: 0;
+}
+
+.row:hover,
+.row:active {
+  background: var(--surface-2);
+}
+
+.row h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.row p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-2);
+}
+
+.row .row__preview {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--accent-strong);
+}
+
+.row-arrow {
+  flex: none;
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--ink-3);
+}
+
+/* 핫딜 비교 카드 */
+.deal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 360px) {
+  .deal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .deal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .deal-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.deal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.deal:hover,
+.deal:active {
+  background: var(--surface-2);
+}
+
+.deal-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.deal-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deal-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 48px;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.deal-cat {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+/* 할인율을 가장 크게, 그 옆에 할인가, 정가는 한 줄 아래 */
+.deal-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+
+.deal-price em {
+  order: 0;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--deal);
+}
+
+.deal-price b {
+  order: 1;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.deal-price s {
+  order: 2;
+  flex: 1 0 100%;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+
+/* 정가 대비 현재가 비율: 트랙 전체가 정가, 채운 길이가 현재가 */
+.deal-bar {
+  display: block;
+  height: 8px;
+  border-radius: 10px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.deal-bar i {
+  display: block;
+  height: 8px;
+  border-radius: 10px;
+  background: var(--accent);
+}
+
+.deal-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--site-amber-wash);
+  color: var(--site-amber);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+/* 정렬 칩 */
+.sort-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.site-body .chip {
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.site-body .chip:active {
+  background: var(--accent-soft);
+}
+
+.site-body .chip.is-on,
+.site-body .chip[aria-pressed="true"] {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #FFFFFF;
+}
+
+/* 핫딜 비교표: 행=상품, 열=정가·할인가·할인율·절약액 */
+.deal-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.deal-table th,
+.deal-table td {
+  padding: 8px 6px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.deal-table thead th {
+  border-top: 0;
+  background: var(--surface-2);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.deal-table th:first-child,
+.deal-table td:first-child {
+  width: auto;
+  text-align: left;
+}
+
+.deal-table th:nth-child(2),
+.deal-table td:nth-child(2) {
+  width: 74px;
+}
+
+.deal-table th:nth-child(3),
+.deal-table td:nth-child(3) {
+  width: 84px;
+}
+
+.deal-table th:nth-child(4),
+.deal-table td:nth-child(4) {
+  width: 52px;
+}
+
+.deal-table .col-save {
+  display: none;
+  width: 84px;
+}
+
+@media (min-width: 640px) {
+  .deal-table {
+    font-size: 14px;
+  }
+
+  .deal-table .col-save {
+    display: table-cell;
+  }
+}
+
+.deal-row {
+  height: 56px;
+  cursor: pointer;
+}
+
+.deal-row:hover,
+.deal-row:active {
+  background: var(--surface-2);
+}
+
+.deal-row__box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.deal-row__thumb {
+  flex: none;
+  display: block;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.deal-row__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deal-row__txt {
+  display: block;
+  min-width: 0;
+}
+
+.deal-row__link {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 44px;
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-body .deal-row__link {
+  color: var(--ink);
+}
+
+.deal-row__cat {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-3);
+}
+
+.deal-table td s {
+  color: var(--ink-3);
+  text-decoration-thickness: 1px;
+}
+
+.deal-table td b {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.deal-table .col-off {
+  font-weight: 800;
+  color: var(--deal);
+}
+
+/* CTA 밴드 */
+.cta-band {
+  margin: 40px 0 0;
+  padding: 28px 20px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 24px;
+}
+
+.cta-band h2 {
+  margin: 0 0 8px;
+}
+
+.cta-band p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.cta-band__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.site-body a.btn {
+  color: #FFFFFF;
+}
+
+.btn:active {
+  background: var(--accent-strong);
+}
+
+.btn--ghost,
+.site-body a.btn--ghost {
+  background: var(--surface);
+  border-color: var(--accent-line);
+  color: var(--accent-strong);
+}
+
+.btn--ghost:active {
+  background: var(--accent-soft);
+}
+
+/* 계산기·본문 패널 */
+.panel {
+  margin: 16px 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.panel__title {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.field + .field {
+  margin-top: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.field-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-input input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.field-input input:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.field-input span {
+  flex: none;
+  min-width: 20px;
+  color: var(--ink-2);
+}
+
+.field-group {
+  margin: 20px 0 0;
+  padding: 20px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.field-group legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* 프리셋 칩 줄 */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+/* 결과 강조 카드 */
+.result-hero {
+  margin: 20px 0 0;
+  padding: 24px 20px;
+  background: #241A44;
+  border-radius: 24px;
+  color: #FFFFFF;
+}
+
+.result-hero__eyebrow {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  color: #C4B5FD;
+}
+
+.result-hero__num {
+  display: block;
+  margin: 0;
+  font-size: clamp(34px, 7.2vw, 52px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-hero__sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 15px;
+  line-height: 24px;
+  color: #DDD6FE;
+}
+
+.result-hero__sub b {
+  color: #FFFFFF;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 명세서형 결과 행 */
+.result-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-rows li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.result-rows li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.result-rows li:last-child {
+  padding-bottom: 0;
+}
+
+.result-rows__label {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-2);
+}
+
+.result-rows__label small {
+  display: block;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink-3);
+}
+
+.result-rows__val {
+  flex: none;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-rows li.is-total .result-rows__val {
+  color: var(--accent-strong);
+}
+
+.result-rows li.is-deal .result-rows__val {
+  color: var(--deal);
+}
+
+/* 한 줄 막대 */
+.stack-bar {
+  display: flex;
+  height: 16px;
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.stack-bar span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+}
+
+.stack-bar__a {
+  background: var(--accent);
+}
+
+.stack-bar__b {
+  background: var(--deal);
+}
+
+.stack-bar__c {
+  background: var(--accent-line);
+}
+
+.stack-legend {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.stack-legend li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.stack-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 10px;
+}
+
+.stack-legend b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* v1 결과 행 (유지) */
+.result-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.result-row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.result-row span {
+  color: var(--ink-2);
+}
+
+.result-row b {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.faq h3 {
+  margin: 20px 0 4px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.faq h3:first-of-type {
+  margin-top: 12px;
+}
+
+.faq p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-2);
+}
+
+.site-body .note a {
+  color: var(--ink-2);
+}
+
+/* 소개·방침·문의 본문 */
+.prose h2 {
+  margin: 28px 0 8px;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.prose p,
+.prose ul {
+  margin: 0 0 12px;
+}
+
+.prose ul {
+  padding-left: 20px;
+}
+
+.prose li {
+  margin-bottom: 4px;
+}
+
+.prose a {
+  text-underline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .site-body h1 {
+    font-size: 32px;
+    line-height: 40px;
+    margin-top: 40px;
+  }
+
+  .hero {
+    padding: 36px 32px;
+  }
+
+  .result-hero {
+    padding: 32px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* 390px 에서 계산기 페이지 헤더(뒤로가기+4개 링크)가 넘치지 않게 */
+@media (max-width: 520px) {
+  .site-nav a { padding: 0 9px; font-size: 14px; }
+  .site-nav a[aria-current="page"] { display: none; }
+}

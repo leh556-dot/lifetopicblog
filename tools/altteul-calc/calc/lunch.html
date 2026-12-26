@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한 달 점심값 계산기 — 1년 점심값과 도시락 절약액</title>
+<meta name="description" content="한 끼 금액과 점심 먹는 날 수를 넣으면 한 달 점심값, 1년 점심값, 도시락으로 바꿨을 때 줄어드는 돈이 바로 나옵니다.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://lifetopicblog.com/tools/altteul-calc/calc/lunch.html">
+<meta property="og:title" content="한 달 점심값 계산기 — 1년 점심값과 도시락 절약액">
+<meta property="og:description" content="한 끼 금액과 점심 먹는 날 수를 넣으면 한 달 점심값, 1년 점심값, 도시락으로 바꿨을 때 줄어드는 돈이 바로 나옵니다.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/altteul-calc/calc/lunch.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"한 달 점심값 계산기","url":"https://lifetopicblog.com/tools/altteul-calc/calc/lunch.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/tools/altteul-calc/"},{"@type":"ListItem","position":2,"name":"점심값 계산기","item":"https://lifetopicblog.com/tools/altteul-calc/calc/lunch.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"하루 점심값만 알면 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 한 끼 평균 금액과 한 달에 점심을 먹는 날 수만 넣으면 한 달 점심값이 나옵니다. 평일 근무라면 20일 안팎을 넣으면 됩니다."}},{"@type":"Question","name":"1년 점심값은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"한 달 점심값에 12를 곱합니다. 휴가나 명절처럼 점심을 안 먹는 달은 따로 빼지 않습니다."}},{"@type":"Question","name":"절약액은 어떻게 나오나요?","acceptedAnswer":{"@type":"Answer","text":"(한 끼 금액 − 대신 먹을 때 금액) × 그렇게 먹는 날로 계산합니다. 그렇게 먹는 날이 점심 먹는 날보다 많으면 점심 먹는 날까지만 셉니다. 대신 먹는 금액이 더 비싸면 절약액은 0원입니다."}}]}</script>
+</head>
+<body class="site-body">
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../index.html">← 알뜰 계산소</a>
+    <nav class="site-nav" aria-label="계산기">
+      <a href="salary.html">실수령</a><a href="gift.html">경조사비</a><a href="annual.html">연차수당</a><a href="lunch.html" aria-current="page">점심값</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap site-wrap--narrow">
+  <h1>한 달 점심값 계산기</h1>
+  <p class="lead">한 끼 금액과 먹는 날 수를 넣으면 바로 계산합니다. 입력한 값은 저장하지도 보내지도 않습니다.</p>
+
+  <section class="result-hero" aria-label="결과 요약" aria-live="polite">
+    <p class="result-hero__eyebrow">한 달 점심값</p>
+    <b class="result-hero__num" id="lunch-result-month">240,000원</b>
+    <p class="result-hero__sub">
+      <span>1년 <b id="lunch-result-year">2,880,000원</b></span>
+      <span>대신 먹으면 한 달 <b id="lunch-result-save">60,000원</b> 절약</span>
+    </p>
+  </section>
+
+  <section class="panel" aria-label="입력">
+    <div class="field">
+      <label for="lunch-price">한 끼 평균 금액</label>
+      <div class="field-input"><input type="number" id="lunch-price" value="12000" min="0" step="500" inputmode="numeric"><span>원</span></div>
+      <div class="chip-row" role="group" aria-label="한 끼 금액 빠른 선택">
+        <button type="button" class="chip" data-target="lunch-price" data-value="8000" aria-pressed="false">8,000원</button>
+        <button type="button" class="chip" data-target="lunch-price" data-value="10000" aria-pressed="false">10,000원</button>
+        <button type="button" class="chip is-on" data-target="lunch-price" data-value="12000" aria-pressed="true">12,000원</button>
+        <button type="button" class="chip" data-target="lunch-price" data-value="15000" aria-pressed="false">15,000원</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="lunch-days">한 달 점심 먹는 날</label>
+      <div class="field-input"><input type="number" id="lunch-days" value="20" min="0" max="31" step="1" inputmode="numeric"><span>일</span></div>
+      <div class="chip-row" role="group" aria-label="먹는 날 빠른 선택">
+        <button type="button" class="chip is-on" data-target="lunch-days" data-value="20" aria-pressed="true">20일</button>
+        <button type="button" class="chip" data-target="lunch-days" data-value="22" aria-pressed="false">22일</button>
+        <button type="button" class="chip" data-target="lunch-days" data-value="25" aria-pressed="false">25일</button>
+      </div>
+    </div>
+    <fieldset class="field-group">
+      <legend>대신 먹을 때 (선택)</legend>
+      <div class="field">
+        <label for="lunch-alt">대신 먹을 때 한 끼 금액</label>
+        <div class="field-input"><input type="number" id="lunch-alt" value="4500" min="0" step="500" inputmode="numeric"><span>원</span></div>
+        <div class="chip-row" role="group" aria-label="대신 먹을 때 금액 빠른 선택">
+          <button type="button" class="chip is-on" data-target="lunch-alt" data-value="4500" aria-pressed="true">4,500원</button>
+          <button type="button" class="chip" data-target="lunch-alt" data-value="6000" aria-pressed="false">6,000원</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lunch-alt-days">그렇게 먹는 날</label>
+        <div class="field-input"><input type="number" id="lunch-alt-days" value="8" min="0" max="31" step="1" inputmode="numeric"><span>일</span></div>
+        <div class="chip-row" role="group" aria-label="그렇게 먹는 날 빠른 선택">
+          <button type="button" class="chip" data-target="lunch-alt-days" data-value="5" aria-pressed="false">5일</button>
+          <button type="button" class="chip is-on" data-target="lunch-alt-days" data-value="8" aria-pressed="true">8일</button>
+          <button type="button" class="chip" data-target="lunch-alt-days" data-value="10" aria-pressed="false">10일</button>
+        </div>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="panel" aria-label="계산 내역">
+    <p class="panel__title">계산 내역</p>
+    <ul class="result-rows">
+      <li class="is-total"><span class="result-rows__label">한 달 점심값<small id="lunch-row-month-note">한 끼 12,000원 × 20일</small></span><span class="result-rows__val" id="lunch-row-month">240,000원</span></li>
+      <li><span class="result-rows__label">1년 점심값<small>한 달 × 12</small></span><span class="result-rows__val" id="lunch-row-year">2,880,000원</span></li>
+      <li class="is-deal"><span class="result-rows__label">한 달 절약액<small id="lunch-row-save-note">(12,000원 − 4,500원) × 8일</small></span><span class="result-rows__val" id="lunch-row-save">60,000원</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-label="한 달 점심값 구성">
+    <p class="panel__title">한 달 점심값 중 대신 먹는 날의 몫</p>
+    <div class="stack-bar" role="img" aria-label="한 달 점심값 중 대신 먹는 날 금액과 절약액의 비중" id="lunch-bar"><span class="stack-bar__a" id="lunch-bar-a" style="width:15%"></span><span class="stack-bar__b" id="lunch-bar-b" style="width:25%"></span></div>
+    <ul class="stack-legend">
+      <li><span><i class="stack-bar__a"></i>대신 먹는 날 점심값</span><b id="lunch-legend-a">36,000원</b></li>
+      <li><span><i class="stack-bar__b"></i>그 날들에서 아낀 돈</span><b id="lunch-legend-b">60,000원</b></li>
+    </ul>
+    <p class="note">입력값은 서버로 보내지 않고 이 브라우저 안에서만 계산합니다. 2026년 12월 기준 참고 금액입니다.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-placement="mid" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <h3>하루 점심값만 알면 되나요?</h3>
+    <p>네. 한 끼 평균 금액과 한 달에 점심을 먹는 날 수만 넣으면 한 달 점심값이 나옵니다. 평일 근무라면 20일 안팎을 넣으면 됩니다.</p>
+    <h3>1년 점심값은 어떻게 계산하나요?</h3>
+    <p>한 달 점심값에 12를 곱합니다. 휴가나 명절처럼 점심을 안 먹는 달은 따로 빼지 않습니다.</p>
+    <h3>절약액은 어떻게 나오나요?</h3>
+    <p>(한 끼 금액 − 대신 먹을 때 금액) × 그렇게 먹는 날로 계산합니다. 그렇게 먹는 날이 점심 먹는 날보다 많으면 점심 먹는 날까지만 셉니다. 대신 먹는 금액이 더 비싸면 절약액은 0원입니다.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<nav class="more-calcs" aria-label="관련 계산기">
+  <p class="more-calcs__title">다른 계산기도 써 보세요</p>
+  <div class="more-calcs__list"><a href="salary.html">실수령액 계산기</a><a href="gift.html">경조사비 계산기</a><a href="annual.html">연차수당 계산기</a><a href="../index.html#table-h">오늘 핫딜 비교표</a></div>
+</nav>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가 3,700여 개를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+    <a href="https://raun-lifetip.blogspot.com" target="_blank" rel="noopener"><b>생활 꿀팁 &amp; 정보통</b><span>구글 블로거 생활 정보 글</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="../contact.html">문의</a></nav>
+  <p>이 페이지의 상품 링크는 제휴 링크이며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
+  <p>운영자 <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener">오늘의 핫딜 특가</a> · © 2026 알뜰 계산소</p>
+</div></footer>
+<script>
+(function () {
+  function el(id) { return document.getElementById(id); }
+  function num(id) {
+    var n = parseFloat(el(id).value);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n) { return fmt(n) + '원'; }
+  function text(id, s) { el(id).textContent = s; }
+
+  function syncChips() {
+    var chips = document.querySelectorAll('.chip[data-target]');
+    Array.prototype.forEach.call(chips, function (c) {
+      var input = el(c.getAttribute('data-target'));
+      var on = parseFloat(input.value) === parseFloat(c.getAttribute('data-value'));
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function render() {
+    var price = num('lunch-price');
+    var days = num('lunch-days');
+    var alt = num('lunch-alt');
+    var altDays = Math.min(num('lunch-alt-days'), days);
+    var month = price * days;
+    var hasAlt = alt > 0 && altDays > 0;
+    var save = hasAlt ? Math.max(0, (price - alt) * altDays) : 0;
+    var altCost = hasAlt ? alt * altDays : 0;
+
+    text('lunch-result-month', won(month));
+    text('lunch-result-year', won(month * 12));
+    text('lunch-result-save', won(save));
+
+    text('lunch-row-month-note', '한 끼 ' + won(price) + ' × ' + fmt(days) + '일');
+    text('lunch-row-month', won(month));
+    text('lunch-row-year', won(month * 12));
+    text('lunch-row-save-note', '(' + won(price) + ' − ' + won(alt) + ') × ' + fmt(altDays) + '일');
+    text('lunch-row-save', won(save));
+
+    var a = month > 0 ? Math.min(100, altCost / month * 100) : 0;
+    var b = month > 0 ? Math.min(100 - a, save / month * 100) : 0;
+    el('lunch-bar-a').style.width = a.toFixed(1) + '%';
+    el('lunch-bar-b').style.width = b.toFixed(1) + '%';
+    text('lunch-legend-a', won(altCost));
+    text('lunch-legend-b', won(save));
+
+    syncChips();
+  }
+
+  ['lunch-price', 'lunch-days', 'lunch-alt', 'lunch-alt-days'].forEach(function (id) {
+    el(id).addEventListener('input', render);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-target]'), function (c) {
+    c.addEventListener('click', function () {
+      var input = el(c.getAttribute('data-target'));
+      input.value = c.getAttribute('data-value');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+
+  render();
+})();
+</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/ads.js" defer></script>
+</body>
+</html>

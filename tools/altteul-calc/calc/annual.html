@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연차수당 계산기 — 남은 연차 받을 돈</title>
+<meta name="description" content="월 통상임금과 남은 연차 일수를 넣으면 1일 통상임금과 세전 연차수당을 바로 계산합니다. 사용촉진 서면 여부도 함께 확인합니다.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://lifetopicblog.com/tools/altteul-calc/calc/annual.html">
+<meta property="og:title" content="연차수당 계산기 — 남은 연차 받을 돈">
+<meta property="og:description" content="월 통상임금과 남은 연차 일수를 넣으면 1일 통상임금과 세전 연차수당을 바로 계산합니다. 사용촉진 서면 여부도 함께 확인합니다.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/altteul-calc/calc/annual.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"연차수당 계산기","url":"https://lifetopicblog.com/tools/altteul-calc/calc/annual.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/tools/altteul-calc/"},{"@type":"ListItem","position":2,"name":"연차수당 계산기","item":"https://lifetopicblog.com/tools/altteul-calc/calc/annual.html"}]}</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --ps-bg:#FAF8F5; --ps-panel:#ffffff; --ps-panel-2:#F4F1EC; --ps-ink:#1C1917; --ps-muted:#57534E;
+  --ps-line:#E7E3DC; --ps-accent:#5B21B6; --ps-accent-2:#4C1D95; --ps-accent-soft:#F1ECFB;
+  --ps-amber:#b45309; --ps-rose:#be3a1b;
+  --ps-shadow:0 14px 36px rgba(15,26,44,.10); --ps-shadow-sm:0 4px 14px rgba(15,26,44,.06);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  background:var(--ps-bg); color:var(--ps-ink); line-height:1.5;
+  -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ps-wrap{max-width:940px;margin:0 auto;padding:14px 14px 52px}
+
+.ps-hero{
+  background:#241A44;
+  color:#f4fbff;border-radius:24px;padding:22px 20px 18px;box-shadow:var(--ps-shadow);
+  position:relative;overflow:hidden;
+}
+.ps-hero>*{position:relative;z-index:1}
+.ps-eyebrow{margin:0 0 6px;font-size:12px;color:#C4B5FD;font-weight:700;letter-spacing:.02em}
+.ps-hero h1{margin:0 0 6px;font-size:clamp(20px,4.6vw,28px);letter-spacing:-.03em;line-height:1.25;color:#fff}
+.ps-benefit{margin:0 0 14px;font-size:13px;color:#DDD6FE;max-width:620px}
+.ps-big-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ps-big{font-size:clamp(38px,9.5vw,64px);font-weight:900;letter-spacing:-.045em;line-height:1.05;
+  font-variant-numeric:tabular-nums;color:#fff;min-height:1.05em}
+.ps-big-sub{font-size:13px;color:#C7BFE8;font-weight:600}
+.ps-insight{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:#dceff5;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 12px;max-width:680px}
+.ps-insight:empty{display:none}
+
+.ps-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 16px}
+@media(min-width:760px){.ps-kpis{grid-template-columns:repeat(4,1fr)}}
+.ps-kpi{background:var(--ps-panel);border:1px solid var(--ps-line);border-radius:16px;padding:12px 13px;
+  box-shadow:var(--ps-shadow-sm);min-width:0}
+.ps-kpi-label{display:block;font-size:11.5px;color:var(--ps-muted);font-weight:700;margin-bottom:4px}
+.ps-kpi strong{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.25}
+.ps-kpi-sub{display:block;font-size:11.5px;color:var(--ps-muted);margin-top:3px}
+
+.ps-main{display:block;min-width:0}
+.ps-prose{margin-top:18px}
+.ps-prose h2{font-size:18px;letter-spacing:-.02em;margin:26px 0 8px;line-height:1.35}
+.ps-prose h3{font-size:16px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.4}
+.ps-prose p{margin:0 0 10px;font-size:14.5px;line-height:1.7}
+.ps-prose ul,.ps-prose ol{margin:6px 0 12px;padding-left:20px;font-size:14px;line-height:1.7}
+.ps-prose li{margin-bottom:5px}
+.ps-prose table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:14px;background:var(--ps-panel);border-radius:12px;overflow:hidden}
+.ps-prose th,.ps-prose td{border:1px solid #e2e8f1;padding:8px 10px;text-align:left;vertical-align:top}
+.ps-prose thead th{background:#F4F1EC;font-weight:700}
+@media(max-width:560px){.ps-prose table{font-size:12.5px}.ps-prose th,.ps-prose td{padding:6px 5px}}
+
+.ps-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--ps-line);font-size:12px;color:var(--ps-muted);line-height:1.65}
+.ps-foot b{color:var(--ps-ink)}
+
+/* 복사 기능 대체: 선택 가능한 안내 상자 */
+.ps-selectbox{margin-top:10px}
+.ps-selectbox label{display:block;font-size:12.5px;font-weight:700;color:var(--ps-muted);margin-bottom:4px}
+.ps-selectbox textarea{width:100%;min-height:92px;border:1px solid #DDD3F7;border-radius:12px;background:#fff;
+  padding:10px 12px;font-size:13.5px;line-height:1.55;color:var(--ps-ink);resize:vertical}
+.ps-selectbox .ps-tip{display:block;font-size:11.5px;color:var(--ps-muted);margin-top:4px}
+
+@media(max-width:560px){
+  .ps-hero{padding:18px 15px 15px;border-radius:20px}
+  .ps-kpi{padding:10px 11px;border-radius:14px}
+  .ps-kpi strong{font-size:17px}
+}
+</style>
+<style>.lc{--ink:#16202b;--soft:#41566e;--muted:#6b7d90;--line:#dbe4ef;--accent:#5B21B6;--accent-d:#3B1A7A;--accent-soft:#F1ECFB;--softbg:#f7fafd;--bad:#b3392c;--good:#1a7a53;--gold:#a9711a;
+  font-size:16px;line-height:1.65;color:var(--ink);margin:30px 0 34px;letter-spacing:-.1px;text-align:left}
+.lc *{box-sizing:border-box}
+.lc .lc-box{border:1px solid var(--line);border-radius:18px;background:var(--softbg);padding:20px 20px 18px}
+.lc .lc-head{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+.lc .lc-head strong{font-size:18px;letter-spacing:-.4px;color:var(--ink);line-height:1.4}
+.lc .lc-head span{font-size:13.5px;color:var(--muted);line-height:1.55;font-weight:400}
+.lc .lc-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.lc .lc-presets button{font:inherit;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid #DDD3F7;background:#fff;color:var(--soft);cursor:pointer;font-variant-numeric:tabular-nums}
+.lc .lc-presets button.is-on{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
+.lc .lc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.lc .lc-row--3{grid-template-columns:repeat(3,1fr)}
+.lc .lc-row--1{grid-template-columns:1fr;max-width:320px}
+.lc .lc-field{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--soft);min-width:0}
+.lc .lc-field--wide{margin:0 0 12px}
+.lc .lc-input{position:relative;display:flex;align-items:center;min-width:0}
+.lc .lc-input input,.lc .lc-input select{width:100%;min-width:0;font:inherit;font-size:16px;font-weight:700;color:var(--ink);padding:11px 38px 11px 12px;border:1px solid #DDD3F7;border-radius:11px;background:#fff;font-variant-numeric:tabular-nums}
+.lc .lc-input input[type="date"]{padding-right:12px}
+.lc .lc-input select{padding-right:12px}
+.lc .lc-input em{position:absolute;right:12px;font-style:normal;font-weight:600;font-size:13px;color:var(--muted);pointer-events:none}
+.lc .lc-input:focus-within input,.lc .lc-input:focus-within select{border-color:var(--accent);outline:2px solid rgba(91,33,182,.18)}
+.lc .lc-input--wide{max-width:320px}
+.lc .lc-seg{display:flex;gap:5px;background:var(--accent-soft);padding:4px;border-radius:12px}
+.lc .lc-seg button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:10px 8px;border:0;border-radius:9px;background:transparent;color:var(--soft);cursor:pointer;line-height:1.3}
+.lc .lc-seg button[aria-pressed="true"]{background:#fff;color:var(--accent-d);box-shadow:0 1px 4px rgba(59,26,122,.16)}
+.lc .lc-switch{display:flex;align-items:center;gap:10px;cursor:pointer;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;margin:0 0 12px}
+.lc .lc-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.lc .lc-switch__ui{position:relative;flex:0 0 42px;height:24px;border-radius:999px;background:#DDD3F7;transition:background .15s}
+.lc .lc-switch__ui::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+.lc .lc-switch input:checked + .lc-switch__ui{background:var(--accent)}
+.lc .lc-switch input:checked + .lc-switch__ui::after{transform:translateX(18px)}
+.lc .lc-switch input:focus-visible + .lc-switch__ui{outline:2px solid var(--accent);outline-offset:2px}
+.lc .lc-switch__label{font-size:14px;font-weight:700;color:var(--soft);line-height:1.4;min-width:0}
+.lc .lc-switch__label em{display:block;font-style:normal;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+.lc .lc-note{margin:0;font-size:13.5px;color:var(--soft);font-weight:400}
+.lc details.lc-note{margin-top:12px}
+.lc details.lc-note summary{cursor:pointer;font-weight:600;color:var(--soft);padding:4px 0}
+.lc details.lc-note summary::marker{color:var(--muted)}
+.lc .lc-small{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 0 0}
+.lc .lc-hero{margin-top:4px;border-radius:16px;padding:18px 18px 16px;color:#fff;background:#3B1A7A}
+.lc .lc-hero__label{display:block;font-size:13.5px;color:#DDD6FE;margin-bottom:2px}
+.lc .lc-hero__label em{font-style:normal;font-size:12px;opacity:.85;margin-left:5px}
+.lc .lc-hero__num{display:block;font-size:32px;font-weight:800;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;line-height:1.2}
+.lc .lc-hero__num small{font-size:16px;font-weight:700;letter-spacing:0;margin-left:2px}
+.lc .lc-hero__chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.24);font-size:13px;color:#DDD6FE}
+.lc .lc-hero__chips b{color:#fff;font-variant-numeric:tabular-nums;font-weight:700}
+.lc .lc-hero__flag{margin:10px 0 0;font-size:13px;line-height:1.5;background:rgba(255,255,255,.16);border-radius:9px;padding:8px 10px;color:#fff}
+.lc .lc-hero__flag.is-bad{background:#7d2a20}
+.lc .lc-ratio{margin:16px 0 2px}
+.lc .lc-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#F1ECFB;gap:2px}
+.lc .lc-bar--thin{height:8px;margin-top:10px}
+.lc .lc-bar span{display:block;height:100%;min-width:2px}
+.lc .lc-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12.5px;color:var(--soft)}
+.lc .lc-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.lc .lc-legend b{font-variant-numeric:tabular-nums}
+.lc table.lc-table{width:100%;margin:14px 0 0;border-collapse:collapse;font-size:14.5px;table-layout:fixed;border:0}
+.lc table.lc-table th,.lc table.lc-table td{padding:9px 4px;border:0;border-bottom:1px solid #e6e9ee;text-align:left;vertical-align:top;background:none}
+.lc table.lc-table th{font-weight:600;color:var(--soft);width:46%}
+.lc table.lc-table td{font-weight:700;color:var(--accent-d);text-align:right;font-variant-numeric:tabular-nums;word-break:keep-all}
+.lc table.lc-table tr:last-child th,.lc table.lc-table tr:last-child td{border-bottom:0}
+.lc table.lc-table--3col th,.lc table.lc-table--3col td{width:auto;text-align:right}
+.lc table.lc-table--3col th:first-child,.lc table.lc-table--3col td:first-child{text-align:left;width:34%}
+.lc table.lc-table thead th{font-size:12.5px;color:var(--muted);font-weight:700;padding:0 4px 7px;letter-spacing:0}
+.lc table.lc-table--2col th,.lc table.lc-table--2col td{width:auto;text-align:right;vertical-align:middle}
+.lc table.lc-table--2col th:first-child,.lc table.lc-table--2col td:first-child{text-align:left;width:54%}
+.lc table.lc-table--2col thead th:first-child{width:54%}
+.lc table.lc-table tr.is-sum th,.lc table.lc-table tr.is-sum td{color:var(--accent-d);font-weight:800;background:#F4F1EC}
+.lc table.lc-table tbody tr.is-on td,.lc table.lc-table tbody tr.is-on th{background:var(--accent-soft);font-weight:700}
+.lc .lc-msg{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--soft);font-weight:400}
+.lc .lc-msg:empty{display:none}
+.lc .lc-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:18px;margin-top:14px}
+.lc .lc-card h3{margin:0 0 2px;font-size:17px;letter-spacing:-.4px;line-height:1.4;color:var(--ink)}
+.lc .lc-limits{background:#fbfcfe}
+.lc .lc-limits ul{margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.65;color:var(--soft)}
+.lc .lc-limits li{margin:0 0 7px}
+.lc .lc-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lc .lc-mini{border:1px solid var(--line);border-radius:12px;padding:12px;background:#f9fbfe;min-width:0}
+.lc .lc-mini.is-hot{background:var(--accent-soft);border-color:#DDD3F7}
+.lc .lc-mini span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.lc .lc-mini b{display:block;font-size:21px;font-weight:800;color:var(--accent-d);font-variant-numeric:tabular-nums;letter-spacing:-.6px;margin-top:3px;line-height:1.25}
+.lc .lc-mini em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.lc .lc-verdict{margin-top:14px;border-radius:12px;padding:12px 14px;background:#f2f5f9;border:1px solid var(--line)}
+.lc .lc-verdict b{display:block;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.lc .lc-verdict p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--muted);font-weight:400}
+.lc .lc-verdict.is-good{background:#eef8f2;border-color:#bfe3cf}
+.lc .lc-verdict.is-good b{color:var(--good)}
+.lc .lc-verdict.is-bad{background:#fdf0ee;border-color:#f0c8c1}
+.lc .lc-verdict.is-bad b{color:var(--bad)}
+.lc .lc-verdict.is-bad p{color:#8a4a41}
+.lc .lc-steps{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.6;color:var(--soft);counter-reset:lcstep}
+.lc .lc-steps li{position:relative;padding:0 0 10px 30px;margin:0}
+.lc .lc-steps li::before{counter-increment:lcstep;content:counter(lcstep);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--accent-d);color:#fff;font-size:12px;font-weight:700;line-height:21px;text-align:center}
+.lc .lc-steps li:last-child{padding-bottom:0}
+.lc .lc-steps b{color:var(--ink)}
+.lc .lc-copy{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.lc .lc-copy button{font:inherit;font-size:13.5px;font-weight:700;padding:10px 14px;border-radius:11px;border:1px solid var(--accent);background:#fff;color:var(--accent-d);cursor:pointer}
+.lc .lc-copy button:active{background:var(--accent-soft)}
+.lc .lc-copy button.is-done{background:var(--good);border-color:var(--good);color:#fff}
+.lc .lc-copy__ok{font-size:13px;color:var(--good);font-weight:600}
+.lc .lc-tl{margin:16px 0 0}
+.lc .lc-tl__bar{position:relative;height:12px;border-radius:6px;background:#F1ECFB;overflow:hidden}
+.lc .lc-tl__fill{position:absolute;left:0;top:0;height:100%;background:#3B1A7A;transition:width .25s}
+.lc .lc-tl__fill.is-over{background:#b3392c}
+.lc .lc-tl__now{position:absolute;top:-3px;width:3px;height:18px;border-radius:2px;background:#16202b;transition:left .25s}
+.lc .lc-tl__marks{display:flex;justify-content:space-between;gap:6px;margin-top:8px;font-size:12px;color:var(--muted)}
+.lc .lc-tl__marks span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lc .lc-tl__marks span:nth-child(2){text-align:center;align-items:center}
+.lc .lc-tl__marks span:last-child{text-align:right;align-items:flex-end}
+.lc .lc-tl__marks b{color:var(--soft);font-variant-numeric:tabular-nums;font-size:12.5px}
+.lc .lc-big{display:block;font-size:15px;font-weight:700;color:var(--accent-d);font-variant-numeric:tabular-nums;margin:10px 0 0}
+.lc .lc-big.is-bad{color:var(--bad)}
+.lc .lc-big.is-good{color:var(--good)}
+.lc .lc-kv{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--soft)}
+.lc .lc-kv li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eef1f5}
+.lc .lc-kv li:last-child{border-bottom:0}
+.lc .lc-kv b{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.lc .lc-kv b.is-bad{color:var(--bad)}
+.lc .lc-kv b.is-good{color:var(--good)}
+@media (max-width:560px){
+  .lc{font-size:15.5px;margin:24px 0 28px}
+  .lc .lc-box{padding:16px 14px 15px;border-radius:16px}
+  .lc .lc-row,.lc .lc-row--3{grid-template-columns:1fr;gap:10px}
+  .lc .lc-row--1{max-width:none}
+  .lc .lc-head strong{font-size:17px}
+  .lc .lc-hero{padding:16px 14px 14px}
+  .lc .lc-hero__num{font-size:28px}
+  .lc .lc-duo{grid-template-columns:1fr}
+  .lc .lc-mini b{font-size:20px}
+  .lc table.lc-table{font-size:14px}
+  .lc table.lc-table th{width:48%}
+  .lc .lc-card{padding:15px 14px;border-radius:16px}
+  .lc .lc-seg button{font-size:13px;padding:9px 6px}
+  .lc .lc-presets button{font-size:13px;padding:7px 11px}
+  .lc .lc-tl__marks{font-size:11px}
+  .lc .lc-tl__marks b{font-size:11.5px}
+  .lc .lc-copy button{flex:1;justify-content:center}
+}
+</style>
+<style>
+/* 허브 보정: 터치 대상 44px */
+.lc .lc-presets button,.lc .lc-seg button{min-height:44px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../index.html">← 알뜰 계산소</a>
+    <nav class="site-nav" aria-label="계산기">
+      <a href="salary.html">실수령</a><a href="gift.html">경조사비</a><a href="annual.html" aria-current="page">연차수당</a><a href="lunch.html">점심값</a>
+    </nav>
+  </div>
+</header>
+<div class="ps-wrap">
+<section class="ps-hero"><p class="ps-eyebrow">근로기준법 제60조·제61조 기준 · 무료 계산기</p><h1>연차수당 계산기</h1><p class="ps-benefit">월 통상임금과 남은 연차 일수만 넣으면 내가 받을 세전 연차수당을 바로 계산해요.</p><div class="ps-big-row"><span class="ps-big" id="ps-big">—</span><span class="ps-big-sub" id="ps-big-sub"></span></div><p class="ps-insight" id="ps-insight"></p></section>
+<section class="ps-kpis" aria-label="핵심 요약"><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k1-l">1일 통상임금</span><strong id="ps-k1">—</strong><span class="ps-kpi-sub">시간급 × 1일 근로시간</span></div><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k2-l">시간급</span><strong id="ps-k2">—</strong><span class="ps-kpi-sub">통상임금 ÷ 월 소정근로시간</span></div><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k3-l">남은 연차</span><strong id="ps-k3">—</strong><span class="ps-kpi-sub">정산 대상 일수</span></div><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k4-l">사용촉진 판정</span><strong id="ps-k4">—</strong><span class="ps-kpi-sub">서면 촉구 수령 여부</span></div></section>
+<main class="ps-main" id="ps-main-root">
+<div class="lc lc--al" id="al-root">
+  <div class="lc-box">
+    <div class="lc-head">
+      <strong>남은 연차로 받을 수당 계산하기</strong>
+      <span>월 통상임금과 남은 일수를 넣으면 1일 통상임금과 세전 수당을 계산합니다. 아래 스위치로 사용촉진 서면을 받았는지도 함께 볼 수 있습니다. 입력한 값은 서버로 보내지 않습니다.</span>
+    </div>
+
+    <div class="lc-presets" role="group" aria-label="통상임금 예시">
+      <button type="button" data-al-wage="2200000">220만</button>
+      <button type="button" class="is-on" data-al-wage="2500000">250만</button>
+      <button type="button" data-al-wage="2800000">280만</button>
+      <button type="button" data-al-wage="3200000">320만</button>
+    </div>
+    <div class="hub-chips" role="group" aria-label="월 통상임금 빠른 선택">
+      <span class="hub-chips__label">월 통상임금 빠른 선택</span>
+      <button type="button" class="hub-chip" data-hub-wage="2,500,000" aria-pressed="false">250만</button>
+      <button type="button" class="hub-chip" data-hub-wage="3,000,000" aria-pressed="false">300만</button>
+      <button type="button" class="hub-chip" data-hub-wage="4,000,000" aria-pressed="false">400만</button>
+    </div>
+    <div class="hub-chips" role="group" aria-label="남은 연차 빠른 선택">
+      <span class="hub-chips__label">남은 연차 빠른 선택</span>
+      <button type="button" class="hub-chip" data-hub-days="3" aria-pressed="false">3일</button>
+      <button type="button" class="hub-chip is-on" data-hub-days="5" aria-pressed="true">5일</button>
+      <button type="button" class="hub-chip" data-hub-days="10" aria-pressed="false">10일</button>
+      <button type="button" class="hub-chip" data-hub-days="15" aria-pressed="false">15일</button>
+    </div>
+
+    <div class="lc-row lc-row--3">
+      <label class="lc-field">월 통상임금
+        <span class="lc-input"><input type="text" id="al-wage" value="2,500,000" inputmode="numeric" autocomplete="off" pattern="[0-9,]*"><em>원</em></span>
+      </label>
+      <label class="lc-field">1일 소정근로시간
+        <span class="lc-input"><input type="number" id="al-hpd" value="8" inputmode="decimal" min="1" max="24" step="0.5"><em>시간</em></span>
+      </label>
+      <label class="lc-field">남은 연차
+        <span class="lc-input"><input type="number" id="al-days" value="5" inputmode="decimal" min="0" max="60" step="0.5"><em>일</em></span>
+      </label>
+    </div>
+
+    <label class="lc-switch">
+      <input type="checkbox" id="al-promote">
+      <span class="lc-switch__ui" aria-hidden="true"></span>
+      <span class="lc-switch__label">회사가 사용촉진 서면을 제대로 보냈어요<em>1차 촉구(기간 끝 6개월 전~10일)와 2차 통보(2개월 전)를 모두 서면으로 받은 경우</em></span>
+    </label>
+
+    <div class="lc-hero">
+      <span class="lc-hero__label">예상 연차수당 <em>세전</em></span>
+      <b class="lc-hero__num" id="al-total">-</b>
+      <div class="lc-hero__chips">
+        <span>1일 통상임금 <b id="al-daily">-</b></span>
+        <span>시간급 <b id="al-hourly">-</b></span>
+        <span>남은 일수 <b id="al-daysout">-</b></span>
+      </div>
+      <p class="lc-hero__flag" id="al-flag" hidden></p>
+    </div>
+
+    <div class="lc-ratio">
+      <div class="lc-bar" id="al-bar" aria-hidden="true"></div>
+      <div class="lc-legend" id="al-legend"></div>
+    </div>
+    <p class="lc-small" id="al-ratiotxt"></p>
+
+    <table class="lc-table">
+      <tbody>
+        <tr><th scope="row">월 통상임금</th><td id="al-t-wage">-</td></tr>
+        <tr><th scope="row">월 소정근로시간</th><td id="al-t-mon">209시간</td></tr>
+        <tr><th scope="row">시간급</th><td id="al-t-hour">-</td></tr>
+        <tr><th scope="row">1일 통상임금 (시간급 × 1일 소정근로시간)</th><td id="al-t-daily">-</td></tr>
+        <tr><th scope="row">남은 연차</th><td id="al-t-days">-</td></tr>
+        <tr><th scope="row">세전 연차수당</th><td id="al-t-total">-</td></tr>
+      </tbody>
+    </table>
+
+    <p class="lc-msg" id="al-msg" aria-live="polite"></p>
+
+    <details class="lc-note">
+      <summary>월 소정근로시간 바꾸기 (기본 209시간)</summary>
+      <div class="lc-row lc-row--1">
+        <label class="lc-field">월 소정근로시간
+          <span class="lc-input"><input type="number" id="al-mon" value="209" inputmode="numeric" min="1" step="1"><em>시간</em></span>
+        </label>
+      </div>
+      <p class="lc-small">주 40시간 근무자는 209시간을 씁니다. 소정근로시간이 다른 사업장이라면 급여규정에 적힌 시간을 넣으세요. 계산도 그 값으로 바뀝니다.</p>
+    </details>
+  </div>
+
+  <div class="lc-card">
+    <h3>사용촉진 서면, 받았나요</h3>
+    <div class="lc-verdict" id="al-verdict">
+      <b>아직 정하지 않았다면 위 스위치를 눌러 보세요.</b>
+      <p>서면 촉구가 없었다면 회사의 수당 지급 의무가 남아 있을 가능성이 큽니다. 반대로 두 차례 서면을 받았다면 지정일에 쉬어야 하고, 그렇지 않으면 수당도 휴가도 남지 않습니다.</p>
+    </div>
+    <ul class="lc-kv">
+      <li><span>1차 촉구</span><b>기간 끝 6개월 전부터 10일 이내</b></li>
+      <li><span>회신 기한</span><b>촉구받은 때부터 10일</b></li>
+      <li><span>2차 통보</span><b>기간 끝 2개월 전까지</b></li>
+    </ul>
+  </div>
+
+  <div class="lc-card">
+    <h3>통상임금이 10만 원 달라지면</h3>
+    <p class="lc-small">같은 남은 일수(<span id="al-cmp-days">5일</span>)로 월 통상임금만 바꿔 본 값입니다. 회사가 어느 수당까지 통상임금에 넣었는지에 따라 실제 금액이 갈립니다.</p>
+    <div class="lc-duo">
+      <div class="lc-mini">
+        <span id="al-cmp-lab1">240만 원</span>
+        <b id="al-cmp-val1">-</b>
+        <em>세전 금액</em>
+      </div>
+      <div class="lc-mini is-hot">
+        <span id="al-cmp-lab2">250만 원 · 지금 조건</span>
+        <b id="al-cmp-val2">-</b>
+        <em>세전 금액</em>
+      </div>
+    </div>
+    <div class="lc-duo">
+      <div class="lc-mini">
+        <span id="al-cmp-lab3">260만 원</span>
+        <b id="al-cmp-val3">-</b>
+        <em>세전 금액</em>
+      </div>
+      <div class="lc-mini">
+        <span>1일 차이</span>
+        <b id="al-cmp-gap">-</b>
+        <em>통상임금 10만 원당</em>
+      </div>
+    </div>
+
+    <div class="ps-selectbox">
+      <label for="al-sel">회사에 보낼 확인 메시지 (길게 눌러 전체 선택 → 복사)</label>
+      <textarea id="al-sel" readonly></textarea>
+    </div>
+    <p class="lc-small">금액과 일수는 계산 결과로 채워집니다. 마감일과 서면 수령 여부는 회사에서 확인받아 직접 고쳐 쓰세요.</p>
+  </div>
+
+  <div class="lc-card lc-limits">
+    <h3>이 계산기가 넣지 않은 것</h3>
+    <ul>
+      <li>세금. 연차수당은 근로소득으로 과세됩니다. 표시한 금액은 세전입니다.</li>
+      <li>통상임금의 범위. 기본급과 매달 똑같이 나오는 수당이 보통 들어가고, 실적에 따라 달라지는 성과급은 판단이 갈립니다. 회사 급여규정과 판례를 확인해야 합니다.</li>
+      <li>평균임금 기준. 퇴직금 산정처럼 평균임금을 쓰는 경우에는 금액이 달라집니다.</li>
+      <li>5명 미만 사업장. 근로기준법상 연차 규정이 적용되지 않아 계약서와 회사 규정이 기준이 됩니다.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ad-slot" data-ad-placement="mid" aria-label="광고">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+</main>
+<footer class="ps-foot"><b>입력한 값은 이 기기 밖으로 나가지 않아요.</b> 서버·계정이 없고, 브라우저 안에서만 계산합니다. 결과는 공개된 기준을 바탕으로 한 참고용 정보이며 최종 판단과 신청은 공식 기관의 안내를 따르세요.  연차수당은 세전 금액이라 소득세·지방소득세를 떼면 실제 입금액은 조금 줄어요.</footer>
+<div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+</div>
+<nav class="more-calcs" aria-label="관련 계산기">
+  <p class="more-calcs__title">다른 계산기도 써 보세요</p>
+  <div class="more-calcs__list"><a href="salary.html">실수령액 계산기</a><a href="gift.html">경조사비 계산기</a><a href="lunch.html">점심값 계산기</a><a href="../index.html#table-h">오늘 핫딜 비교표</a></div>
+</nav>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가 3,700여 개를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+    <a href="https://raun-lifetip.blogspot.com" target="_blank" rel="noopener"><b>생활 꿀팁 &amp; 정보통</b><span>구글 블로거 생활 정보 글</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="../contact.html">문의</a></nav>
+  <p>이 페이지의 상품 링크는 제휴 링크이며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
+  <p>운영자 <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener">오늘의 핫딜 특가</a> · © 2026 알뜰 계산소</p>
+</div></footer>
+<script>
+(function(){
+  function el(id){return document.getElementById(id)}
+  var wageEl=el('al-wage'),hpdEl=el('al-hpd'),daysEl=el('al-days'),monEl=el('al-mon'),promEl=el('al-promote');
+  function num(v){var n=parseFloat(String(v).replace(/,/g,''));return isFinite(n)&&n>0?n:0}
+  function setMoney(input,v){input.value=v>0?Number(Math.round(v)).toLocaleString('ko-KR'):''}
+  function bindMoney(input){
+    input.addEventListener('input',function(){
+      var atEnd=input.selectionStart===input.value.length;
+      var d=String(input.value).replace(/[^\d]/g,'');
+      input.value=d?Number(d).toLocaleString('ko-KR'):'';
+      if(atEnd){try{input.setSelectionRange(input.value.length,input.value.length)}catch(e){}}
+    });
+  }
+  function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+  function man(n){return Math.round(n/10000).toLocaleString('ko-KR')+'만 원'}
+  function calc(wage,mon,hpd,days){
+    var hourly=mon>0?wage/mon:0,daily=hourly*hpd;
+    return {wage:wage,mon:mon,hpd:hpd,days:days,hourly:hourly,daily:daily,total:daily*days};
+  }
+  function seg(w,color,label){if(w<=0)return '';return '<span style="flex:'+w+' 0 0;background:'+color+'" title="'+label+'"></span>'}
+
+  function render(){
+    var mon=num(monEl.value)||209;
+    var r=calc(num(wageEl.value),mon,num(hpdEl.value),num(daysEl.value));
+    el('al-total').textContent=won(r.total);
+    el('al-daily').textContent=won(r.daily);
+    el('al-hourly').textContent=won(r.hourly);
+    el('al-daysout').textContent=(r.days||0)+'일';
+
+    el('al-t-wage').textContent=won(r.wage);
+    el('al-t-mon').textContent=Math.round(r.mon)+'시간';
+    el('al-t-hour').textContent=won(r.hourly);
+    el('al-t-daily').textContent=won(r.daily);
+    el('al-t-days').textContent=(r.days||0)+'일';
+    el('al-t-total').textContent=won(r.total);
+
+    var f=el('al-flag');
+    if(promEl.checked&&r.total>0){
+      f.hidden=false;f.className='lc-hero__flag is-bad';
+      f.textContent='회사가 서면 촉구를 제대로 마쳤다면 이 수당을 받기 어렵습니다. 회사가 정한 날짜에 실제로 쉬었는지부터 확인하세요.';
+    }else{f.hidden=true;f.textContent=''}
+
+    var pct=r.wage>0?r.total/r.wage*100:0;
+    var bar='',lg='';
+    if(r.wage>0&&r.total>0){
+      var shown=Math.min(pct,100);
+      bar=seg(shown,'#5B21B6','남은 연차수당')+seg(Math.max(100-shown,0),'#dbe4ef','나머지');
+      lg='<span><i style="background:#5B21B6"></i>남은 연차수당 <b>'+won(r.total)+'</b></span>'+
+         '<span><i style="background:#dbe4ef"></i>월 통상임금 <b>'+won(r.wage)+'</b></span>';
+    }else{bar='<span style="flex:1;background:#F1ECFB"></span>';lg='<span>금액과 일수를 넣으면 계산됩니다</span>'}
+    el('al-bar').innerHTML=bar;
+    el('al-legend').innerHTML=lg;
+    el('al-ratiotxt').textContent=(r.total>0&&r.wage>0)
+      ? '남은 '+(r.days||0)+'일은 한 달 통상임금의 '+pct.toFixed(1)+'%에 해당합니다.'+(pct>=100?' 한 달치보다 많은 금액입니다.':'')
+      : '';
+
+    var msg='';
+    if(r.wage<=0||r.days<=0){msg='월 통상임금과 남은 연차 일수를 넣으면 계산됩니다.'}
+    else if(promEl.checked){msg='이 금액은 서면 촉구가 없었을 때 받을 수 있는 세전 금액입니다. 청구권이 살아 있는지는 서면 수령 기록으로 갈립니다.'}
+    else{msg='세전 금액입니다. 소득세와 지방소득세를 떼면 실제 입금액은 이보다 적습니다.'}
+    el('al-msg').textContent=msg;
+
+    var v=el('al-verdict');
+    if(r.days<=0){
+      v.className='lc-verdict';
+      v.innerHTML='<b>남은 연차가 0일입니다.</b><p>이미 다 썼다면 정산할 금액도 없습니다. 내년에 쓸 연차가 있다면 사용 기간의 끝 날짜를 인사 시스템에서 확인해 두세요.</p>';
+    }else if(promEl.checked){
+      v.className='lc-verdict is-bad';
+      v.innerHTML='<b>서면 촉진을 마쳤다면 수당 청구권이 소멸합니다</b><p>근로기준법 제61조 제2항에 따라 회사가 정한 날짜에 휴가를 쓰지 않으면 회사는 수당을 지급할 의무가 없습니다. 지정일에 출근했다면 회사가 일을 받지 않겠다는 뜻을 밝혔는지 확인하고, 그 대화를 남겨 두세요.</p>';
+    }else{
+      v.className='lc-verdict is-good';
+      v.innerHTML='<b>서면 촉구가 없었다면 수당을 청구할 수 있습니다</b><p>1차 촉구와 2차 통보를 모두 서면으로 받았는지가 갈림길입니다. 메일함·사내 메신저·전자결재함에서 7월과 10월 기록을 찾아 저장해 두세요. 금액이 크거나 다툼이 있으면 고용노동부 상담센터에 상황을 그대로 설명해 보세요.</p>';
+    }
+
+    var d=r.days||0,w=r.wage;
+    el('al-cmp-days').textContent=d+'일';
+    el('al-cmp-lab1').textContent=man(Math.max(w-100000,0));
+    el('al-cmp-lab2').textContent=man(w)+' · 지금 조건';
+    el('al-cmp-lab3').textContent=man(w+100000);
+    el('al-cmp-val1').textContent=won(calc(Math.max(w-100000,0),mon,r.hpd,d).total);
+    el('al-cmp-val2').textContent=won(r.total);
+    el('al-cmp-val3').textContent=won(calc(w+100000,mon,r.hpd,d).total);
+    el('al-cmp-gap').textContent=won((100000/Math.max(mon,1))*r.hpd);
+  }
+
+  document.querySelectorAll('[data-al-wage]').forEach(function(b){
+    b.addEventListener('click',function(){
+      setMoney(wageEl,parseFloat(b.getAttribute('data-al-wage')));
+      document.querySelectorAll('[data-al-wage]').forEach(function(x){x.classList.remove('is-on')});
+      b.classList.add('is-on');
+      render();
+    });
+  });
+  bindMoney(wageEl);
+  [wageEl,hpdEl,daysEl,monEl].forEach(function(x){x.addEventListener('input',render);x.addEventListener('change',render)});
+  promEl.addEventListener('change',render);
+  wageEl.addEventListener('change',function(){
+  });
+  window.__alMsg=function(){
+    var mon=num(monEl.value)||209,r=calc(num(wageEl.value),mon,num(hpdEl.value),num(daysEl.value));
+    return ['안녕하세요. 제 연차 사용 내역 확인 부탁드립니다.','',
+      '· 남은 연차: '+(r.days||0)+'일 (제가 확인한 기준)',
+      '· 사용 마감일: 회사 기준으로 확인 부탁드립니다',
+      '· 사용촉진 서면: 1차·2차 수령 여부 확인 부탁드립니다',
+      '· 미사용분 수당: 1일 '+won(r.daily)+' 기준 '+won(r.total)+'으로 계산했습니다','',
+      '지급 기준과 지급 예정일도 함께 알려 주시면 일정을 정하겠습니다.'].join('\n');
+  };
+  render();
+})();
+
+</script>
+<script>
+(function(){
+  function tx(id){var e=document.getElementById(id);return e?e.textContent.replace(/\s+/g,' ').trim():''}
+  function put(id,v){var e=document.getElementById(id);if(e)e.textContent=(v&&String(v).trim())?String(v).trim():'—'}
+  function cls(id){var e=document.getElementById(id);return e?e.className:''}
+  function sync(){
+    put('ps-big',tx('al-total'));
+    put('ps-big-sub', tx('al-total')&&tx('al-total')!=='—'?('세전 금액 · '+tx('al-daily')+' × '+tx('al-daysout')):'');
+    put('ps-k1',tx('al-daily'));
+    put('ps-k2',tx('al-hourly'));
+    put('ps-k3',tx('al-daysout'));
+    var c=cls('al-verdict');
+    put('ps-k4', c.indexOf('is-bad')>=0?'촉구 있음':(c.indexOf('is-good')>=0?'청구 가능':'확인 필요'));
+    var ins=document.getElementById('ps-insight'); if(ins) ins.textContent=tx('al-msg');
+    var a=document.getElementById('al-sel'); if(a&&window.__alMsg) a.value=window.__alMsg();
+  }
+  var root=document.getElementById('ps-main-root');
+  if(root&&window.MutationObserver){
+    var pend=false;
+    new MutationObserver(function(){if(pend)return;pend=true;window.requestAnimationFrame(function(){pend=false;sync();});})
+      .observe(root,{subtree:true,childList:true,characterData:true});
+  }
+  sync();
+})();
+
+</script>
+<script>
+/* 허브 v2: 통상임금·남은 연차 빠른 선택 칩 — 값을 넣고 input 이벤트만 보낸다(계산 로직은 건드리지 않는다) */
+(function(){
+  var wage=document.getElementById('al-wage'),days=document.getElementById('al-days');
+  var wChips=document.querySelectorAll('[data-hub-wage]'),dChips=document.querySelectorAll('[data-hub-days]');
+  if(!wage||!days)return;
+  function digits(s){return parseFloat(String(s).replace(/[^0-9.]/g,''))||0}
+  function mark(chips,attr,cur){
+    Array.prototype.forEach.call(chips,function(c){
+      var on=digits(c.getAttribute(attr))===cur;
+      c.classList.toggle('is-on',on);
+      c.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  function sync(){mark(wChips,'data-hub-wage',digits(wage.value));mark(dChips,'data-hub-days',parseFloat(days.value)||0)}
+  function fire(el){el.dispatchEvent(new Event('input',{bubbles:true}))}
+  Array.prototype.forEach.call(wChips,function(c){
+    c.addEventListener('click',function(){wage.value=c.getAttribute('data-hub-wage');fire(wage);window.setTimeout(sync,0)});
+  });
+  Array.prototype.forEach.call(dChips,function(c){
+    c.addEventListener('click',function(){days.value=c.getAttribute('data-hub-days');fire(days);window.setTimeout(sync,0)});
+  });
+  wage.addEventListener('input',function(){window.setTimeout(sync,0)});
+  days.addEventListener('input',sync);
+  days.addEventListener('change',sync);
+  document.addEventListener('click',function(){window.setTimeout(sync,0)});
+  sync();
+})();
+</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/ads.js" defer></script>
+</body>
+</html>

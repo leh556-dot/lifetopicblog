@@ -1,0 +1,2747 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경조사비 계산기 — 관계별 봉투 금액</title>
+<meta name="description" content="결혼식·장례식·돌잔치·개업 봉투 금액을 관계, 연락 빈도, 참석 방식, 식대 수준으로 정합니다. 보낼 문자와 경조사 장부까지 한 화면에서 씁니다.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://lifetopicblog.com/tools/altteul-calc/calc/gift.html">
+<meta property="og:title" content="경조사비 계산기 — 관계별 봉투 금액">
+<meta property="og:description" content="결혼식·장례식·돌잔치·개업 봉투 금액을 관계, 연락 빈도, 참석 방식, 식대 수준으로 정합니다. 보낼 문자와 경조사 장부까지 한 화면에서 씁니다.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/altteul-calc/calc/gift.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"경조사비 계산기","url":"https://lifetopicblog.com/tools/altteul-calc/calc/gift.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/tools/altteul-calc/"},{"@type":"ListItem","position":2,"name":"경조사비 계산기","item":"https://lifetopicblog.com/tools/altteul-calc/calc/gift.html"}]}</script>
+<style>
+/* 얼마 내야 욕 안 먹지 — 디자인 정본
+ *
+ * 기준: DESIGN-STANDARD.md
+ *  라이트 전용 · 390 기준 · 320/430 가로 스크롤 0 · 터치 44px+ · CTA 52px
+ *  본문 16/24 · 보조 14/21 · 캡션 12~13 · 입력 16px · 11px 미만 없음
+ *  tabular-nums · 그라데이션 0 · 이모지 0 · 장식 영어 라벨 0
+ *  라운드 3종(카드 20 · 칩/입력 16 · 배지 999) · 그림자 최대 1단계
+ *
+ * 토큰
+ *  배경 #FAF8F5 · 카드 #FFFFFF · 보더 #E7E3DC
+ *  본문 #1C1917 · 보조 #57534E · 3차 #78716C · 그래픽 #A8A29E
+ *  주요 액션 #6D28D9 (버튼 배경은 흰 글자 대비 높은 #5B21B6)
+ *  적정 #059669/#047857 · 아슬아슬 #D97706/#B45309 · 주의 #E11D48/#BE123C
+ */
+
+:root {
+  --bg: #faf8f5;
+  --card: #ffffff;
+  --line: #e7e3dc;
+  --line-2: #f1ede6;
+  --ink: #1c1917;
+  --ink-2: #57534e;
+  --ink-3: #6b655e;
+  --ink-4: #a8a29e;
+  --blue: #6d28d9;
+  --blue-strong: #5b21b6;
+  --blue-wash: #f3eeff;
+  --blue-line: #ddd6fe;
+  --red: #e11d48;
+  --red-ink: #be123c;
+  --red-wash: #fff1f2;
+  --amber: #d97706;
+  --amber-ink: #b45309;
+  --amber-wash: #fef6e7;
+  --green: #059669;
+  --green-ink: #047857;
+  --green-wash: #ecfdf5;
+  --r-card: 20px;
+  --r-box: 16px;
+  --r-pill: 999px;
+  --pad: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--blue-strong);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+dt {
+  margin: 0;
+}
+
+.app {
+  position: relative;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg);
+  padding-bottom: 112px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.head {
+  padding: 24px var(--pad) 0;
+}
+
+.head-title {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.head-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-2);
+}
+
+/* ── 요약 대시보드 ────────────────────────────────────── */
+
+.dash {
+  margin: 16px var(--pad) 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 20px;
+}
+
+.dash-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dash-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-good {
+  background: var(--green-wash);
+  color: var(--green-ink);
+}
+
+.badge-tight {
+  background: var(--amber-wash);
+  color: var(--amber-ink);
+}
+
+.badge-risk {
+  background: var(--red-wash);
+  color: var(--red-ink);
+}
+
+.dash-amount {
+  margin-top: 8px;
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dash-amount span {
+  margin-left: 4px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.dash-line {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.dash-advice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink-2);
+}
+
+.dash-advice span:last-child {
+  overflow-wrap: anywhere;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  margin-top: 16px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--line-2);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 10px;
+}
+
+.bar .is-meal {
+  background: var(--ink-4);
+}
+
+.bar .is-rest {
+  background: var(--green);
+}
+
+.bar .is-short {
+  background: var(--red);
+}
+
+.bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-3);
+}
+
+.bar-legend b {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+
+.legend-dot.meal {
+  background: var(--ink-4);
+}
+
+.legend-dot.rest {
+  background: var(--green);
+}
+
+.legend-dot.short {
+  background: var(--red);
+}
+
+.dash-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+/* 다른 탭의 한 줄 요약 */
+
+.mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px var(--pad) 0;
+  padding: 10px 16px;
+  min-height: 52px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-box);
+}
+
+.mini-amount {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 세그먼트 탭 ──────────────────────────────────────── */
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px var(--pad);
+  background: var(--bg);
+}
+
+.tabs-track {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--line-2);
+  border-radius: var(--r-box);
+}
+
+.tab {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 120ms, color 120ms;
+}
+
+.tab.is-on {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.1);
+}
+
+.tab:active {
+  background: #e3e8ee;
+}
+
+/* ── 본문 ─────────────────────────────────────────────── */
+
+.main {
+  padding: 0 var(--pad) 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 20px;
+}
+
+.card + .card {
+  margin-top: 12px;
+}
+
+.card-title {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.card-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-2);
+}
+
+.group + .group {
+  margin-top: 20px;
+}
+
+.sep {
+  height: 1px;
+  margin: 20px 0;
+  background: var(--line-2);
+}
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.group-title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.group-hint {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips-2 > .chip {
+  flex: 1 1 calc(50% - 4px);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink-2);
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+
+.chip.is-on {
+  border-color: var(--blue-strong);
+  background: var(--blue-wash);
+  color: var(--blue-strong);
+  font-weight: 700;
+}
+
+.chip:active {
+  background: var(--line-2);
+}
+
+.chip.is-on:active {
+  background: var(--blue-line);
+}
+
+/* ── 위아래 금액 비교 ─────────────────────────────────── */
+
+.cmp-rows {
+  margin-top: 4px;
+}
+
+.cmp-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.cmp-row:first-child {
+  border-top: 0;
+}
+
+.cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 28px;
+}
+
+.cmp-bar {
+  margin-top: 8px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--line-2);
+  overflow: hidden;
+}
+
+.cmp-bar span {
+  display: block;
+  height: 6px;
+  border-radius: var(--r-pill);
+}
+
+.cmp-bar span.rest-good {
+  background: var(--green);
+}
+
+.cmp-bar span.rest-tight {
+  background: var(--amber);
+}
+
+.cmp-bar span.rest-risk {
+  background: var(--red);
+}
+
+.cmp-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cmp-amount {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cmp-right {
+  text-align: right;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.cmp-row.is-current .cmp-amount {
+  color: var(--blue-strong);
+}
+
+.cmp-row.is-current .cmp-right {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-current {
+  background: var(--blue-wash);
+  color: var(--blue-strong);
+}
+
+.tag-safe {
+  background: var(--green-wash);
+  color: var(--green-ink);
+}
+
+.tag-state-good {
+  background: var(--green-wash);
+  color: var(--green-ink);
+}
+
+.tag-state-tight {
+  background: var(--amber-wash);
+  color: var(--amber-ink);
+}
+
+.tag-state-risk {
+  background: var(--red-wash);
+  color: var(--red-ink);
+}
+
+.cmp-note {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink-3);
+}
+
+/* ── 점검 목록 ────────────────────────────────────────── */
+
+.check-row {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.check-row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.check-no {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--line-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.check-title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.check-body {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* ── 근거 노트 ────────────────────────────────────────── */
+
+.note-row {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.note-row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.note-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--ink-4);
+}
+
+.note-row.is-warn .note-dot {
+  background: var(--amber);
+}
+
+.note-row.is-info .note-dot {
+  background: var(--blue);
+}
+
+.note-text {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.note-row.is-warn .note-text {
+  color: var(--ink);
+}
+
+/* ── 입력 ─────────────────────────────────────────────── */
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.field-label .opt {
+  margin-left: 4px;
+  font-weight: 500;
+  color: var(--ink-4);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+.input::placeholder {
+  color: var(--ink-4);
+}
+
+.input:focus {
+  border-color: var(--blue-strong);
+  outline: none;
+}
+
+.input.is-err {
+  border-color: var(--red);
+}
+
+.field-help {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink-3);
+}
+
+.field-help.is-err {
+  color: var(--red-ink);
+  font-weight: 600;
+}
+
+/* ── 멘트 ─────────────────────────────────────────────── */
+
+.msg-card {
+  padding: 20px;
+}
+
+.msg-meta {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-3);
+}
+
+.msg-body {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.msg-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-3);
+}
+
+/* ── 장부 ─────────────────────────────────────────────── */
+
+.sum-tiles {
+  display: flex;
+  gap: 8px;
+}
+
+.sum-tile {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: #f7f9fb;
+}
+
+.sum-label {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-3);
+}
+
+.sum-value {
+  margin-top: 2px;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.sum-line {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-2);
+}
+
+.led-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.led-row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.led-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.led-name {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.led-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.led-date {
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.led-amts {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.led-paid {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.led-recv {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--green-ink);
+  font-weight: 600;
+}
+
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  margin: -8px -8px -8px 0;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-3);
+}
+
+.text-btn:active {
+  background: var(--line-2);
+}
+
+.text-btn.is-danger {
+  color: var(--red-ink);
+  font-weight: 700;
+}
+
+.confirm-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.confirm-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.confirm-q {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink);
+}
+
+.confirm-acts {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.btn-small.is-primary {
+  border-color: var(--red);
+  background: var(--red-wash);
+  color: var(--red-ink);
+}
+
+.btn-small:active {
+  background: var(--line-2);
+}
+
+.row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.kv {
+  margin-top: 16px;
+  border-top: 1px solid var(--line-2);
+}
+
+.kv > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.kv > div:last-child {
+  border-bottom: 0;
+}
+
+.kv dt {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-3);
+}
+
+.kv dd {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.input-date {
+  width: 148px;
+  height: 44px;
+  font-size: 16px;
+  padding: 0 10px;
+}
+
+/* ── 빈 상태 ──────────────────────────────────────────── */
+
+.empty {
+  padding: 20px 0 4px;
+  text-align: left;
+}
+
+.empty-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.empty-body {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-2);
+}
+
+/* ── 안내 문단 ────────────────────────────────────────── */
+
+.foot-note {
+  margin-top: 12px;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+/* ── 하단 고정 CTA ───────────────────────────────────── */
+
+.bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 12px var(--pad) calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+
+.bottom-inner {
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  border-radius: var(--r-box);
+  background: var(--blue-strong);
+  color: #ffffff;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 120ms;
+}
+
+.cta:active {
+  background: #1552b8;
+}
+
+/* ── 토스트 ──────────────────────────────────────────── */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  z-index: 40;
+  transform: translateX(-50%);
+  max-width: 320px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #191f28;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+    </style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --ps-bg:#FAF8F5; --ps-panel:#ffffff; --ps-panel-2:#F4F1EC; --ps-ink:#1C1917; --ps-muted:#57534E;
+  --ps-line:#E7E3DC; --ps-accent:#5B21B6; --ps-accent-2:#4C1D95; --ps-accent-soft:#F1ECFB;
+  --ps-amber:#b45309; --ps-rose:#be3a1b;
+  --ps-shadow:0 14px 36px rgba(15,26,44,.10); --ps-shadow-sm:0 4px 14px rgba(15,26,44,.06);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  background:var(--ps-bg); color:var(--ps-ink); line-height:1.5;
+  -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ps-wrap{max-width:940px;margin:0 auto;padding:14px 14px 52px}
+
+.ps-hero{
+  background:#241A44;
+  color:#f4fbff;border-radius:24px;padding:22px 20px 18px;box-shadow:var(--ps-shadow);
+  position:relative;overflow:hidden;
+}
+.ps-hero>*{position:relative;z-index:1}
+.ps-eyebrow{margin:0 0 6px;font-size:12px;color:#C4B5FD;font-weight:700;letter-spacing:.02em}
+.ps-hero h1{margin:0 0 6px;font-size:clamp(20px,4.6vw,28px);letter-spacing:-.03em;line-height:1.25;color:#fff}
+.ps-benefit{margin:0 0 14px;font-size:13px;color:#DDD6FE;max-width:620px}
+.ps-big-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ps-big{font-size:clamp(38px,9.5vw,64px);font-weight:900;letter-spacing:-.045em;line-height:1.05;
+  font-variant-numeric:tabular-nums;color:#fff;min-height:1.05em}
+.ps-big-sub{font-size:13px;color:#C7BFE8;font-weight:600}
+.ps-insight{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:#dceff5;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 12px;max-width:680px}
+.ps-insight:empty{display:none}
+
+.ps-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 16px}
+@media(min-width:760px){.ps-kpis{grid-template-columns:repeat(4,1fr)}}
+.ps-kpi{background:var(--ps-panel);border:1px solid var(--ps-line);border-radius:16px;padding:12px 13px;
+  box-shadow:var(--ps-shadow-sm);min-width:0}
+.ps-kpi-label{display:block;font-size:11.5px;color:var(--ps-muted);font-weight:700;margin-bottom:4px}
+.ps-kpi strong{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.25}
+.ps-kpi-sub{display:block;font-size:11.5px;color:var(--ps-muted);margin-top:3px}
+
+.ps-main{display:block;min-width:0}
+.ps-prose{margin-top:18px}
+.ps-prose h2{font-size:18px;letter-spacing:-.02em;margin:26px 0 8px;line-height:1.35}
+.ps-prose h3{font-size:16px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.4}
+.ps-prose p{margin:0 0 10px;font-size:14.5px;line-height:1.7}
+.ps-prose ul,.ps-prose ol{margin:6px 0 12px;padding-left:20px;font-size:14px;line-height:1.7}
+.ps-prose li{margin-bottom:5px}
+.ps-prose table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:14px;background:var(--ps-panel);border-radius:12px;overflow:hidden}
+.ps-prose th,.ps-prose td{border:1px solid #e2e8f1;padding:8px 10px;text-align:left;vertical-align:top}
+.ps-prose thead th{background:#F4F1EC;font-weight:700}
+@media(max-width:560px){.ps-prose table{font-size:12.5px}.ps-prose th,.ps-prose td{padding:6px 5px}}
+
+.ps-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--ps-line);font-size:12px;color:var(--ps-muted);line-height:1.65}
+.ps-foot b{color:var(--ps-ink)}
+
+/* 복사 기능 대체: 선택 가능한 안내 상자 */
+.ps-selectbox{margin-top:10px}
+.ps-selectbox label{display:block;font-size:12.5px;font-weight:700;color:var(--ps-muted);margin-bottom:4px}
+.ps-selectbox textarea{width:100%;min-height:92px;border:1px solid #DDD3F7;border-radius:12px;background:#fff;
+  padding:10px 12px;font-size:13.5px;line-height:1.55;color:var(--ps-ink);resize:vertical}
+.ps-selectbox .ps-tip{display:block;font-size:11.5px;color:var(--ps-muted);margin-top:4px}
+
+/* 복사 대체 시트 (앱형 도구용) */
+.ps-sheet{position:fixed;inset:0;z-index:9999;background:rgba(8,14,24,.55);display:flex;align-items:flex-end;justify-content:center;padding:14px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+.ps-sheet-panel{width:100%;max-width:480px;background:#fff;color:#0f1a2c;border-radius:18px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.ps-sheet-title{margin:0 0 8px;font-size:13.5px;font-weight:800;line-height:1.45}
+.ps-sheet textarea{width:100%;min-height:160px;border:1px solid #DDD3F7;border-radius:12px;padding:10px;font-size:13.5px;line-height:1.55;resize:vertical;background:#fff;color:#0f1a2c}
+.ps-sheet-btn{margin-top:8px;border:1px solid #DDD3F7;background:#fff;color:#0f1a2c;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700}
+
+@media(max-width:560px){
+  .ps-hero{padding:18px 15px 15px;border-radius:20px}
+  .ps-kpi{padding:10px 11px;border-radius:14px}
+  .ps-kpi strong{font-size:17px}
+}
+</style>
+<style>
+.ps-wrap{max-width:480px;padding-bottom:136px}
+.app{max-width:none !important;min-height:0 !important;background:transparent !important}
+.ps-main{padding-bottom:8px}
+/* 허브 보정: 화면 아래 고정 버튼이 허브 푸터를 가리지 않게 */
+.site-footer{padding-bottom:84px}
+.ps-sheet-btn{min-height:44px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../index.html">← 알뜰 계산소</a>
+    <nav class="site-nav" aria-label="계산기">
+      <a href="salary.html">실수령</a><a href="gift.html" aria-current="page">경조사비</a><a href="annual.html">연차수당</a><a href="lunch.html">점심값</a>
+    </nav>
+  </div>
+</header>
+<div class="ps-wrap">
+<section class="ps-hero"><p class="ps-eyebrow">경조사비 기준 · 무료 계산기</p><h1>경조사비 계산기</h1><p class="ps-benefit">관계·참석 여부·식대 수준만 고르면 욕 안 먹는 금액과 보낼 멘트까지 알려줘요.</p><div class="ps-big-row"><span class="ps-big" id="ps-big">—</span><span class="ps-big-sub" id="ps-big-sub"></span></div><p class="ps-insight" id="ps-insight"></p></section>
+<section class="ps-kpis" aria-label="핵심 요약"><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k1-l">식대·답례 비용</span><strong id="ps-k1">—</strong><span class="ps-kpi-sub">상대가 실제로 쓰는 돈</span></div><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k2-l">남는 돈</span><strong id="ps-k2">—</strong><span class="ps-kpi-sub">봉투 − 식대·답례</span></div><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k3-l">판정</span><strong id="ps-k3">—</strong><span class="ps-kpi-sub">적정·아슬아슬·주의</span></div><div class="ps-kpi"><span class="ps-kpi-label" id="ps-k4-l">권장 금액</span><strong id="ps-k4">—</strong><span class="ps-kpi-sub">한 단계 위 안전 금액</span></div></section>
+<div class="ad-slot" data-ad-placement="mid" aria-label="광고">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<main class="ps-main" id="ps-app-root">
+<div id="app" class="app"></div>
+</main>
+<footer class="ps-foot"><b>입력한 값은 이 기기 밖으로 나가지 않아요.</b> 서버·계정이 없고, 브라우저 안에서만 계산합니다. 결과는 공개된 기준을 바탕으로 한 참고용 정보이며 최종 판단과 신청은 공식 기관의 안내를 따르세요.</footer>
+<div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+</div>
+<nav class="more-calcs" aria-label="관련 계산기">
+  <p class="more-calcs__title">다른 계산기도 써 보세요</p>
+  <div class="more-calcs__list"><a href="salary.html">실수령액 계산기</a><a href="annual.html">연차수당 계산기</a><a href="lunch.html">점심값 계산기</a><a href="../index.html#table-h">오늘 핫딜 비교표</a></div>
+</nav>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가 3,700여 개를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+    <a href="https://raun-lifetip.blogspot.com" target="_blank" rel="noopener"><b>생활 꿀팁 &amp; 정보통</b><span>구글 블로거 생활 정보 글</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보"><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="../contact.html">문의</a></nav>
+  <p>이 페이지의 상품 링크는 제휴 링크이며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
+  <p>운영자 <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener">오늘의 핫딜 특가</a> · © 2026 알뜰 계산소</p>
+</div></footer>
+<script>
+
+(function () {
+"use strict";
+/**
+ * 얼마 내야 욕 안 먹지 — 데이터 정본
+ *
+ * 여기 값만 고치면 화면·프리뷰·테스트가 같이 바뀝니다.
+ * 금액 근거는 docs/PERSPECTIVES.md 「금액 기준표」에 정리했습니다.
+ *   2025~2026년 결혼식·장례식장·돌잔치 식대와 답례 비용의 흔한 범위를 참고한 값이고,
+ *   지역·예식장·형편에 따라 달라질 수 있어 앱 안에 그 문장을 고정으로 적어 둡니다.
+ */
+
+/** 상황 4종. cost 는 1인 기준 상대 부담(식대), extra 는 참석자 1인당 답례·부대 비용. */
+const SITUATIONS = [
+  {
+    id: "wedding",
+    name: "결혼식",
+    gift: "축의금",
+    place: "예식장",
+    envelope: "봉투 뒷면 왼쪽 아래에 '축 결혼'을 적어요.",
+    checkEnvelope: "봉투 뒷면 왼쪽 아래에 '축 결혼'을 적었나요",
+    checkEnvelopeBody: "앞면에는 소속과 이름, 뒷면에는 '축 결혼' 네 글자면 충분해요.",
+    cost: { normal: 65000, premium: 120000, unknown: 65000 },
+    costBasis: { normal: "일반 예식장 1인 식대 6만 5천 원", premium: "호텔·프리미엄 1인 식대 12만 원", unknown: "일반 예식장 1인 식대 6만 5천 원" },
+    premiumAdd: 30000,
+    extra: 0,
+    min: 50000,
+  },
+  {
+    id: "funeral",
+    name: "장례식",
+    gift: "조의금",
+    place: "장례식장",
+    envelope: "검은 봉투에 '부의(賻儀)'를 적고 흰색 봉투는 쓰지 않아요.",
+    checkEnvelope: "검은 봉투에 '부의'를 적었나요",
+    checkEnvelopeBody: "흰 봉투는 쓰지 않아요. 앞면 왼쪽에 소속과 이름, 뒷면 아래에 '부의(賻儀)'예요.",
+    cost: { normal: 30000, premium: 50000, unknown: 30000 },
+    costBasis: { normal: "장례식장 1인 식사 3만 원 + 답례품 1만 원", premium: "호텔 장례식장 1인 식사 5만 원 + 답례품 1만 원", unknown: "장례식장 1인 식사 3만 원 + 답례품 1만 원" },
+    premiumAdd: 30000,
+    extra: 10000,
+    min: 50000,
+  },
+  {
+    id: "birth",
+    name: "돌잔치·백일",
+    gift: "축하금",
+    place: "돌잔치",
+    envelope: "봉투 뒷면에 '축 백일' 또는 '축 돌'을 적어요.",
+    checkEnvelope: "봉투 뒷면에 '축 백일'이나 '축 돌'을 적었나요",
+    checkEnvelopeBody: "'축 백일'과 '축 돌' 중 그 자리에 맞는 쪽을 적어요. 둘 다 쓰지는 않아요.",
+    cost: { normal: 40000, premium: 70000, unknown: 40000 },
+    costBasis: { normal: "돌잔치 뷔페 1인 4만 원 + 답례떡 8천 원", premium: "호텔 뷔페 1인 7만 원 + 답례떡 8천 원", unknown: "돌잔치 뷔페 1인 4만 원 + 답례떡 8천 원" },
+    premiumAdd: 30000,
+    extra: 8000,
+    min: 30000,
+  },
+  {
+    id: "open",
+    name: "개업·집들이",
+    gift: "축하금",
+    place: "가게·집",
+    envelope: "봉투에 '축 개업' 또는 '축 집들이'를 적어요.",
+    checkEnvelope: "봉투에 '축 개업'이나 '축 집들이'를 적었나요",
+    checkEnvelopeBody: "화분을 들고 가면 금액을 맞추지 않아도 돼요. 봉투를 낼 때는 상황을 적어 주세요.",
+    cost: { normal: 20000, premium: 40000, unknown: 20000 },
+    costBasis: { normal: "다과·음식 준비 1인 2만 원", premium: "케이터링 1인 4만 원", unknown: "다과·음식 준비 1인 2만 원" },
+    premiumAdd: 20000,
+    extra: 0,
+    min: 30000,
+  },
+];
+
+/** 나와의 관계 6종. */
+const RELATIONS = [
+  { id: "colleague", name: "직장 동료", tone: "함께 일하는 사이" },
+  { id: "boss", name: "직장 상사", tone: "윗사람" },
+  { id: "alum", name: "대학 동기", tone: "학교에서 만난 사이" },
+  { id: "friend", name: "친한 친구", tone: "사적으로 가까운 사이" },
+  { id: "family", name: "친척", tone: "가족·친인척" },
+  { id: "client", name: "거래처", tone: "업무로 오가는 사이" },
+];
+
+/** 최근 1년 연락 빈도. */
+const CONTACTS = [
+  { id: "often", name: "자주", factor: 1.3 },
+  { id: "sometimes", name: "가끔", factor: 1 },
+  { id: "rare", name: "거의 안 함", factor: 0.8 },
+];
+
+/** 참석 방식. guests 0 은 식대가 들지 않는 송금만. */
+const ATTENDS = [
+  { id: "alone", name: "혼자 참석", guests: 1, factor: 1 },
+  { id: "with", name: "동반 2인", guests: 2, factor: 1.3 },
+  { id: "send", name: "안 가고 송금만", guests: 0, factor: 0.8 },
+];
+
+/** 상대가 치르는 식대 수준. */
+const LEVELS = [
+  { id: "normal", name: "일반·평균" },
+  { id: "premium", name: "호텔·프리미엄" },
+  { id: "unknown", name: "잘 모름" },
+];
+
+/** 예전에 내가 이 사람에게 받은 금액. floor 는 최소 기준값. */
+const RECEIVED = [
+  { id: "none", name: "없음", floor: 0 },
+  { id: "30", name: "3만 원", floor: 30000 },
+  { id: "50", name: "5만 원", floor: 50000 },
+  { id: "100", name: "10만 원", floor: 100000 },
+  { id: "200", name: "20만 원 이상", floor: 200000 },
+];
+
+/**
+ * 관계 × 상황 기본 금액 (혼자 참석·일반 예식장·연락 가끔 기준).
+ * 여기에 연락 빈도·참석 방식·식대 수준을 곱하고 더한 뒤, 아래 LADDER 로 맞춥니다.
+ */
+const BASE = {
+  wedding: { colleague: 100000, boss: 150000, alum: 100000, friend: 150000, family: 200000, client: 200000 },
+  funeral: { colleague: 100000, boss: 100000, alum: 100000, friend: 100000, family: 200000, client: 200000 },
+  birth: { colleague: 50000, boss: 100000, alum: 50000, friend: 100000, family: 100000, client: 100000 },
+  open: { colleague: 50000, boss: 50000, alum: 50000, friend: 50000, family: 100000, client: 100000 },
+};
+
+/** 실제로 봉투에 넣는 금액 눈금. 계산값을 가장 가까운 값으로 맞춥니다. */
+const LADDER = [30000, 50000, 70000, 100000, 150000, 200000, 300000, 500000];
+
+/** 세 상태의 이름과 문구. 색은 화면에서 붙입니다. */
+const STATUS = {
+  good: { label: "적정", line: "이 금액이면 실례가 안 돼요" },
+  tight: { label: "아슬아슬", line: "식대를 빼면 남는 게 거의 없어요" },
+  risk: { label: "주의", line: "상대가 손해를 보는 금액이에요" },
+};
+
+/** 봉투 점검 3종 (참석할 때). */
+const CHECK_ENVELOPE = [
+  { title: "신권으로 준비했나요", body: "구겨지거나 접힌 지폐는 실례예요. 5만 원권 신권으로 준비하세요." },
+  { title: "홀수 조합인가요", body: "3·5·7·10·15만 원처럼 홀수 조합이 자연스러워요. 4만·6만 원은 어색해요." },
+  { title: "이름과 소속을 적었나요", body: "봉투 앞면 왼쪽에 소속과 이름을 적으면 동명이인 실수를 막을 수 있어요." },
+];
+
+/** 송금 점검 3종 (참석하지 않고 보낼 때). */
+const CHECK_TRANSFER = [
+  { title: "받는 분 이름을 확인했나요", body: "같은 이름이 여럿이면 엉뚱한 사람에게 갈 수 있어요. 계좌 예금주를 한 번 더 보세요." },
+  { title: "이체 메모에 내 이름을 남겼나요", body: "누가 보냈는지 모르면 상대가 확인할 방법이 없어요." },
+  { title: "금액을 소리 내어 읽었나요", body: "0 하나 차이로 10배가 돼요. 보내기 전에 숫자를 한 번 읽어 보세요." },
+];
+
+/** 화면 아래에 고정으로 남기는 기준 문장. */
+const DISCLAIMER =
+  "2025~2026년 일반 예식장·장례식장·돌잔치 식대를 참고한 값이에요. 지역과 형편에 따라 다를 수 있어요.";
+
+const SIT_MAP = {};
+SITUATIONS.forEach((s) => {
+  SIT_MAP[s.id] = s;
+});
+const REL_MAP = {};
+RELATIONS.forEach((s) => {
+  REL_MAP[s.id] = s;
+});
+const CON_MAP = {};
+CONTACTS.forEach((s) => {
+  CON_MAP[s.id] = s;
+});
+const ATT_MAP = {};
+ATTENDS.forEach((s) => {
+  ATT_MAP[s.id] = s;
+});
+const LVL_MAP = {};
+LEVELS.forEach((s) => {
+  LVL_MAP[s.id] = s;
+});
+const REC_MAP = {};
+RECEIVED.forEach((s) => {
+  REC_MAP[s.id] = s;
+});
+
+const DEFAULT_INPUT = {
+  situation: "wedding",
+  relation: "colleague",
+  contact: "sometimes",
+  attend: "alone",
+  level: "normal",
+  received: "none",
+};
+
+/** "100,000원" — 화면 표시용. */
+function won(n) {
+  return Number(n).toLocaleString("ko-KR") + "원";
+}
+
+/** "10만 원" — 문자·문장 속에 넣을 때. 10,000 단위가 아니면 "100,000원". */
+function wonShort(n) {
+  const v = Number(n);
+  if (v < 0) return "-" + wonShort(-v);
+  if (v % 10000 === 0 && v >= 10000) return v / 10000 + "만 원";
+  return v.toLocaleString("ko-KR") + "원";
+}
+
+/** "6만 5천 원" — 식대처럼 5,000 단위가 섞인 값을 읽기 좋게. */
+function wonReadable(n) {
+  const v = Number(n);
+  const man = Math.floor(v / 10000);
+  const rest = v % 10000;
+  if (man && rest) return man + "만 " + (rest / 1000) + "천 원";
+  if (man) return man + "만 원";
+  return v.toLocaleString("ko-KR") + "원";
+}
+
+/** 봉투에 넣는 눈금으로 맞춥니다. 같은 거리면 높은 쪽(실례가 덜한 쪽)을 고릅니다. */
+function snapAmount(raw) {
+  let best = LADDER[0];
+  let bestGap = Infinity;
+  for (const v of LADDER) {
+    const gap = Math.abs(v - raw);
+    if (gap <= bestGap) {
+      bestGap = gap;
+      best = v;
+    }
+  }
+  return best;
+}
+
+function statusOf(amount, cost) {
+  const rest = amount - cost;
+  if (rest < 0) return "risk";
+  if (rest < 30000) return "tight";
+  return "good";
+}
+
+function candidate(amount, kind, cost) {
+  const rest = amount - cost;
+  const status = statusOf(amount, cost);
+  let line;
+  if (cost === 0) line = "전액이 전해져요";
+  else if (rest < 0) line = "식대보다 " + wonShort(-rest) + " 적어요";
+  else if (rest === 0) line = "식대와 딱 맞아요";
+  else line = "상대에게 " + wonShort(rest) + " 남아요";
+  return {
+    amount,
+    kind,
+    rest,
+    status,
+    statusLabel: STATUS[status].label,
+    line,
+  };
+}
+
+/** 현재 금액의 앞뒤 눈금을 비교 후보로 만듭니다. min 보다 낮은 금액은 빼요. */
+function candidatesOf(amount, cost, min) {
+  const floor = Number(min) || 0;
+  const i = LADDER.indexOf(amount);
+  const idx = i < 0 ? LADDER.indexOf(snapAmount(amount)) : i;
+  const list = [];
+  if (idx > 0 && LADDER[idx - 1] >= floor) list.push(candidate(LADDER[idx - 1], "below", cost));
+  list.push(candidate(LADDER[idx], "current", cost));
+  if (idx < LADDER.length - 1) list.push(candidate(LADDER[idx + 1], "above", cost));
+  return list;
+}
+
+function nextSafeOf(amount, cost) {
+  const i = LADDER.indexOf(amount);
+  const idx = i < 0 ? LADDER.indexOf(snapAmount(amount)) : i;
+  for (let k = idx + 1; k < LADDER.length; k += 1) {
+    if (statusOf(LADDER[k], cost) === "good") return LADDER[k];
+  }
+  return null;
+}
+
+function checklistOf(sit, att) {
+  if (att.guests === 0) {
+    return CHECK_TRANSFER.map((c, i) => ({ no: i + 1, title: c.title, body: c.body }));
+  }
+  return CHECK_ENVELOPE.concat([
+    { title: sit.checkEnvelope, body: sit.checkEnvelopeBody },
+  ]).map((c, i) => ({ no: i + 1, title: c.title, body: c.body }));
+}
+
+/**
+ * 경조사 금액 계산.
+ * @param {{situation:string, relation:string, contact:string, attend:string, level:string, received:string}} input
+ */
+function calc(input) {
+  const base = { ...DEFAULT_INPUT, ...(input || {}) };
+  const sit = SIT_MAP[base.situation] || SIT_MAP.wedding;
+  const rel = REL_MAP[base.relation] || REL_MAP.colleague;
+  const con = CON_MAP[base.contact] || CON_MAP.sometimes;
+  const att = ATT_MAP[base.attend] || ATT_MAP.alone;
+  const lvl = LVL_MAP[base.level] || LVL_MAP.normal;
+  const rec = REC_MAP[base.received] || REC_MAP.none;
+
+  const baseAmount = BASE[sit.id][rel.id];
+  // 친한 친구·친척에게는 참석하지 않아도 금액을 낮추지 않습니다.
+  const exempt = att.id === "send" && (rel.id === "friend" || rel.id === "family");
+  const attendFactor = exempt ? 1 : att.factor;
+  const levelAdd = lvl.id === "premium" ? sit.premiumAdd : 0;
+  const raw = baseAmount * con.factor * attendFactor + levelAdd;
+  let amount = snapAmount(raw);
+
+  let raised = false;
+  if (rec.floor > amount) {
+    amount = rec.floor;
+    raised = true;
+  }
+
+  const perCost = sit.cost[lvl.id] || sit.cost.unknown;
+  const mealCost = perCost * att.guests;
+  const extraCost = att.guests > 0 ? sit.extra : 0;
+  const cost = mealCost + extraCost;
+  const rest = amount - cost;
+  const status = statusOf(amount, cost);
+  const nextSafe = status === "good" ? null : nextSafeOf(amount, cost);
+  const notes = [];
+  notes.push({
+    kind: "info",
+    text:
+      "기본 금액 " + wonShort(baseAmount) + "에 연락 빈도·참석 방식·식대 수준을 반영했어요.",
+  });
+  if (lvl.id === "premium") {
+    notes.push({
+      kind: "info",
+      text:
+        "호텔·프리미엄 자리라 상대 부담이 커서 " + wonShort(sit.premiumAdd) + " 올렸어요.",
+    });
+  }
+
+  if (raised) {
+    notes.push({
+      kind: "warn",
+      text:
+        "예전에 " + wonShort(rec.floor) + "을 받았어요. 그보다 적게 내면 실례가 될 수 있어 " +
+        wonShort(amount) + "으로 맞췄어요.",
+    });
+  } else if (rec.floor > 0 && rec.floor === amount) {
+    notes.push({
+      kind: "info",
+      text: "예전에 받은 " + wonShort(rec.floor) + "과 같은 금액이에요. 가장 안전한 기준이에요.",
+    });
+  }
+
+  if (att.id === "with") {
+    notes.push({
+      kind: "info",
+      text:
+        "두 분이 가면 식대가 " + won(cost) + "까지 들어요. 봉투에는 두 분 몫이 함께 들어가야 해요.",
+    });
+  }
+  if (att.id === "send") {
+    notes.push({
+      kind: "info",
+      text:
+        "참석하지 않으면 식대가 들지 않아 " + won(amount) + "이 그대로 전해져요.",
+    });
+    if (exempt) {
+      notes.push({
+        kind: "warn",
+        text: rel.name + "에게는 금액을 낮추지 않았어요. 잠깐이라도 들르면 더 좋고요.",
+      });
+    }
+  }
+  if (lvl.id === "unknown") {
+    notes.push({
+      kind: "info",
+      text: "식대 수준을 모른다고 하셔서 " + sit.costBasis.normal + " 기준으로 계산했어요.",
+    });
+  }
+  if (status === "risk") {
+    notes.push({
+      kind: "warn",
+      text:
+        "식대와 답례에 " + won(cost) + "이 들어요. 이 금액은 상대가 손해를 보는 금액이라 관계가 어색해질 수 있어요.",
+    });
+  }
+  if (status === "tight") {
+    notes.push({
+      kind: "warn",
+      text:
+        "식대를 빼면 " + (rest === 0 ? "남는 게 없어요" : won(rest) + "만 남아요") +
+        ". 답례 비용까지 생각하면 한 단계 위가 편해요.",
+    });
+  }
+  if (rel.id === "boss" && sit.id === "wedding" && amount < 100000) {
+    notes.push({ kind: "warn", text: "직장 상사에게 10만 원 아래는 눈에 띄어요." });
+  }
+
+  const cmpList = candidatesOf(amount, cost, sit.min);
+  if (nextSafe && !cmpList.some((c) => c.amount === nextSafe)) {
+    cmpList.push(candidate(nextSafe, "safe", cost));
+    cmpList.sort((a, b) => a.amount - b.amount);
+  }
+  const below = cmpList.length && cmpList[0].amount < amount ? cmpList[0] : null;
+  let cmpNote;
+  if (cost === 0) {
+    cmpNote = "참석하지 않으면 식대가 들지 않아 올린 금액이 그대로 전해져요. 관계를 보고 정하세요.";
+  } else if (status === "good" && below && below.status !== "good") {
+    cmpNote = "아래 금액은 식대를 빼면 남는 게 거의 없어요. 지금 금액이 안전해요.";
+  } else if (status === "good") {
+    cmpNote = "지금 금액은 식대를 빼고도 여유가 있어요. 더 올릴 필요는 없어요.";
+  } else if (nextSafe) {
+    cmpNote =
+      "위 금액 " + won(nextSafe) + "이면 " + won(nextSafe - cost) + "이 남아서 실례가 안 돼요.";
+  } else {
+    cmpNote = "이 자리에서는 위 금액까지 올려도 무리예요. 관계와 형편을 보고 정하세요.";
+  }
+
+  let line;
+  if (cost === 0) {
+    line = "참석하지 않아 식대가 안 들어요. " + wonShort(amount) + "이 그대로 전해져요.";
+  } else if (rest > 0) {
+    line =
+      "내 봉투 " + won(amount) + "에서 상대가 쓰는 " + won(cost) + "을 빼면 " +
+      won(rest) + "이 남아요.";
+  } else if (rest === 0) {
+    line = "상대가 쓰는 " + won(cost) + "과 봉투가 딱 맞아요. 남는 돈은 없어요.";
+  } else {
+    line =
+      "상대가 쓰는 돈이 " + won(cost) + "이라 내 봉투가 " + wonShort(-rest) +
+      " 모자라요. 위 금액을 보세요.";
+  }
+
+  return {
+    input: { ...base },
+    situation: sit,
+    relation: rel,
+    contact: con,
+    attend: att,
+    level: lvl,
+    received: rec,
+    baseAmount,
+    raw: Math.round(raw),
+    amount,
+    raised,
+    perCost,
+    cost,
+    rest,
+    status,
+    statusLabel: STATUS[status].label,
+    statusLine: STATUS[status].line,
+    nextSafe,
+    cmpNote,
+    line,
+    notes,
+    candidates: cmpList,
+    checklist: checklistOf(sit, att),
+    basis: sit.costBasis[lvl.id],
+    basisLine:
+      "기준 · " + sit.costBasis[lvl.id] +
+      (lvl.id === "unknown" ? " (평균으로 계산)" : "") +
+      (att.guests === 2 ? " × 2명" : ""),
+    assumedLevel: lvl.id === "unknown",
+    envelope: sit.envelope,
+  };
+}
+
+/** 장부 요약. 낸 돈·받은 돈·차액을 한 번에. */
+function ledgerSummary(entries) {
+  let paid = 0;
+  let received = 0;
+  (entries || []).forEach((e) => {
+    paid += Number(e.paid) || 0;
+    received += Number(e.received) || 0;
+  });
+  const diff = received - paid;
+  const count = (entries || []).length;
+  let line;
+  if (!count) line = "아직 남긴 기록이 없어요.";
+  else if (diff > 0) line = "받은 돈이 " + wonShort(diff) + " 더 많아요. 다음에는 더 낼 차례예요.";
+  else if (diff < 0) line = "낸 돈이 " + wonShort(-diff) + " 더 많아요. 아직 받을 차례예요.";
+  else line = "주고받은 금액이 같아요.";
+  return { paid, received, diff, count, line };
+}
+
+/** 상황별로 실제로 보내는 문자 3종(돌잔치·개업은 2종). */
+const MESSAGE_KINDS = {
+  wedding: [
+    { id: "transfer", name: "참석 못 하고 축의금만" },
+    { id: "reply", name: "청첩장 받고 답장" },
+    { id: "after", name: "예식 다녀온 뒤" },
+  ],
+  funeral: [
+    { id: "condole", name: "조의금과 함께 보내는 인사" },
+    { id: "absent", name: "조문을 못 갈 때" },
+    { id: "after", name: "조문 다녀온 뒤" },
+  ],
+  birth: [
+    { id: "transfer", name: "참석 못 하고 축하금만" },
+    { id: "reply", name: "참석한다고 답할 때" },
+  ],
+  open: [
+    { id: "transfer", name: "축하를 못 가고 마음만" },
+    { id: "visit", name: "방문한다고 알릴 때" },
+  ],
+};
+
+const TONES = [
+  { id: "soft", name: "편한 사이" },
+  { id: "formal", name: "격식 있는 사이" },
+];
+
+const TEMPLATES = {
+  wedding: {
+    transfer: {
+      soft: "{call}축하해. 그날 꼭 가고 싶었는데 일정이 겹쳐서 못 가게 됐어. 마음만이라도 전할게. {won} 보냈어. 두 사람 앞날에 좋은 일만 가득하길 바랄게.",
+      formal: "{call}축하드립니다. 그날 직접 찾아뵙고 축하드리고 싶었지만 일정이 겹쳐 참석하지 못했습니다. 마음만이라도 전하고자 {won} 보냈습니다. 두 분의 앞날에 좋은 일만 가득하시길 바랍니다.",
+    },
+    reply: {
+      soft: "{call}청첩장 잘 받았어. 그날 시간 맞춰서 갈게. 미리 축하해.",
+      formal: "{call}청첩장 잘 받았습니다. 예식 당일 참석하겠습니다. 두 분의 결혼을 진심으로 축하드립니다.",
+    },
+    after: {
+      soft: "{call}오늘 예식 잘 봤어. 자리도 잘 챙겨 줘서 고마웠어. 잘 살아.",
+      formal: "{call}오늘 예식 잘 마치셨습니다. 자리 잘 챙겨 주셔서 감사했습니다. 두 분의 앞날에 좋은 일만 가득하시길 바랍니다.",
+    },
+  },
+  funeral: {
+    condole: {
+      soft: "{call}삼가 조의를 표해. 갑작스러운 일에 얼마나 마음이 무거울지 알겠어. 작은 마음이나마 전하고 싶어서 {won} 보냈어. 조문은 내일 오전에 들를게.",
+      formal: "{call}삼가 조의를 표합니다. 갑작스러운 비보에 마음이 무겁습니다. 작은 마음이나마 전하고자 {won} 보냈습니다. 조문은 내일 오전에 찾아뵙겠습니다.",
+    },
+    absent: {
+      soft: "{call}삼가 조의를 표해. 일정 때문에 조문을 못 가게 됐어. 미안한 마음이야. {won} 보냈으니 작은 마음으로 받아 줘.",
+      formal: "{call}삼가 조의를 표합니다. 부득이한 일정으로 조문하지 못해 송구한 마음입니다. 작은 마음이나마 전하고자 {won} 보냈습니다.",
+    },
+    after: {
+      soft: "{call}오늘 조문 다녀왔어. 마음 잘 추스르길 바랄게. 필요한 일 있으면 언제든 연락해.",
+      formal: "{call}오늘 조문 잘 마쳤습니다. 어려운 시기에 마음 잘 추스르시길 바랍니다. 필요하신 일이 있으면 언제든 연락 주세요.",
+    },
+  },
+  birth: {
+    transfer: {
+      soft: "{call}축하해. 그날 꼭 가고 싶었는데 일정이 겹쳐서 못 가게 됐어. 마음만이라도 전할게. {won} 보냈어. 건강하게 잘 자라길 바랄게.",
+      formal: "{call}축하드립니다. 그날 직접 찾아뵙고 축하드리고 싶었지만 일정이 겹쳐 참석하지 못했습니다. 마음만이라도 전하고자 {won} 보냈습니다. 아이가 건강하게 자라길 바랍니다.",
+    },
+    reply: {
+      soft: "{call}초대 고마워. 그날 시간 맞춰서 갈게. 아이 만나서 축하해 줄게.",
+      formal: "{call}초대해 주셔서 감사합니다. 그날 참석하겠습니다. 아이의 성장을 함께 축하드리겠습니다.",
+    },
+  },
+  open: {
+    transfer: {
+      soft: "{call}축하해. 그날 일정이 있어서 못 가게 됐어. 마음만이라도 전할게. {won} 보냈어. 하는 일마다 잘 되길 바랄게.",
+      formal: "{call}축하드립니다. 그날 직접 찾아뵙고 축하드리고 싶었지만 일정이 겹쳐 참석하지 못했습니다. 마음만이라도 전하고자 {won} 보냈습니다. 하는 일마다 좋은 결과 있으시길 바랍니다.",
+    },
+    visit: {
+      soft: "{call}축하해. 이번 주말에 들를게. 필요한 거 있으면 미리 말해 줘.",
+      formal: "{call}축하드립니다. 이번 주말에 찾아뵙겠습니다. 필요한 것이 있으면 미리 알려 주세요.",
+    },
+  },
+};
+
+/** 받침에 따라 '아'와 '야'를 고릅니다. 이름이 없으면 빈 문자열. */
+function vocative(name) {
+  const n = (name || "").trim();
+  if (!n) return "";
+  const last = n.charAt(n.length - 1);
+  const code = last.charCodeAt(0);
+  if (code >= 0xac00 && code <= 0xd7a3) {
+    const hasJong = (code - 0xac00) % 28 !== 0;
+    return n + (hasJong ? "아" : "야");
+  }
+  return n;
+}
+
+function kindsOf(situation) {
+  return MESSAGE_KINDS[situation] || MESSAGE_KINDS.wedding;
+}
+
+function buildMessage(options) {
+  const { situation, kind, tone, name, amount } = options || {};
+  const table = TEMPLATES[situation] || TEMPLATES.wedding;
+  const kindId = table[kind] ? kind : Object.keys(table)[0];
+  const toneId = tone === "formal" ? "formal" : "soft";
+  const raw = table[kindId][toneId];
+  const named = (name || "").trim();
+  let call = "";
+  if (named) {
+    call = toneId === "soft" ? vocative(named) + ", " : named + " 님, ";
+  }
+  return raw
+    .replace("{call}", call)
+    .replace("{won}", wonShort(amount || 0));
+}
+
+function messageSignature(options) {
+  return [options.situation, options.kind, options.tone, (options.name || "").trim(), options.amount].join("|");
+}
+
+/**
+ * 기기 저장 — 장부와 마지막 입력.
+ * 서버로 보내지 않습니다. 값은 이 기기의 localStorage 에만 남습니다.
+ */
+
+const LEDGER_KEY = "gift-money/ledger/v1";
+const DRAFT_KEY = "gift-money/draft/v1";
+const MAX_ENTRIES = 100;
+
+function read(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed == null ? fallback : parsed;
+  } catch (err) {
+    return fallback;
+  }
+}
+
+function write(key, value) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+function storageAvailable() {
+  try {
+    const probe = "gift-money/probe";
+    window.localStorage.setItem(probe, "1");
+    window.localStorage.removeItem(probe);
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+function todayISO() {
+  const d = new Date();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+
+function dateLabel(iso) {
+  if (!iso || typeof iso !== "string") return "";
+  const parts = iso.split("-");
+  if (parts.length !== 3) return iso;
+  return parts[0] + ". " + Number(parts[1]) + ". " + Number(parts[2]) + ".";
+}
+
+function cleanEntry(e) {
+  if (!e || typeof e !== "object") return null;
+  const paid = Number(e.paid);
+  const received = Number(e.received);
+  if (!Number.isFinite(paid) || paid < 0) return null;
+  const name = String(e.name || "").trim().slice(0, 20);
+  if (!name) return null;
+  return {
+    id: String(e.id || ""),
+    name,
+    situation: String(e.situation || ""),
+    situationName: String(e.situationName || ""),
+    relation: String(e.relation || ""),
+    relationName: String(e.relationName || ""),
+    paid: paid,
+    received: Number.isFinite(received) && received >= 0 ? received : 0,
+    date: String(e.date || todayISO()).slice(0, 10),
+    at: Number(e.at) || Date.now(),
+  };
+}
+
+function loadLedger() {
+  const raw = read(LEDGER_KEY, []);
+  if (!Array.isArray(raw)) return [];
+  return raw.map(cleanEntry).filter(Boolean).slice(0, MAX_ENTRIES);
+}
+
+function saveLedger(entries) {
+  return write(LEDGER_KEY, entries.slice(0, MAX_ENTRIES));
+}
+
+function newId() {
+  return "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+/** 장부에 한 건 더합니다. 가득 찼으면 ok:false 로 이유를 돌려줍니다. */
+function addEntry(current, entry) {
+  const list = loadLedger();
+  const source = Array.isArray(current) && current.length ? current : list;
+  if (source.length >= MAX_ENTRIES) {
+    return { ok: false, entries: source, reason: "full" };
+  }
+  const clean = cleanEntry({ ...entry, id: entry.id || newId(), at: Date.now() });
+  if (!clean) {
+    return { ok: false, entries: source, reason: "invalid" };
+  }
+  const next = [clean].concat(source);
+  const saved = saveLedger(next);
+  return { ok: true, entries: next, reason: saved ? "" : "storage" };
+}
+
+function removeEntry(current, id) {
+  const source = Array.isArray(current) ? current : loadLedger();
+  const next = source.filter((e) => e.id !== id);
+  saveLedger(next);
+  return next;
+}
+
+function loadDraft() {
+  const raw = read(DRAFT_KEY, null);
+  if (!raw || typeof raw !== "object") return null;
+  return raw;
+}
+
+function saveDraft(draft) {
+  return write(DRAFT_KEY, draft);
+}
+
+/**
+ * 프리뷰 화면 코드.
+ *
+ * 이 컨테이너에는 Node 가 없어서 React 빌드를 띄울 수 없습니다. 그래서 preview 는
+ * src/lib/*.js (계산·문구·저장 — React 와 같은 파일) + 이 파일(화면)을 한 장 HTML 로 묶어 만듭니다.
+ * 클래스 이름·문구·구조는 src/components/*.tsx 와 같게 유지합니다.
+ */
+
+var S = {
+  tab: "amount",
+  input: Object.assign({}, DEFAULT_INPUT),
+  msg: { name: "", kind: "transfer", tone: "soft" },
+  save: { open: false, name: "", date: "", error: "", received: 0 },
+  ledger: [],
+  toast: "",
+  confirmId: "",
+  storage: true,
+};
+
+var toastTimer = null;
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function pct(part, whole) {
+  return ((part / whole) * 100).toFixed(2) + "%";
+}
+
+function statusBadge(status, label) {
+  return '<span class="badge badge-' + status + '"><i></i>' + esc(label) + "</span>";
+}
+
+function chipRow(act, field, options, current) {
+  return options
+    .map(function (o) {
+      var on = o.id === current;
+      return (
+        '<button type="button" class="chip' +
+        (on ? " is-on" : "") +
+        '" data-act="' +
+        act +
+        '" data-field="' +
+        field +
+        '" data-value="' +
+        o.id +
+        '" aria-pressed="' +
+        on +
+        '">' +
+        esc(o.name) +
+        "</button>"
+      );
+    })
+    .join("");
+}
+
+function group(title, hint, body, extra) {
+  return (
+    '<div class="group"><div class="group-head"><h2 class="group-title">' +
+    esc(title) +
+    "</h2>" +
+    (hint ? '<span class="group-hint">' + esc(hint) + "</span>" : "") +
+    '</div><div class="chips' +
+    (extra ? " " + extra : "") +
+    '">' +
+    body +
+    "</div></div>"
+  );
+}
+
+/* ── 요약 대시보드 ─────────────────────────────────────── */
+
+function dashHtml(r) {
+  var max = Math.max(r.amount, r.cost, 1);
+  var segs = "";
+  var legend = "";
+
+  if (r.cost === 0) {
+    segs = '<span class="is-rest" style="width:100%"></span>';
+    legend =
+      '<span><i class="legend-dot rest"></i>식대가 들지 않아요</span>' +
+      "<span>보낸 금액 <b>" + won(r.amount) + "</b>이 그대로 전해져요</span>";
+  } else if (r.rest >= 0) {
+    segs =
+      '<span class="is-meal" style="width:' + pct(r.cost, max) + '"></span>' +
+      '<span class="is-rest" style="width:' + pct(r.rest, max) + '"></span>';
+    legend =
+      '<span><i class="legend-dot meal"></i>식대·답례 <b>' + won(r.cost) + "</b></span>" +
+      '<span><i class="legend-dot rest"></i>남는 돈 <b>' + won(r.rest) + "</b></span>";
+  } else {
+    segs =
+      '<span class="is-meal" style="width:' + pct(r.amount, max) + '"></span>' +
+      '<span class="is-short" style="width:' + pct(-r.rest, max) + '"></span>';
+    legend =
+      '<span><i class="legend-dot meal"></i>내는 돈 <b>' + won(r.amount) + "</b></span>" +
+      '<span><i class="legend-dot short"></i>모자란 돈 <b>' + won(-r.rest) + "</b></span>";
+  }
+
+  return (
+    '<section class="dash">' +
+    '<div class="dash-top"><span class="dash-label">' +
+    esc(r.situation.gift) +
+    " 추천 금액</span>" +
+    statusBadge(r.status, r.statusLabel) +
+    "</div>" +
+    '<div class="dash-amount">' +
+    Number(r.amount).toLocaleString("ko-KR") +
+    "<span>원</span></div>" +
+    '<p class="dash-line">' +
+    esc(r.line) +
+    "</p>" +
+    (r.nextSafe
+      ? '<div class="dash-advice"><span class="tag tag-safe">권장</span><span>' +
+        won(r.nextSafe) +
+        "이면 " +
+        won(r.nextSafe - r.cost) +
+        "이 남아요</span></div>"
+      : "") +
+    '<div class="bar">' +
+    segs +
+    "</div>" +
+    '<div class="bar-legend">' +
+    legend +
+    "</div>" +
+    '<p class="dash-foot">' +
+    esc(r.basisLine) +
+    ". 지역과 형편에 따라 달라질 수 있어요." +
+    "</p>" +
+    "</section>"
+  );
+}
+
+/** 다른 탭에서 쓰는 한 줄 요약. 큰 대시보드는 금액 탭에만 둡니다. */
+function miniHtml(r) {
+  return (
+    '<section class="mini">' +
+    '<span class="mini-amount">' +
+    esc(r.situation.gift) +
+    " " +
+    Number(r.amount).toLocaleString("ko-KR") +
+    "원</span>" +
+    statusBadge(r.status, r.statusLabel) +
+    "</section>"
+  );
+}
+
+/* ── 탭 ───────────────────────────────────────────────── */
+
+function tabsHtml() {
+  var tabs = [
+    { id: "amount", name: "금액 정하기" },
+    { id: "msg", name: "보낼 멘트" },
+    { id: "ledger", name: "경조사 장부" },
+  ];
+  return (
+    '<div class="tabs"><div class="tabs-track" role="tablist">' +
+    tabs
+      .map(function (t) {
+        var on = t.id === S.tab;
+        return (
+          '<button type="button" role="tab" class="tab' +
+          (on ? " is-on" : "") +
+          '" aria-selected="' +
+          on +
+          '" data-act="tab" data-value="' +
+          t.id +
+          '">' +
+          t.name +
+          "</button>"
+        );
+      })
+      .join("") +
+    "</div></div>"
+  );
+}
+
+/* ── 금액 정하기 ──────────────────────────────────────── */
+
+function cmpHtml(r) {
+  var maxAbs = 1;
+  r.candidates.forEach(function (c) {
+    if (Math.abs(c.rest) > maxAbs) maxAbs = Math.abs(c.rest);
+  });
+
+  var rows = r.candidates
+    .map(function (c) {
+      var tags = "";
+      if (c.kind === "current") tags += '<span class="tag tag-current">추천</span>';
+      if (c.kind !== "current" && c.amount === r.nextSafe) {
+        tags += '<span class="tag tag-safe">권장</span>';
+      }
+      var w = Math.max(3, (Math.abs(c.rest) / maxAbs) * 100).toFixed(1);
+      return (
+        '<div class="cmp-row' +
+        (c.kind === "current" ? " is-current" : "") +
+        '"><div class="cmp-head"><span class="cmp-left"><span class="cmp-amount">' +
+        Number(c.amount).toLocaleString("ko-KR") +
+        "원</span>" +
+        tags +
+        '</span><span class="cmp-right">' +
+        esc(c.line) +
+        '</span></div><div class="cmp-bar"><span class="rest-' +
+        c.status +
+        '" style="width:' +
+        w +
+        '%"></span></div></div>'
+      );
+    })
+    .join("");
+
+  return (
+    '<section class="card">' +
+    '<h2 class="card-title">위아래 금액과 비교</h2>' +
+    '<p class="card-sub">봉투에 넣을 수 있는 눈금으로 앞뒤를 같이 봐요.</p>' +
+    '<div class="cmp-rows">' +
+    rows +
+    "</div>" +
+    '<p class="cmp-note">' +
+    esc(r.cmpNote) +
+    "</p>" +
+    "</section>"
+  );
+}
+
+function checkHtml(r) {
+  var isSend = r.attend.guests === 0;
+  return (
+    '<section class="card">' +
+    '<h2 class="card-title">' +
+    (isSend ? "송금 전 3초 점검" : "봉투 전 3초 점검") +
+    "</h2>" +
+    '<p class="card-sub">' +
+    (isSend
+      ? "보내기 전에 세 가지만 확인하세요."
+      : "돈을 넣기 전에 한 번만 보세요. 봉투 한 장이 관계를 좌우해요.") +
+    "</p>" +
+    '<div style="margin-top:12px">' +
+    r.checklist
+      .map(function (c) {
+        return (
+          '<div class="check-row"><span class="check-no">' +
+          c.no +
+          '</span><div><div class="check-title">' +
+          esc(c.title) +
+          '</div><p class="check-body">' +
+          esc(c.body) +
+          "</p></div></div>"
+        );
+      })
+      .join("") +
+    "</div></section>"
+  );
+}
+
+function notesHtml(r) {
+  return (
+    '<section class="card">' +
+    '<h2 class="card-title">왜 이 금액인가요</h2>' +
+    '<p class="card-sub">' +
+    esc(r.relation.name + " · " + r.situation.name + " · " + r.contact.name + " 연락 · " + r.attend.name) +
+    "</p>" +
+    '<div style="margin-top:12px">' +
+    r.notes
+      .map(function (n) {
+        return (
+          '<div class="note-row is-' +
+          n.kind +
+          '"><span class="note-dot"></span><p class="note-text">' +
+          esc(n.text) +
+          "</p></div>"
+        );
+      })
+      .join("") +
+    "</div></section>"
+  );
+}
+
+function amountTab(r) {
+  return (
+    '<section class="card">' +
+    group("상황", "무슨 자리인가요", chipRow("set", "situation", SITUATIONS, S.input.situation), "chips-2") +
+    '<div class="sep"></div>' +
+    group("나와의 관계", "", chipRow("set", "relation", RELATIONS, S.input.relation)) +
+    '<div class="sep"></div>' +
+    group("최근 1년 연락", "", chipRow("set", "contact", CONTACTS, S.input.contact)) +
+    '<div class="sep"></div>' +
+    group("참석 방식", "", chipRow("set", "attend", ATTENDS, S.input.attend)) +
+    '<div class="sep"></div>' +
+    group("식대 수준", "상대가 치르는 비용", chipRow("set", "level", LEVELS, S.input.level)) +
+    '<div class="sep"></div>' +
+    group(
+      "예전에 받은 금액",
+      "받은 만큼 내는 게 기본이에요",
+      chipRow("set", "received", RECEIVED, S.input.received)
+    ) +
+    "</section>" +
+    cmpHtml(r) +
+    checkHtml(r) +
+    notesHtml(r) +
+    '<p class="foot-note">' +
+    esc(DISCLAIMER) +
+    " 금액에 정답은 없고, 관계와 형편에 맞게 고르면 돼요. 기록은 이 기기에만 저장돼요.</p>"
+  );
+}
+
+/* ── 보낼 멘트 ────────────────────────────────────────── */
+
+function currentKind(r) {
+  var kinds = kindsOf(S.input.situation);
+  var found = kinds.some(function (k) {
+    return k.id === S.msg.kind;
+  });
+  return found ? S.msg.kind : kinds[0].id;
+}
+
+function msgText(r) {
+  return buildMessage({
+    situation: S.input.situation,
+    kind: currentKind(r),
+    tone: S.msg.tone,
+    name: S.msg.name,
+    amount: r.amount,
+  });
+}
+
+function msgTab(r) {
+  var kinds = kindsOf(S.input.situation);
+  var kindId = currentKind(r);
+  var text = msgText(r);
+  var toneName = S.msg.tone === "formal" ? "격식 있는 사이" : "편한 사이";
+
+  return (
+    '<section class="card">' +
+    '<label class="field-label" for="msgName">받는 분 이름 <span class="opt">선택</span></label>' +
+    '<input class="input" id="msgName" data-input="msg-name" value="' +
+    esc(S.msg.name) +
+    '" placeholder="예: 김지훈" maxlength="20" autocomplete="off" enterkeyhint="done">' +
+    '<p class="field-help">이름을 적으면 첫머리에 호칭을 넣어 드려요.</p>' +
+    "</section>" +
+    '<section class="card">' +
+    group("어떤 문자인가요", "", chipRow("msg-kind", "kind", kinds, kindId)) +
+    '<div class="sep"></div>' +
+    group("말투", "", chipRow("msg-tone", "tone", TONES, S.msg.tone)) +
+    "</section>" +
+    '<section class="card msg-card">' +
+    '<p class="msg-meta">' +
+    esc(r.situation.name + " · " + r.situation.gift + " " + won(r.amount) + " · " + toneName) +
+    "</p>" +
+    '<p class="msg-body" data-msg-body>' +
+    esc(text) +
+    "</p>" +
+    '<div class="msg-foot"><span>날짜와 장소는 직접 고쳐서 보내세요.</span><span data-msg-count>' +
+    text.length +
+    "자</span></div>" +
+    "</section>" +
+    '<p class="foot-note">짧고 담백한 문장이 더 편하게 읽혀요. 길게 쓰지 않아도 돼요.</p>'
+  );
+}
+
+/* ── 경조사 장부 ──────────────────────────────────────── */
+
+function ledgerHtml(r) {
+  var sum = ledgerSummary(S.ledger);
+  var out = "";
+
+  if (S.save.open) {
+    out +=
+      '<section class="card">' +
+      '<div class="row-head"><h2 class="card-title">이번 건 남기기</h2>' +
+      '<button type="button" class="text-btn" data-act="close-save">닫기</button></div>' +
+      '<label class="field-label" for="saveName">이름</label>' +
+      '<input class="input' +
+      (S.save.error ? " is-err" : "") +
+      '" id="saveName" data-input="save-name" value="' +
+      esc(S.save.name) +
+      '" placeholder="예: 김지훈" maxlength="20" autocomplete="off" enterkeyhint="done">' +
+      '<p class="field-help' +
+      (S.save.error ? " is-err" : "") +
+      '" data-save-help>' +
+      esc(S.save.error || "받은 돈은 금액 탭의 「예전에 받은 금액」을 그대로 가져왔어요.") +
+      "</p>" +
+      '<dl class="kv">' +
+      "<div><dt>구분</dt><dd>" +
+      esc(r.situation.name + " · " + r.situation.gift) +
+      "</dd></div>" +
+      "<div><dt>관계</dt><dd>" +
+      esc(r.relation.name) +
+      "</dd></div>" +
+      "<div><dt>낸 돈</dt><dd>" +
+      won(r.amount) +
+      "</dd></div>" +
+      "<div><dt>받은 돈</dt><dd>" +
+      won(S.save.received) +
+      "</dd></div>" +
+      '<div><dt>날짜</dt><dd><input type="date" class="input input-date" data-input="save-date" value="' +
+      esc(S.save.date) +
+      '"></dd></div>' +
+      "</dl>" +
+      "</section>";
+  }
+
+  if (S.ledger.length > 0) {
+    out +=
+      '<section class="card">' +
+      '<div class="group-head"><h2 class="card-title">주고받은 경조사</h2><span class="group-hint">이 기기에만 저장돼요</span></div>' +
+      '<div class="sum-tiles">' +
+      '<div class="sum-tile"><div class="sum-label">총 낸 돈</div><div class="sum-value">' +
+      wonShort(sum.paid) +
+      "</div></div>" +
+      '<div class="sum-tile"><div class="sum-label">총 받은 돈</div><div class="sum-value">' +
+      wonShort(sum.received) +
+      "</div></div>" +
+      '<div class="sum-tile"><div class="sum-label">차액</div><div class="sum-value">' +
+      (sum.diff > 0 ? "+" : "") +
+      wonShort(sum.diff) +
+      "</div></div>" +
+      "</div>" +
+      '<p class="sum-line">' +
+      esc(sum.line) +
+      "</p>" +
+      "</section>";
+  }
+
+  if (!S.storage) {
+    out +=
+      '<section class="card"><h2 class="card-title">저장이 막혀 있어요</h2>' +
+      '<p class="card-sub">이 브라우저에서는 기록이 저장되지 않아요. 화면 계산과 문자는 그대로 쓸 수 있어요.</p></section>';
+  }
+
+  if (S.ledger.length === 0) {
+    out +=
+      '<section class="card"><h2 class="card-title">경조사 장부</h2>' +
+      '<p class="card-sub">낸 돈과 받은 돈을 한곳에 모아 봐요.</p>' +
+      '<div class="empty"><p class="empty-title">아직 남긴 기록이 없어요</p>' +
+      '<p class="empty-body">금액을 계산하고 「장부에 남기기」를 누르면 여기에 쌓여요. 받은 돈과 낸 돈의 차이도 같이 보여 드려요.</p></div></section>';
+  } else {
+    out +=
+      '<section class="card">' +
+      '<div class="group-head"><h2 class="card-title">기록 ' +
+      S.ledger.length +
+      '건</h2><span class="group-hint">최근 순</span></div>' +
+      S.ledger
+        .map(function (e) {
+          if (S.confirmId === e.id) {
+            return (
+              '<div class="confirm-row"><div class="confirm-box">' +
+              '<span class="confirm-q">' +
+              esc(e.name) +
+              " 기록을 지울까요?</span>" +
+              '<span class="confirm-acts">' +
+              '<button type="button" class="btn-small" data-act="del-cancel">닫기</button>' +
+              '<button type="button" class="btn-small is-primary" data-act="del-yes" data-value="' +
+              e.id +
+              '">지우기</button>' +
+              "</span></div></div>"
+            );
+          }
+          return (
+            '<div class="led-row">' +
+            '<div class="led-main"><div class="led-name">' +
+            esc(e.name) +
+            '</div><div class="led-sub">' +
+            esc(e.situationName || "경조사") +
+            " · " +
+            esc(e.relationName || "관계 미상") +
+            ' <span class="led-date">' +
+            esc(dateLabel(e.date)) +
+            "</span>" +
+            "</div></div>" +
+            '<div class="led-amts"><div class="led-paid">' +
+            won(e.paid) +
+            "</div>" +
+            (e.received > 0 ? '<div class="led-recv">받은 돈 ' + won(e.received) + "</div>" : "") +
+            "</div>" +
+            '<button type="button" class="text-btn" data-act="ask-del" data-value="' +
+            e.id +
+            '">삭제</button>' +
+            "</div>"
+          );
+        })
+        .join("") +
+      "</section>";
+  }
+
+  out +=
+    '<p class="foot-note">장부는 ' +
+    MAX_ENTRIES +
+    "건까지 남길 수 있어요. 이름·관계·금액만 저장하고 다른 정보는 받지 않아요.</p>";
+
+  return out;
+}
+
+/* ── CTA ──────────────────────────────────────────────── */
+
+function cta() {
+  if (S.tab === "msg") return { act: "copy-msg", label: "멘트 복사하기" };
+  if (S.tab === "ledger") {
+    if (S.save.open) return { act: "save-entry", label: "장부에 저장하기" };
+    return { act: "go-amount", label: "금액 정하러 가기" };
+  }
+  return { act: "open-save", label: "장부에 남기기" };
+}
+
+/* ── 렌더 ─────────────────────────────────────────────── */
+
+function render(options) {
+  var opts = options || {};
+  var r = calc(S.input);
+  var y = window.scrollY;
+  var c = cta();
+  var root = document.getElementById("app");
+
+  root.innerHTML =
+    (S.tab === "amount" ? dashHtml(r) : miniHtml(r)) +
+    tabsHtml() +
+    '<main class="main">' +
+    (S.tab === "amount" ? amountTab(r) : S.tab === "msg" ? msgTab(r) : ledgerHtml(r)) +
+    "</main>" +
+    '<footer class="bottom"><div class="bottom-inner">' +
+    '<button type="button" class="cta" data-act="' +
+    c.act +
+    '">' +
+    c.label +
+    "</button></div></footer>" +
+    (S.toast ? '<div class="toast" role="status">' + esc(S.toast) + "</div>" : "");
+
+  if (opts.scrollTop) {
+    var tabs = root.querySelector(".tabs");
+    window.scrollTo(0, tabs ? tabs.offsetTop : 0);
+  } else {
+    window.scrollTo(0, y);
+  }
+  return r;
+}
+
+function clearToast() {
+  S.toast = "";
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+    toastTimer = null;
+  }
+}
+
+function showToast(text) {
+  S.toast = text;
+  render();
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    S.toast = "";
+    render();
+  }, 3000);
+}
+
+function persist() {
+  saveDraft({ input: S.input, msg: { name: S.msg.name, kind: S.msg.kind, tone: S.msg.tone } });
+}
+
+function copyText(text) {
+  window.__lastCopied = text;
+  window.psShowText(text, "보낼 문구 — 길게 눌러 전체 선택한 뒤 복사하세요");
+  return Promise.resolve(true);
+}
+
+/* ── 동작 ─────────────────────────────────────────────── */
+
+function onSet(field, value) {
+  if (!(field in S.input)) return;
+  S.input[field] = value;
+  if (field === "situation") {
+    var kinds = kindsOf(S.input.situation);
+    var ok = kinds.some(function (k) {
+      return k.id === S.msg.kind;
+    });
+    if (!ok) S.msg.kind = kinds[0].id;
+  }
+  persist();
+  render();
+}
+
+function openSave() {
+  clearToast();
+  var r = calc(S.input);
+  S.save = { open: true, name: "", date: todayISO(), error: "", received: r.received.floor };
+  S.confirmId = "";
+  S.tab = "ledger";
+  render({ scrollTop: true });
+  var input = document.getElementById("saveName");
+  if (input) input.focus();
+}
+
+function saveEntry() {
+  var name = (S.save.name || "").trim();
+  if (!name) {
+    S.save.error = "이름을 적어 주세요.";
+    render();
+    var input = document.getElementById("saveName");
+    if (input) input.focus();
+    return;
+  }
+  var r = calc(S.input);
+  var result = addEntry(S.ledger, {
+    name: name,
+    situation: r.situation.id,
+    situationName: r.situation.name,
+    relation: r.relation.id,
+    relationName: r.relation.name,
+    paid: r.amount,
+    received: S.save.received,
+    date: S.save.date || todayISO(),
+  });
+  if (!result.ok) {
+    S.save.error =
+      result.reason === "full"
+        ? "장부가 가득 찼어요. 오래된 기록을 지우고 다시 저장해 주세요."
+        : "저장하지 못했어요. 이름을 확인하고 다시 눌러 주세요.";
+    render();
+    return;
+  }
+  S.ledger = result.entries;
+  S.save = { open: false, name: "", date: "", error: "", received: 0 };
+  if (!S.storage) showToast("저장했지만 새로고침하면 사라져요");
+  else showToast("장부에 남겼어요");
+}
+
+function removeOne(id) {
+  S.ledger = removeEntry(S.ledger, id);
+  S.confirmId = "";
+  showToast("기록을 지웠어요");
+}
+
+function doCopy() {
+  var r = calc(S.input);
+  var text = msgText(r);
+  copyText(text).then(function (ok) {
+    showToast(ok ? "멘트를 복사했어요" : "복사가 안 됐어요. 문구를 길게 눌러 복사해 주세요");
+  });
+}
+
+function bind() {
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    var value = el.getAttribute("data-value") || "";
+
+    if (act === "set") {
+      onSet(el.getAttribute("data-field"), value);
+    } else if (act === "tab") {
+      S.tab = value;
+      S.confirmId = "";
+      clearToast();
+      render({ scrollTop: true });
+    } else if (act === "open-save") {
+      openSave();
+    } else if (act === "close-save") {
+      S.save.open = false;
+      S.save.error = "";
+      render();
+    } else if (act === "save-entry") {
+      saveEntry();
+    } else if (act === "go-amount") {
+      S.tab = "amount";
+      render({ scrollTop: true });
+    } else if (act === "copy-msg") {
+      doCopy();
+    } else if (act === "msg-kind") {
+      S.msg.kind = el.getAttribute("data-value");
+      persist();
+      render();
+    } else if (act === "msg-tone") {
+      S.msg.tone = el.getAttribute("data-value");
+      persist();
+      render();
+    } else if (act === "ask-del") {
+      S.confirmId = value;
+      render();
+    } else if (act === "del-cancel") {
+      S.confirmId = "";
+      render();
+    } else if (act === "del-yes") {
+      removeOne(value);
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    var el = e.target;
+    var which = el.getAttribute("data-input");
+    if (!which) return;
+    if (which === "msg-name") {
+      S.msg.name = el.value.slice(0, 20);
+      persist();
+      var r = calc(S.input);
+      var text = msgText(r);
+      var body = document.querySelector("[data-msg-body]");
+      if (body) body.textContent = text;
+      var count = document.querySelector("[data-msg-count]");
+      if (count) count.textContent = text.length + "자";
+    } else if (which === "save-name") {
+      S.save.name = el.value.slice(0, 20);
+      if (S.save.error) {
+        S.save.error = "";
+        el.classList.remove("is-err");
+        var help = document.querySelector("[data-save-help]");
+        if (help) {
+          help.classList.remove("is-err");
+          help.textContent = "받은 돈은 금액 탭의 「예전에 받은 금액」을 그대로 가져왔어요.";
+        }
+      }
+    } else if (which === "save-date") {
+      S.save.date = el.value;
+    }
+  });
+}
+
+/* ── 시작 ─────────────────────────────────────────────── */
+
+function boot() {
+  S.storage = storageAvailable();
+  S.ledger = loadLedger();
+  var draft = loadDraft();
+  if (draft && draft.input) {
+    S.input = Object.assign({}, DEFAULT_INPUT, draft.input);
+  }
+  if (draft && draft.msg) {
+    S.msg = Object.assign({}, S.msg, draft.msg);
+  }
+  if (draft && draft.msg && draft.msg.tone !== "formal") S.msg.tone = "soft";
+  S.save.date = todayISO();
+  bind();
+  render();
+}
+
+window.GiftMoney = {
+  calc: calc,
+  won: won,
+  wonShort: wonShort,
+  wonReadable: wonReadable,
+  snapAmount: snapAmount,
+  statusOf: statusOf,
+  candidatesOf: candidatesOf,
+  ledgerSummary: ledgerSummary,
+  buildMessage: buildMessage,
+  vocative: vocative,
+  kindsOf: kindsOf,
+  loadLedger: loadLedger,
+  addEntry: addEntry,
+  removeEntry: removeEntry,
+  saveDraft: saveDraft,
+  loadDraft: loadDraft,
+  SITUATIONS: SITUATIONS,
+  RELATIONS: RELATIONS,
+  CONTACTS: CONTACTS,
+  ATTENDS: ATTENDS,
+  LEVELS: LEVELS,
+  RECEIVED: RECEIVED,
+  TONES: TONES,
+  BASE: BASE,
+  LADDER: LADDER,
+  DISCLAIMER: DISCLAIMER,
+  MAX_ENTRIES: MAX_ENTRIES,
+  state: S
+};
+
+boot();
+})();
+
+</script>
+<script>
+
+window.psShowText = function (text, title) {
+  var old = document.getElementById('ps-sheet');
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+  var d = document.createElement('div');
+  d.id = 'ps-sheet';
+  d.className = 'ps-sheet';
+  d.innerHTML = '<div class="ps-sheet-panel"><p class="ps-sheet-title"></p>' +
+    '<textarea readonly></textarea><button type="button" class="ps-sheet-btn">닫기</button></div>';
+  d.querySelector('.ps-sheet-title').textContent = title || '복사할 문구 — 길게 눌러 전체 선택한 뒤 복사하세요';
+  var ta = d.querySelector('textarea');
+  ta.value = text;
+  d.querySelector('.ps-sheet-btn').addEventListener('click', function () { if (d.parentNode) d.parentNode.removeChild(d); });
+  d.addEventListener('click', function (e) { if (e.target === d && d.parentNode) d.parentNode.removeChild(d); });
+  document.body.appendChild(d);
+  setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 30);
+};
+
+(function(){
+  function tx(id){var e=document.getElementById(id);return e?e.textContent.replace(/\s+/g,' ').trim():''}
+  function put(id,v){var e=document.getElementById(id);if(e)e.textContent=(v!==undefined&&v!==null&&String(v).trim()!=='')?String(v).trim():'—'}
+  function lab(id,v){var e=document.getElementById(id);if(e&&v)e.textContent=v}
+  function won(n){return Number(n).toLocaleString('ko-KR')+'원'}
+  function sync(){
+    var G=window.GiftMoney; if(!G||!G.state) return;
+    var r=G.calc(G.state.input);
+    put('ps-big', won(r.amount));
+    put('ps-big-sub', r.situation.gift+' 추천 금액 · '+r.statusLabel);
+    put('ps-k1', won(r.cost));
+    put('ps-k2', won(r.rest));
+    put('ps-k3', r.statusLabel);
+    put('ps-k4', r.nextSafe ? won(r.nextSafe) : (r.status==='good' ? '지금 금액 적정' : '—'));
+    var ins=document.getElementById('ps-insight'); if(ins) ins.textContent=r.line;
+  }
+  var root=document.getElementById('ps-app-root');
+  if(root&&window.MutationObserver){
+    var pend=false;
+    new MutationObserver(function(){if(pend)return;pend=true;window.requestAnimationFrame(function(){pend=false;sync();});})
+      .observe(root,{subtree:true,childList:true,characterData:true});
+  }
+  sync();
+})();
+
+</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/ads.js" defer></script>
+</body>
+</html>
