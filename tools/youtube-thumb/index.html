@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브 썸네일 추출·화질 비교기 — 고화질 썸네일 주소와 원본 저장</title>
+<meta name="description" content="유튜브 영상 주소를 넣으면 최고 화질(1280×720)부터 120px까지 5가지 화질의 썸네일을 모아 비교하고 원본 이미지로 저장합니다. 회원가입 없이 무료로.">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lifetopicblog.com/tools/youtube-thumb/">
+<meta property="og:title" content="유튜브 썸네일 추출·화질 비교기 — 무료">
+<meta property="og:description" content="유튜브 영상 URL로 5가지 화질의 썸네일을 확인하고 고화질 원본을 저장합니다.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/youtube-thumb/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라이프토픽">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://lifetopicblog.com/assets/images/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/webtools.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"유튜브 썸네일 추출·화질 비교기","url":"https://lifetopicblog.com/tools/youtube-thumb/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"유튜브 영상 주소를 넣으면 5가지 화질의 썸네일을 모아 비교하고 고화질 원본 이미지를 저장합니다."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/"},{"@type":"ListItem","position":2,"name":"실무 무료 웹툴 모음","item":"https://lifetopicblog.com/tools/"},{"@type":"ListItem","position":3,"name":"유튜브 썸네일 추출·화질 비교기","item":"https://lifetopicblog.com/tools/youtube-thumb/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"최고 화질 썸네일이 안 보일 때는 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"maxresdefault.jpg는 영상이 HD 이상으로 올라온 경우에만 있습니다. 없으면 SD(640×480)나 HQ(480×360)를 쓰세요. 이 두 화질도 4:3이라 좌우가 잘려 있을 수 있습니다."}},{"@type":"Question","name":"어떤 주소 형식을 넣을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"youtube.com/watch?v=영상ID, youtu.be/영상ID, youtube.com/shorts/영상ID, /embed/, /live/ 주소와 11자리 영상 ID를 그대로 넣어도 됩니다."}},{"@type":"Question","name":"다른 사람 영상의 썸네일을 저장해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"썸네일은 유튜브가 공개한 이미지 주소에서 받아오지만 저작권은 영상 주인에게 있습니다. 내 영상이 아니면 인용·리뷰 등 허용된 범위에서만 쓰고, 원작자의 허락 없이 상업적으로 쓰지 마세요."}},{"@type":"Question","name":"쇼츠 영상도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. youtube.com/shorts/ 주소를 넣으면 같은 방식으로 썸네일을 찾습니다. 세로 영상이라 정사각형으로 잘려 보일 수 있습니다."}}]}</script>
+</head>
+<body class="site-body">
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../">실무 무료 웹툴</a>
+    <nav class="site-nav" aria-label="실무 웹툴">
+      <a href="../pdf-merge/">PDF 합치기</a><a href="../image-compress/">이미지 압축</a><a href="../safe-zone/">안전영역</a><a href="../subtitle-sync/">자막 변환</a><a href="../text-counter/">글자수</a><a href="../qr-code/">QR코드</a><a href="../youtube-thumb/">썸네일</a><a href="../unit-price/">단위가격</a><a href="../altteul-calc/">알뜰 계산소</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap">
+  <div class="tool-head">
+    <h1>유튜브 썸네일 추출·화질 비교기</h1>
+    <p class="lead">유튜브 영상 주소를 넣으면 5가지 화질의 썸네일을 모아 보여 줍니다. 화질별 화면을 비교하고 고화질 원본을 저장하세요.</p>
+    <ul class="tool-badges">
+      <li>무료 · 회원가입 없음</li>
+      <li>썸네일 주소 5종</li>
+      <li>원본 이미지 저장</li>
+    </ul>
+  </div>
+
+  <div class="ad-slot" data-ad-placement="top" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="tool-card" aria-labelledby="yt-in-h">
+    <h2 class="tool-card__title" id="yt-in-h">1) 영상 주소 넣기</h2>
+    <div class="field">
+      <label for="ytUrl">유튜브 영상 주소 또는 영상 ID</label>
+      <div class="field-input">
+        <input type="text" id="ytUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=...">
+      </div>
+      <span class="field-hint">watch?v=, youtu.be/, /shorts/, /embed/, /live/ 주소와 11자리 영상 ID 모두 됩니다.</span>
+    </div>
+    <div class="tool-btn-row">
+      <button type="button" class="btn" id="ytGo">썸네일 찾기</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="ytSample">예시 영상 넣기</button>
+    </div>
+    <div class="notice notice--warn" id="ytError" hidden></div>
+  </section>
+
+  <section id="ytResult" hidden aria-live="polite">
+    <div class="result-box">
+      <p class="result-box__title">찾은 영상</p>
+      <p class="result-box__big" id="ytVideoId">-</p>
+      <p class="result-box__sub" id="ytSummary"></p>
+    </div>
+    <div class="thumb-list" id="thumbList"></div>
+    <p class="note">썸네일은 유튜브 공개 이미지 주소(i.ytimg.com)에서 불러옵니다. 내 영상이 아니면 저작권과 이용 약관을 지켜 허용된 범위에서만 쓰세요.</p>
+  </section>
+
+  <section aria-labelledby="yt-table-h">
+    <div class="sec-head">
+      <h2 id="yt-table-h">화질별 썸네일 주소 규칙</h2>
+    </div>
+    <div class="table-scroll">
+      <table class="simple-table">
+        <thead><tr><th scope="col">화질</th><th scope="col">파일 이름</th><th scope="col">크기</th><th scope="col">설명</th></tr></thead>
+        <tbody>
+          <tr><td><b>최고 화질</b></td><td>maxresdefault.jpg</td><td class="col-time">1280×720</td><td>영상이 HD 이상일 때만 있음. 없으면 표시되지 않음</td></tr>
+          <tr><td><b>SD</b></td><td>sddefault.jpg</td><td class="col-time">640×480</td><td>4:3 비율</td></tr>
+          <tr><td><b>HQ</b></td><td>hqdefault.jpg</td><td class="col-time">480×360</td><td>항상 있음 · 4:3 비율</td></tr>
+          <tr><td><b>MQ</b></td><td>mqdefault.jpg</td><td class="col-time">320×180</td><td>16:9 비율 · 항상 있음</td></tr>
+          <tr><td><b>최소</b></td><td>default.jpg</td><td class="col-time">120×90</td><td>미리보기용</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">주소 형식: https://i.ytimg.com/vi/영상ID/파일이름</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="sec-head">
+      <h2 id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <h3>최고 화질 썸네일이 안 보일 때는 어떻게 하나요?</h3>
+    <p>maxresdefault.jpg는 영상이 HD 이상으로 올라온 경우에만 있습니다. 없으면 SD(640×480)나 HQ(480×360)를 쓰세요. 이 두 화질도 4:3이라 좌우가 잘려 있을 수 있습니다.</p>
+    <h3>어떤 주소 형식을 넣을 수 있나요?</h3>
+    <p>youtube.com/watch?v=영상ID, youtu.be/영상ID, youtube.com/shorts/영상ID, /embed/, /live/ 주소와 11자리 영상 ID를 그대로 넣어도 됩니다.</p>
+    <h3>다른 사람 영상의 썸네일을 저장해도 되나요?</h3>
+    <p>썸네일은 유튜브가 공개한 이미지 주소에서 받아오지만 저작권은 영상 주인에게 있습니다. 내 영상이 아니면 인용·리뷰 등 허용된 범위에서만 쓰고, 원작자의 허락 없이 상업적으로 쓰지 마세요.</p>
+    <h3>쇼츠 영상도 되나요?</h3>
+    <p>네. youtube.com/shorts/ 주소를 넣으면 같은 방식으로 썸네일을 찾습니다. 세로 영상이라 정사각형으로 잘려 보일 수 있습니다.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="../altteul-calc/"><b>알뜰 계산소</b><span>실수령액·퇴직금·연말정산·전기요금 계산기 10종</span></a>
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보">
+    <a href="../">실무 웹툴 모음</a>
+    <a href="https://lifetopicblog.com/라이프토픽-소개/">소개</a>
+    <a href="https://lifetopicblog.com/개인정보처리방침/">개인정보처리방침</a>
+    <a href="https://lifetopicblog.com/연락처/">문의</a>
+  </nav>
+  <p>모든 파일과 입력값은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 단 썸네일 이미지는 유튜브 서버에서 받아옵니다.</p>
+  <p>운영 <a href="https://lifetopicblog.com" target="_blank" rel="noopener">라이프토픽</a> · © 2026 실무 무료 웹툴</p>
+</div></footer>
+<script src="../assets/webtools.js"></script>
+<script src="../assets/ads.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = WT.$, $$ = WT.$$;
+
+  var THUMBS = [
+    { key: "maxresdefault", label: "최고 화질", res: "1280×720", best: true, note: "영상이 HD 이상일 때만 있음" },
+    { key: "sddefault", label: "SD", res: "640×480", note: "4:3 비율" },
+    { key: "hqdefault", label: "HQ", res: "480×360", note: "4:3 비율 · 항상 있음" },
+    { key: "mqdefault", label: "MQ", res: "320×180", note: "16:9 비율 · 항상 있음" },
+    { key: "default", label: "최소", res: "120×90", note: "미리보기용" }
+  ];
+  var SAMPLE = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+
+  function parseVideoId(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return null;
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    var withProto = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s) ? s : "https://" + s;
+    var u;
+    try { u = new URL(withProto); } catch (e) { return null; }
+    var host = u.hostname.replace(/^www\./i, "").replace(/^m\./i, "").toLowerCase();
+    var cand = null;
+    if (host === "youtu.be") {
+      cand = u.pathname.split("/")[1];
+    } else if (host === "youtube.com" || host === "youtube-nocookie.com" || host === "music.youtube.com") {
+      if (u.pathname === "/watch" || u.pathname === "/watch/") cand = u.searchParams.get("v");
+      else {
+        var m = u.pathname.match(/^\/(?:shorts|embed|live|v)\/([A-Za-z0-9_-]{11})/);
+        if (m) cand = m[1];
+      }
+    }
+    if (cand && /^[A-Za-z0-9_-]{11}$/.test(cand)) return cand;
+    return null;
+  }
+
+  var listEl = $("#thumbList"), resultEl = $("#ytResult"), errEl = $("#ytError");
+
+  function thumbUrl(id, key) {
+    return "https://i.ytimg.com/vi/" + id + "/" + key + ".jpg";
+  }
+
+  function saveThumb(url, filename) {
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.blob();
+    }).then(function (blob) {
+      WT.downloadBlob(blob, filename);
+      WT.toast(filename + " 저장 완료");
+    }).catch(function () {
+      WT.toast("저장하지 못했습니다. 새 창에서 열어 이미지를 길게 눌러 저장해 주세요");
+    });
+  }
+
+  function showError(msg) {
+    errEl.textContent = msg || "";
+    errEl.hidden = !msg;
+  }
+
+  function render(id) {
+    showError("");
+    resultEl.hidden = false;
+    $("#ytVideoId").textContent = id;
+    $("#ytSummary").textContent = "영상 ID " + id + " · 썸네일 주소 " + THUMBS.length + "종. 화질별로 실제로 불러온 이미지만 저장할 수 있습니다.";
+    listEl.innerHTML = "";
+    THUMBS.forEach(function (t) {
+      var url = thumbUrl(id, t.key);
+      var card = document.createElement("article");
+      card.className = "thumb-card" + (t.best ? " is-best" : "");
+      card.setAttribute("data-key", t.key);
+
+      var imgBox = document.createElement("div");
+      imgBox.className = "thumb-card__img";
+      var img = document.createElement("img");
+      img.alt = t.label + " 썸네일";
+      img.referrerPolicy = "no-referrer";
+      img.loading = "eager";
+      var saveBtn = null;
+      img.onerror = function () {
+        imgBox.classList.add("is-missing");
+        if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "없는 화질"; }
+      };
+      img.src = url;
+      imgBox.appendChild(img);
+
+      var h3 = document.createElement("h3");
+      h3.className = "thumb-card__title";
+      h3.textContent = t.label;
+      var span = document.createElement("span");
+      span.textContent = t.res;
+      h3.appendChild(span);
+
+      var urlP = document.createElement("p");
+      urlP.className = "thumb-card__url";
+      urlP.textContent = url;
+
+      var ops = document.createElement("div");
+      ops.className = "thumb-card__ops";
+      saveBtn = document.createElement("button");
+      saveBtn.type = "button"; saveBtn.className = "btn btn--sm"; saveBtn.textContent = "원본 저장";
+      saveBtn.addEventListener("click", function () { saveThumb(url, "youtube_" + id + "_" + t.key + ".jpg"); });
+      var openBtn = document.createElement("button");
+      openBtn.type = "button"; openBtn.className = "btn btn--ghost btn--sm"; openBtn.textContent = "새 창에서 열기";
+      openBtn.addEventListener("click", function () { window.open(url, "_blank", "noopener"); });
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button"; copyBtn.className = "btn btn--ghost btn--sm"; copyBtn.textContent = "주소 복사";
+      copyBtn.addEventListener("click", function () { WT.copyText(url, "썸네일 주소를 복사했습니다"); });
+      ops.appendChild(saveBtn); ops.appendChild(openBtn); ops.appendChild(copyBtn);
+
+      var note = document.createElement("p");
+      note.className = "note"; note.style.marginTop = "0";
+      note.textContent = t.note;
+
+      card.appendChild(imgBox); card.appendChild(h3); card.appendChild(urlP); card.appendChild(ops); card.appendChild(note);
+      listEl.appendChild(card);
+    });
+  }
+
+  function go() {
+    var id = parseVideoId($("#ytUrl").value);
+    if (!id) {
+      resultEl.hidden = true;
+      showError("유튜브 영상 주소를 찾지 못했습니다. youtube.com/watch?v=..., youtu.be/..., /shorts/... 주소나 11자리 영상 ID를 넣어 주세요.");
+      return;
+    }
+    render(id);
+    resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  $("#ytGo").addEventListener("click", go);
+  $("#ytUrl").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
+  $("#ytSample").addEventListener("click", function () { $("#ytUrl").value = SAMPLE; go(); });
+})();
+</script>
+</body>
+</html>

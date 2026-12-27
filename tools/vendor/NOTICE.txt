@@ -1,0 +1,13 @@
+서드파티 라이브러리 고지 (실무 무료 웹툴)
+
+1) pdf-lib 1.17.1 — MIT License
+   Copyright (c) 2019–2021 Andrew Dillon
+   https://github.com/Hopding/pdf-lib
+   파일: vendor/pdf-lib.min.js (jsDelivr 배포본 그대로)
+
+2) qrcode-generator 1.4.4 — MIT License
+   Copyright (c) 2009 Kazuhiko Arase
+   https://github.com/kazuhikoarase/qrcode-generator
+   파일: vendor/qrcode.min.js (jsDelivr 배포본 그대로)
+
+두 라이브러리 모두 브라우저 안에서만 실행되며, 파일·입력값을 외부로 보내지 않습니다.

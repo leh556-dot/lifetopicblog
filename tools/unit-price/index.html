@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단위당 가격·1+1 가성비 비교 계산기 — 100g당 단가로 진짜 싼 쪽 찾기</title>
+<meta name="description" content="가격·용량·1+1 묶음·배송비를 넣으면 100g(100ml)당 가격과 1개당 단가를 계산해 어느 상품이 진짜로 싼지 비교합니다. 장보기·쿠팡·온라인 쇼핑 가성비 비교용 무료 계산기.">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lifetopicblog.com/tools/unit-price/">
+<meta property="og:title" content="단위당 가격·1+1 가성비 비교 계산기 — 무료">
+<meta property="og:description" content="용량·묶음·배송비까지 넣고 100g당 단가로 가장 싼 상품을 가립니다.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/unit-price/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라이프토픽">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://lifetopicblog.com/assets/images/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/webtools.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"단위당 가격·1+1 가성비 비교 계산기","url":"https://lifetopicblog.com/tools/unit-price/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"가격·용량·1+1 묶음·배송비를 넣으면 100g(100ml)당 가격과 1개당 단가를 계산해 진짜 싼 상품을 가립니다."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/"},{"@type":"ListItem","position":2,"name":"실무 무료 웹툴 모음","item":"https://lifetopicblog.com/tools/"},{"@type":"ListItem","position":3,"name":"단위당 가격·1+1 가성비 비교 계산기","item":"https://lifetopicblog.com/tools/unit-price/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"단위당 가격은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"(가격 + 배송비) ÷ (용량 × 묶음 개수)로 1g·1ml·1개당 가격을 구합니다. g·ml은 보기 쉽게 100g·100ml당으로도 보여 줍니다."}},{"@type":"Question","name":"1+1은 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"묶음 칸에서 1+1을 고르면 용량을 2배로 계산합니다. 2+1은 3배, 3+1은 4배입니다."}},{"@type":"Question","name":"배송비는 꼭 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"같은 상품을 여러 개 살 때처럼 배송비가 결과를 바꿀 수 있으면 넣는 것이 정확합니다. 비워 두면 0원으로 계산합니다."}},{"@type":"Question","name":"g과 ml처럼 단위가 다르면 비교되나요?","acceptedAnswer":{"@type":"Answer","text":"단위가 다르면 단위당 가격을 그대로 비교하기 어렵습니다. 같은 단위끼리 비교하고, 다를 때는 같은 양으로 환산해서 넣어 주세요."}},{"@type":"Question","name":"몇 개까지 비교할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"한 번에 최대 5개 상품까지 나란히 비교합니다."}}]}</script>
+</head>
+<body class="site-body">
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../">실무 무료 웹툴</a>
+    <nav class="site-nav" aria-label="실무 웹툴">
+      <a href="../pdf-merge/">PDF 합치기</a><a href="../image-compress/">이미지 압축</a><a href="../safe-zone/">안전영역</a><a href="../subtitle-sync/">자막 변환</a><a href="../text-counter/">글자수</a><a href="../qr-code/">QR코드</a><a href="../youtube-thumb/">썸네일</a><a href="../unit-price/">단위가격</a><a href="../altteul-calc/">알뜰 계산소</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap">
+  <div class="tool-head">
+    <h1>단위당 가격·1+1 가성비 비교 계산기</h1>
+    <p class="lead">가격·용량·1+1 묶음·배송비를 넣으면 100g(100ml)당 가격을 계산해 어느 상품이 진짜로 싼지 알려 줍니다.</p>
+    <ul class="tool-badges">
+      <li>서버 업로드 0</li>
+      <li>무료 · 회원가입 없음</li>
+      <li>최대 5개 비교</li>
+    </ul>
+  </div>
+
+  <div class="ad-slot" data-ad-placement="top" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="tool-card" aria-labelledby="up-in-h">
+    <h2 class="tool-card__title" id="up-in-h">1) 비교할 상품 넣기</h2>
+    <p class="tool-sub">가격과 용량을 넣으면 바로 계산됩니다. 묶음 상품은 묶음 칸에서 1+1·2+1을 고르세요.</p>
+    <div class="unit-rows" id="unitRows"></div>
+    <div class="tool-btn-row">
+      <button type="button" class="btn btn--ghost btn--sm" id="addItem">상품 추가</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="presetBtn">예시 넣기 (생수 비교)</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="clearItems">비우기</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="up-res-h">
+    <div class="result-box result-box--dark" aria-live="polite">
+      <p class="result-box__title" id="up-res-h">가장 싼 상품</p>
+      <p class="result-box__big" id="winName">-</p>
+      <p class="result-box__sub" id="winSub">상품 2개 이상의 가격과 용량을 넣으면 여기에 결과가 나옵니다.</p>
+    </div>
+    <div class="stat-grid stat-grid--3">
+      <div class="stat"><p class="stat__label">1등 단위당 가격</p><b class="stat__num" id="winUnit">-</b></div>
+      <div class="stat"><p class="stat__label">2등 대비</p><b class="stat__num" id="winDiff">-</b></div>
+      <div class="stat"><p class="stat__label">2등과 같은 양 살 때</p><b class="stat__num" id="winSave">-</b></div>
+    </div>
+    <div class="table-scroll">
+      <table class="simple-table">
+        <thead><tr><th scope="col">상품</th><th scope="col" class="num">총액</th><th scope="col">용량 × 묶음</th><th scope="col" class="num">총량</th><th scope="col" class="num">단위당</th><th scope="col">판정</th></tr></thead>
+        <tbody id="unitBody"><tr><td colspan="6">상품을 넣으면 여기에 비교표가 나옵니다.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">단위당 가격 = (가격 + 배송비) ÷ 총량. g·ml은 100g·100ml당, 개·매는 1개당으로 보여 줍니다. 단위가 서로 다르면 비교표의 숫자만 참고하세요.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="sec-head">
+      <h2 id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <h3>단위당 가격은 어떻게 계산하나요?</h3>
+    <p>(가격 + 배송비) ÷ (용량 × 묶음 개수)로 1g·1ml·1개당 가격을 구합니다. g·ml은 보기 쉽게 100g·100ml당으로도 보여 줍니다.</p>
+    <h3>1+1은 어떻게 넣나요?</h3>
+    <p>묶음 칸에서 1+1을 고르면 용량을 2배로 계산합니다. 2+1은 3배, 3+1은 4배입니다.</p>
+    <h3>배송비는 꼭 넣어야 하나요?</h3>
+    <p>같은 상품을 여러 개 살 때처럼 배송비가 결과를 바꿀 수 있으면 넣는 것이 정확합니다. 비워 두면 0원으로 계산합니다.</p>
+    <h3>g과 ml처럼 단위가 다르면 비교되나요?</h3>
+    <p>단위가 다르면 단위당 가격을 그대로 비교하기 어렵습니다. 같은 단위끼리 비교하고, 다를 때는 같은 양으로 환산해서 넣어 주세요.</p>
+    <h3>몇 개까지 비교할 수 있나요?</h3>
+    <p>한 번에 최대 5개 상품까지 나란히 비교합니다.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="../altteul-calc/"><b>알뜰 계산소</b><span>실수령액·퇴직금·연말정산·전기요금 계산기 10종</span></a>
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보">
+    <a href="../">실무 웹툴 모음</a>
+    <a href="https://lifetopicblog.com/라이프토픽-소개/">소개</a>
+    <a href="https://lifetopicblog.com/개인정보처리방침/">개인정보처리방침</a>
+    <a href="https://lifetopicblog.com/연락처/">문의</a>
+  </nav>
+  <p>모든 파일과 입력값은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+  <p>운영 <a href="https://lifetopicblog.com" target="_blank" rel="noopener">라이프토픽</a> · © 2026 실무 무료 웹툴</p>
+</div></footer>
+<script src="../assets/webtools.js"></script>
+<script src="../assets/ads.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = WT.$, $$ = WT.$$, fmtWon = WT.fmtWon;
+  var MAX = 5;
+  var rowsEl = $("#unitRows");
+  var rowSeq = 0;
+
+  function rowHtml(idx, v) {
+    v = v || {};
+    var uid = "u" + idx + "_";
+    return '<div class="unit-row__head"><b>상품 ' + (idx + 1) + '</b><button type="button" class="icon-btn icon-btn--danger" data-op="del" aria-label="상품 ' + (idx + 1) + ' 빼기">빼기</button></div>' +
+      '<div class="unit-grid">' +
+      '<div class="field field--wide"><label for="' + uid + 'name">상품명</label><div class="field-input"><input id="' + uid + 'name" data-k="name" type="text" autocomplete="off" placeholder="예: 생수 500ml" value="' + WT.esc(v.name || "") + '"></div></div>' +
+      '<div class="field"><label for="' + uid + 'price">가격(원)</label><div class="field-input"><input id="' + uid + 'price" data-k="price" type="number" inputmode="numeric" min="0" step="10" placeholder="0" value="' + (v.price != null ? v.price : "") + '"></div></div>' +
+      '<div class="field"><label for="' + uid + 'amount">용량</label><div class="field-input"><input id="' + uid + 'amount" data-k="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="' + (v.amount != null ? v.amount : "") + '"></div></div>' +
+      '<div class="field"><label for="' + uid + 'unit">단위</label><select id="' + uid + 'unit" data-k="unit" class="field-select">' +
+        ['g', 'ml', '개', '매'].map(function (u) { return '<option value="' + u + '"' + ((v.unit || 'g') === u ? ' selected' : '') + '>' + u + '</option>'; }).join("") +
+      '</select></div>' +
+      '<div class="field"><label for="' + uid + 'bundle">묶음</label><select id="' + uid + 'bundle" data-k="bundle" class="field-select">' +
+        [['1', '1개'], ['2', '1+1'], ['3', '2+1'], ['4', '3+1']].map(function (o) { return '<option value="' + o[0] + '"' + (String(v.bundle || '1') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join("") +
+      '</select></div>' +
+      '<div class="field"><label for="' + uid + 'ship">배송비(원)</label><div class="field-input"><input id="' + uid + 'ship" data-k="ship" type="number" inputmode="numeric" min="0" step="100" placeholder="0" value="' + (v.ship != null ? v.ship : "") + '"></div></div>' +
+      '</div>';
+  }
+
+  function addRow(v) {
+    if ($$(".unit-row", rowsEl).length >= MAX) return;
+    var row = document.createElement("div");
+    row.className = "unit-row";
+    row.setAttribute("data-row", String(rowSeq));
+    row.innerHTML = rowHtml($$(".unit-row", rowsEl).length, v);
+    rowSeq += 1;
+    rowsEl.appendChild(row);
+    renumber();
+    recalc();
+  }
+
+  function renumber() {
+    $$(".unit-row", rowsEl).forEach(function (row, i) {
+      row.querySelector(".unit-row__head b").textContent = "상품 " + (i + 1);
+      var del = row.querySelector('[data-op="del"]');
+      del.setAttribute("aria-label", "상품 " + (i + 1) + " 빼기");
+      del.disabled = $$(".unit-row", rowsEl).length <= 1;
+    });
+    $("#addItem").disabled = $$(".unit-row", rowsEl).length >= MAX;
+  }
+
+  function readItems() {
+    return $$(".unit-row", rowsEl).map(function (row, i) {
+      function val(k) { return row.querySelector('[data-k="' + k + '"]').value; }
+      return {
+        idx: i,
+        name: val("name").trim() || ("상품 " + (i + 1)),
+        price: parseFloat(val("price")),
+        amount: parseFloat(val("amount")),
+        unit: val("unit"),
+        bundle: parseFloat(val("bundle")) || 1,
+        ship: parseFloat(val("ship")) || 0
+      };
+    });
+  }
+
+  function unitLabel(it, perBase) {
+    if (it.unit === "g" || it.unit === "ml") return fmtWon(perBase * 100) + " / 100" + it.unit;
+    return fmtWon(perBase) + " / 1" + it.unit;
+  }
+
+  function calc() {
+    var items = readItems();
+    var valid = [];
+    items.forEach(function (it) {
+      if (!(it.price > 0) || !(it.amount > 0)) return;
+      var totalAmount = it.amount * it.bundle;
+      var totalPrice = it.price + it.ship;
+      valid.push({ it: it, totalAmount: totalAmount, totalPrice: totalPrice, perBase: totalPrice / totalAmount });
+    });
+    valid.sort(function (a, b) { return a.perBase - b.perBase; });
+
+    var body = $("#unitBody");
+    if (!valid.length) {
+      $("#winName").textContent = "-";
+      $("#winSub").textContent = "상품 2개 이상의 가격과 용량을 넣으면 여기에 결과가 나옵니다.";
+      $("#winUnit").textContent = "-"; $("#winDiff").textContent = "-"; $("#winSave").textContent = "-";
+      body.innerHTML = '<tr><td colspan="6">상품을 넣으면 여기에 비교표가 나옵니다.</td></tr>';
+      $$(".unit-row", rowsEl).forEach(function (r) { r.classList.remove("is-win"); });
+      return;
+    }
+
+    var win = valid[0];
+    var second = valid.length > 1 ? valid[1] : null;
+    var winnerIt = win.it;
+
+    $("#winName").textContent = valid.length > 1 ? winnerIt.name : winnerIt.name + " (" + unitLabel(winnerIt, win.perBase) + ")";
+    if (valid.length === 1) {
+      $("#winSub").textContent = "1개만 입력됐습니다. 상품을 하나 더 넣으면 어느 쪽이 더 싼지 비교합니다.";
+      $("#winUnit").textContent = unitLabel(winnerIt, win.perBase);
+      $("#winDiff").textContent = "-"; $("#winSave").textContent = "-";
+    } else {
+      var diffPct = second.perBase > 0 ? Math.round((1 - win.perBase / second.perBase) * 100) : 0;
+      $("#winSub").textContent = unitLabel(winnerIt, win.perBase) + " · 총 " + win.totalAmount.toLocaleString("ko-KR") + winnerIt.unit + "에 " + fmtWon(win.totalPrice) + " (2등: " + second.it.name + ")";
+      $("#winUnit").textContent = unitLabel(winnerIt, win.perBase);
+      $("#winDiff").textContent = diffPct > 0 ? diffPct + "% 저렴" : "비슷함";
+      if (winnerIt.unit === second.it.unit) {
+        var save = second.totalPrice - win.perBase * second.totalAmount;
+        $("#winSave").textContent = save > 0 ? fmtWon(save) + " 아낌" : "차이 없음";
+      } else {
+        $("#winSave").textContent = "단위 달라 비교 안 함";
+      }
+    }
+
+    var rows = items.map(function (it) {
+      var found = null;
+      for (var i = 0; i < valid.length; i += 1) { if (valid[i].it.idx === it.idx) { found = valid[i]; break; } }
+      var isWin = found && valid.length > 1 && found.it.idx === win.it.idx;
+      var nameCell = WT.esc(it.name);
+      if (!found) {
+        return '<tr data-idx="' + it.idx + '"><td>' + nameCell + '</td><td class="num">-</td><td>-</td><td class="num">-</td><td class="num">-</td><td>가격·용량을 넣어 주세요</td></tr>';
+      }
+      var rank = valid.indexOf(found) + 1;
+      var verdict = "-";
+      if (valid.length > 1) {
+        if (rank === 1) {
+          var pct = second.perBase > 0 ? Math.round((1 - found.perBase / second.perBase) * 100) : 0;
+          verdict = "1등 · 2등보다 " + pct + "% 저렴";
+        } else {
+          var vsWin = win.perBase > 0 ? Math.round((found.perBase / win.perBase - 1) * 100) : 0;
+          verdict = rank + "등 · 1등보다 " + vsWin + "% 비쌈";
+        }
+      }
+      return '<tr data-idx="' + it.idx + '"' + (isWin ? ' class="is-win"' : '') + '><td><b>' + nameCell + '</b></td>' +
+        '<td class="num">' + fmtWon(found.totalPrice) + (it.ship > 0 ? ' <small>(배송비 포함)</small>' : '') + '</td>' +
+        '<td>' + WT.esc(String(it.amount)) + WT.esc(it.unit) + ' × ' + it.bundle + '개</td>' +
+        '<td class="num">' + found.totalAmount.toLocaleString("ko-KR") + WT.esc(it.unit) + '</td>' +
+        '<td class="num"><b>' + unitLabel(it, found.perBase) + '</b></td>' +
+        '<td>' + verdict + '</td></tr>';
+    });
+    body.innerHTML = rows.join("");
+
+    // 우승 행 강조
+    $$(".unit-row", rowsEl).forEach(function (r, i) {
+      r.classList.toggle("is-win", valid.length > 1 && valid[0].it.idx === i);
+    });
+  }
+
+  var recalc = calc;
+
+  rowsEl.addEventListener("input", recalc);
+  rowsEl.addEventListener("change", recalc);
+  rowsEl.addEventListener("click", function (e) {
+    var b = e.target.closest('[data-op="del"]');
+    if (!b) return;
+    var row = b.closest(".unit-row");
+    if ($$(".unit-row", rowsEl).length <= 1) return;
+    row.remove();
+    renumber();
+    recalc();
+  });
+
+  $("#addItem").addEventListener("click", function () { addRow(); });
+
+  $("#presetBtn").addEventListener("click", function () {
+    rowsEl.innerHTML = "";
+    rowSeq = 0;
+    addRow({ name: "생수 500ml 낱개", price: 600, amount: 500, unit: "ml", bundle: "1", ship: 0 });
+    addRow({ name: "생수 2L 묶음", price: 1290, amount: 2000, unit: "ml", bundle: "1", ship: 0 });
+    WT.toast("예시 상품 2개를 넣었습니다");
+  });
+
+  $("#clearItems").addEventListener("click", function () {
+    rowsEl.innerHTML = "";
+    rowSeq = 0;
+    addRow();
+    addRow();
+  });
+
+  addRow();
+  addRow();
+})();
+</script>
+</body>
+</html>

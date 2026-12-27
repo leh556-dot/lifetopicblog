@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수·공백·바이트·해시태그 카운터 — 블로그·인스타·유튜브 글자수 세기</title>
+<meta name="description" content="글을 붙여넣으면 공백 포함·제외 글자수, 단어, 줄, 바이트를 실시간으로 세고 X·스레드·유튜브·인스타그램 한도와 견줍니다. 해시태그 추출과 중복 제거, 공백 정리까지 무료로.">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lifetopicblog.com/tools/text-counter/">
+<meta property="og:title" content="글자수·공백·바이트·해시태그 카운터 — 무료 글자수 세기">
+<meta property="og:description" content="공백 포함·제외 글자수, 단어, 줄, 바이트, 읽는 시간과 플랫폼 한도, 해시태그 추출을 한 화면에서.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/text-counter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라이프토픽">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://lifetopicblog.com/assets/images/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/webtools.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"글자수·공백·바이트·해시태그 카운터","url":"https://lifetopicblog.com/tools/text-counter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"글을 붙여넣으면 공백 포함·제외 글자수, 단어, 줄, 바이트를 실시간으로 세고 X·스레드·유튜브·인스타그램 한도와 견줍니다. 해시태그 추출과 중복 제거도 합니다."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/"},{"@type":"ListItem","position":2,"name":"실무 무료 웹툴 모음","item":"https://lifetopicblog.com/tools/"},{"@type":"ListItem","position":3,"name":"글자수·공백·바이트·해시태그 카운터","item":"https://lifetopicblog.com/tools/text-counter/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"입력한 글이 서버로 가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 글자수는 브라우저 안에서 바로 세며 어디에도 저장하거나 전송하지 않습니다. 새로고침하면 사라집니다."}},{"@type":"Question","name":"글자수는 어떻게 세나요?","acceptedAnswer":{"@type":"Answer","text":"공백 포함 글자수는 띄어쓰기와 줄바꿈을 한 글자로 셉니다. 이모지는 한 글자로, 영문 대문자와 소문자는 각각 한 글자로 셉니다."}},{"@type":"Question","name":"바이트(한글 2 기준)는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"영문·숫자·공백은 1바이트, 한글은 2바이트, 그 밖의 글자는 3바이트로 세는 방식입니다. 오래된 게시판이나 문자 서비스의 입력 한도를 확인할 때 씁니다."}},{"@type":"Question","name":"해시태그는 어떻게 뽑나요?","acceptedAnswer":{"@type":"Answer","text":"#으로 시작해 공백이나 # 전까지 이어지는 단어를 찾습니다. 같은 해시태그가 여러 번 나오면 하나만 남기고 개수를 함께 보여 줍니다."}},{"@type":"Question","name":"플랫폼 한도는 정확한가요?","acceptedAnswer":{"@type":"Answer","text":"X 280자, 스레드 500자, 유튜브 제목 100자, 유튜브 설명 5,000자, 인스타그램 캡션 2,200자를 기준으로 잡았습니다. 플랫폼 정책에 따라 바뀔 수 있으니 업로드 화면에서 한 번 더 확인하세요."}}]}</script>
+</head>
+<body class="site-body">
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../">실무 무료 웹툴</a>
+    <nav class="site-nav" aria-label="실무 웹툴">
+      <a href="../pdf-merge/">PDF 합치기</a><a href="../image-compress/">이미지 압축</a><a href="../safe-zone/">안전영역</a><a href="../subtitle-sync/">자막 변환</a><a href="../text-counter/">글자수</a><a href="../qr-code/">QR코드</a><a href="../youtube-thumb/">썸네일</a><a href="../unit-price/">단위가격</a><a href="../altteul-calc/">알뜰 계산소</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap">
+  <div class="tool-head">
+    <h1>글자수·공백·바이트·해시태그 카운터</h1>
+    <p class="lead">블로그·인스타·유튜브·X에 쓸 글의 글자수와 단어, 줄, 바이트를 실시간으로 세고 해시태그를 뽑아 중복을 지웁니다.</p>
+    <ul class="tool-badges">
+      <li>서버 업로드 0</li>
+      <li>무료 · 회원가입 없음</li>
+      <li>실시간 계산</li>
+    </ul>
+  </div>
+
+  <div class="ad-slot" data-ad-placement="top" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <div class="tool-grid tool-grid--wide-left">
+    <section class="tool-card" aria-labelledby="tc-in-h">
+      <h2 class="tool-card__title" id="tc-in-h">글 붙여넣기</h2>
+      <div class="field">
+        <label for="tcInput">글 내용</label>
+        <textarea id="tcInput" class="field-textarea" style="min-height:260px" placeholder="여기에 글을 붙여넣거나 입력하세요. 입력하는 즉시 오른쪽 숫자가 바뀝니다."></textarea>
+      </div>
+      <div class="tool-btn-row">
+        <button type="button" class="btn btn--ghost btn--sm" id="tcSample">예시 글 넣기</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="tcClean">공백 정리</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="tcCopy">글 복사</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="tcClear">지우기</button>
+      </div>
+      <p class="notice">입력한 글은 브라우저 메모리에만 있습니다. 저장하지도 전송하지도 않습니다.</p>
+    </section>
+
+    <section class="tool-card" aria-labelledby="tc-stat-h">
+      <h2 class="tool-card__title" id="tc-stat-h">세어 보기</h2>
+      <div class="stat-grid">
+        <div class="stat"><p class="stat__label">공백 포함 글자수</p><b class="stat__num" id="cChars">0</b></div>
+        <div class="stat"><p class="stat__label">공백 제외 글자수</p><b class="stat__num" id="cNoSpace">0</b></div>
+        <div class="stat"><p class="stat__label">단어 수</p><b class="stat__num" id="cWords">0</b></div>
+        <div class="stat"><p class="stat__label">줄 수</p><b class="stat__num" id="cLines">0</b></div>
+        <div class="stat"><p class="stat__label">바이트 (UTF-8)</p><b class="stat__num" id="cBytes">0</b></div>
+        <div class="stat"><p class="stat__label">바이트 (한글 2 기준)</p><b class="stat__num" id="cBytes2">0</b></div>
+      </div>
+      <p class="note" id="cRead">읽는 시간: 글을 넣으면 표시됩니다. (한국어 1분에 500자 어림)</p>
+    </section>
+  </div>
+
+  <section class="tool-card" aria-labelledby="limit-h">
+    <h2 class="tool-card__title" id="limit-h">플랫폼 글자수 한도와 견주기</h2>
+    <p class="tool-sub">공백과 줄바꿈을 포함한 글자수로 셉니다.</p>
+    <ul class="limit-list" id="limitList"></ul>
+    <p class="note">한도는 2026년 기준 일반적으로 알려진 수치이며 플랫폼 정책에 따라 바뀔 수 있습니다. 업로드 화면에서 최종 확인하세요.</p>
+  </section>
+
+  <section class="tool-card" aria-labelledby="tag-h">
+    <h2 class="tool-card__title" id="tag-h">해시태그</h2>
+    <p class="tool-sub" id="tagSummary">해시태그가 없습니다.</p>
+    <div class="code-box" id="tagOut" aria-live="polite">#해시태그가 여기에 표시됩니다</div>
+    <div class="tool-btn-row">
+      <button type="button" class="btn btn--ghost btn--sm" id="tagCopy" disabled>해시태그만 복사</button>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="sec-head">
+      <h2 id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <h3>입력한 글이 서버로 가나요?</h3>
+    <p>아니요. 글자수는 브라우저 안에서 바로 세며 어디에도 저장하거나 전송하지 않습니다. 새로고침하면 사라집니다.</p>
+    <h3>글자수는 어떻게 세나요?</h3>
+    <p>공백 포함 글자수는 띄어쓰기와 줄바꿈을 한 글자로 셉니다. 이모지는 한 글자로, 영문 대문자와 소문자는 각각 한 글자로 셉니다.</p>
+    <h3>바이트(한글 2 기준)는 무엇인가요?</h3>
+    <p>영문·숫자·공백은 1바이트, 한글은 2바이트, 그 밖의 글자는 3바이트로 세는 방식입니다. 오래된 게시판이나 문자 서비스의 입력 한도를 확인할 때 씁니다.</p>
+    <h3>해시태그는 어떻게 뽑나요?</h3>
+    <p>#으로 시작해 공백이나 # 전까지 이어지는 단어를 찾습니다. 같은 해시태그가 여러 번 나오면 하나만 남기고 개수를 함께 보여 줍니다.</p>
+    <h3>플랫폼 한도는 정확한가요?</h3>
+    <p>X 280자, 스레드 500자, 유튜브 제목 100자, 유튜브 설명 5,000자, 인스타그램 캡션 2,200자를 기준으로 잡았습니다. 플랫폼 정책에 따라 바뀔 수 있으니 업로드 화면에서 한 번 더 확인하세요.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="../altteul-calc/"><b>알뜰 계산소</b><span>실수령액·퇴직금·연말정산·전기요금 계산기 10종</span></a>
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보">
+    <a href="../">실무 웹툴 모음</a>
+    <a href="https://lifetopicblog.com/라이프토픽-소개/">소개</a>
+    <a href="https://lifetopicblog.com/개인정보처리방침/">개인정보처리방침</a>
+    <a href="https://lifetopicblog.com/연락처/">문의</a>
+  </nav>
+  <p>모든 파일과 입력값은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+  <p>운영 <a href="https://lifetopicblog.com" target="_blank" rel="noopener">라이프토픽</a> · © 2026 실무 무료 웹툴</p>
+</div></footer>
+<script src="../assets/webtools.js"></script>
+<script src="../assets/ads.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = WT.$, $$ = WT.$$;
+  var input = $("#tcInput");
+
+  var LIMITS = [
+    { key: "x", name: "X (트위터) 글", max: 280 },
+    { key: "threads", name: "스레드 글", max: 500 },
+    { key: "ytTitle", name: "유튜브 제목", max: 100 },
+    { key: "ytDesc", name: "유튜브 설명", max: 5000 },
+    { key: "ig", name: "인스타그램 캡션", max: 2200 }
+  ];
+
+  var SAMPLE = "오늘의 생활 꿀팁!\n연말정산 미리보기 기간에 꼭 확인해야 할 3가지를 정리했습니다.\n\n1. 부양가족 인적공제 빠진 사람 없는지\n2. 월세·의료비·교육비 간소화 자료\n3. 연금저축·IRP 추가 납입\n\n#연말정산 #절세 #생활정보 #연말정산";
+
+  var limitList = $("#limitList");
+  LIMITS.forEach(function (l) {
+    var li = document.createElement("li");
+    li.className = "limit-item";
+    li.setAttribute("data-key", l.key);
+    li.innerHTML = '<div class="limit-item__top"><b>' + WT.esc(l.name) + ' · ' + l.max.toLocaleString("ko-KR") + '자</b><span>0 / ' + l.max.toLocaleString("ko-KR") + '자</span></div><div class="meter"><i></i></div>';
+    limitList.appendChild(li);
+  });
+
+  function countBytes2(cps) {
+    var total = 0;
+    for (var i = 0; i < cps.length; i += 1) {
+      var cp = cps[i].codePointAt(0);
+      if (cp < 128) total += 1;
+      else if ((cp >= 0xAC00 && cp <= 0xD7A3) || (cp >= 0x1100 && cp <= 0x11FF) || (cp >= 0x3130 && cp <= 0x318F)) total += 2;
+      else total += 3;
+    }
+    return total;
+  }
+
+  var encoder = new TextEncoder();
+
+  function extractTags(text) {
+    var raw = text.match(/#[^\s#]+/g) || [];
+    var cleaned = [];
+    raw.forEach(function (t) {
+      var c = t.replace(/[.,!?~…"')\]}>」』]+$/g, "");
+      if (c.length > 1) cleaned.push(c);
+    });
+    var seen = {}, unique = [];
+    cleaned.forEach(function (t) {
+      var k = t.toLowerCase();
+      if (!seen[k]) { seen[k] = true; unique.push(t); }
+    });
+    return { list: cleaned, unique: unique };
+  }
+
+  function update() {
+    var text = input.value;
+    var cps = Array.from(text);
+    var chars = cps.length;
+    var noSpace = Array.from(text.replace(/\s/g, "")).length;
+    var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    var lines = text === "" ? 0 : text.split(/\r\n|\r|\n/).length;
+    var utf8 = encoder.encode(text).length;
+    var b2 = countBytes2(cps);
+
+    $("#cChars").textContent = chars.toLocaleString("ko-KR");
+    $("#cNoSpace").textContent = noSpace.toLocaleString("ko-KR");
+    $("#cWords").textContent = words.toLocaleString("ko-KR");
+    $("#cLines").textContent = lines.toLocaleString("ko-KR");
+    $("#cBytes").textContent = utf8.toLocaleString("ko-KR");
+    $("#cBytes2").textContent = b2.toLocaleString("ko-KR");
+
+    if (chars === 0) {
+      $("#cRead").textContent = "읽는 시간: 글을 넣으면 표시됩니다. (한국어 1분에 500자 어림)";
+    } else {
+      var mins = Math.max(1, Math.ceil(noSpace / 500));
+      $("#cRead").textContent = "읽는 시간: 약 " + mins + "분 (한국어 1분에 500자 어림, 공백 제외 " + noSpace.toLocaleString("ko-KR") + "자)";
+    }
+
+    LIMITS.forEach(function (l) {
+      var li = limitList.querySelector('.limit-item[data-key="' + l.key + '"]');
+      var over = chars > l.max;
+      li.classList.toggle("is-over", over);
+      var span = li.querySelector(".limit-item__top span");
+      span.textContent = chars.toLocaleString("ko-KR") + " / " + l.max.toLocaleString("ko-KR") + "자" + (over ? " · " + (chars - l.max).toLocaleString("ko-KR") + "자 초과" : " · " + (l.max - chars).toLocaleString("ko-KR") + "자 남음");
+      var meter = li.querySelector(".meter");
+      meter.classList.toggle("is-over", over);
+      meter.querySelector("i").style.width = Math.min(100, Math.round(chars / l.max * 100)) + "%";
+    });
+
+    var tags = extractTags(text);
+    if (!tags.list.length) {
+      $("#tagSummary").textContent = "해시태그가 없습니다.";
+      $("#tagOut").textContent = "#해시태그가 여기에 표시됩니다";
+      $("#tagCopy").disabled = true;
+    } else {
+      var dups = tags.list.length - tags.unique.length;
+      $("#tagSummary").textContent = "전체 " + tags.list.length + "개 · 중복 제외 " + tags.unique.length + "개" + (dups ? " (중복 " + dups + "개 제거)" : "");
+      $("#tagOut").textContent = tags.unique.join(" ");
+      $("#tagCopy").disabled = false;
+    }
+  }
+
+  input.addEventListener("input", update);
+
+  $("#tcSample").addEventListener("click", function () { input.value = SAMPLE; update(); input.focus(); });
+  $("#tcClear").addEventListener("click", function () { input.value = ""; update(); input.focus(); });
+  $("#tcCopy").addEventListener("click", function () {
+    if (!input.value) { WT.toast("복사할 글이 없습니다"); return; }
+    WT.copyText(input.value, "글을 복사했습니다");
+  });
+  $("#tcClean").addEventListener("click", function () {
+    if (!input.value) return;
+    var cleaned = input.value
+      .replace(/\r\n?/g, "\n")
+      .split("\n").map(function (l) { return l.replace(/[ \t\u3000]+/g, " ").trim(); }).join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    input.value = cleaned;
+    update();
+    WT.toast("공백을 정리했습니다");
+  });
+  $("#tagCopy").addEventListener("click", function () {
+    var tags = extractTags(input.value);
+    if (!tags.unique.length) return;
+    WT.copyText(tags.unique.join(" "), "해시태그 " + tags.unique.length + "개를 복사했습니다");
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

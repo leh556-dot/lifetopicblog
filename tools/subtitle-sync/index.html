@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자막(.srt·.vtt·.txt) 변환·싱크 조절기 — 무료 온라인 자막 도구</title>
+<meta name="description" content="SRT·VTT 자막을 붙여 넣거나 파일로 열어 TXT로 바꾸고, 전체 자막 시간을 초 단위로 밀거나 당깁니다. 자막은 서버에 올리지 않고 브라우저 안에서만 처리합니다.">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lifetopicblog.com/tools/subtitle-sync/">
+<meta property="og:title" content="자막(.srt·.vtt·.txt) 변환·싱크 조절기 — 무료">
+<meta property="og:description" content="SRT↔VTT↔TXT 변환과 전체 자막 싱크 일괄 조절을 브라우저 안에서 무료로. 서버 업로드 0.">
+<meta property="og:url" content="https://lifetopicblog.com/tools/subtitle-sync/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="라이프토픽">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://lifetopicblog.com/assets/images/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/webtools.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"자막(.srt·.vtt·.txt) 변환·싱크 조절기","url":"https://lifetopicblog.com/tools/subtitle-sync/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"SRT·VTT 자막을 TXT·SRT·VTT로 바꾸고 전체 자막 시간을 초 단위로 밀거나 당깁니다. 서버 업로드 없이 브라우저에서만 처리합니다."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://lifetopicblog.com/"},{"@type":"ListItem","position":2,"name":"실무 무료 웹툴 모음","item":"https://lifetopicblog.com/tools/"},{"@type":"ListItem","position":3,"name":"자막(.srt·.vtt·.txt) 변환·싱크 조절기","item":"https://lifetopicblog.com/tools/subtitle-sync/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"자막 파일이 서버로 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 자막 글자는 브라우저 안에서만 읽고 변환하며 어디에도 전송하지 않습니다."}},{"@type":"Question","name":"싱크 조절은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"싱크 조절 칸에 초를 적습니다. 양수는 자막을 뒤로(늦게), 음수는 앞으로(빠르게) 옮깁니다. 0.1초 단위까지 반영하며, 빠른 버튼으로 ±0.5초·±1초씩 옮길 수도 있습니다."}},{"@type":"Question","name":"SRT와 VTT는 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"SRT는 00:00:01,000 처럼 쉼표로 밀리초를 적고 번호가 붙습니다. VTT(WebVTT)는 맨 위에 WEBVTT를 쓰고 00:00:01.000 처럼 점을 씁니다. 유튜브·웹 플레이어는 VTT를, 편집 프로그램과 곰플레이어 등은 SRT를 많이 씁니다."}},{"@type":"Question","name":"타임코드가 없는 TXT도 바꿀 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 타임코드가 없으면 한 줄을 2.5초짜리 자막으로 보고 SRT나 VTT로 바꿔 줍니다. 문장을 한 줄에 하나씩 적어 주세요."}},{"@type":"Question","name":"앞당기다가 0초보다 앞으로 가는 자막은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"0초보다 앞으로 가는 자막은 0초에 맞춰 자르고, 끝나는 시각까지 0초 이전으로 넘어간 자막은 결과에서 뺍니다."}}]}</script>
+</head>
+<body class="site-body">
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-brand" href="../">실무 무료 웹툴</a>
+    <nav class="site-nav" aria-label="실무 웹툴">
+      <a href="../pdf-merge/">PDF 합치기</a><a href="../image-compress/">이미지 압축</a><a href="../safe-zone/">안전영역</a><a href="../subtitle-sync/">자막 변환</a><a href="../text-counter/">글자수</a><a href="../qr-code/">QR코드</a><a href="../youtube-thumb/">썸네일</a><a href="../unit-price/">단위가격</a><a href="../altteul-calc/">알뜰 계산소</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-wrap">
+  <div class="tool-head">
+    <h1>자막(.srt·.vtt·.txt) 변환·싱크 조절기</h1>
+    <p class="lead">SRT·VTT 자막을 붙여 넣거나 파일로 열어 SRT·VTT·TXT로 바꾸고, 전체 자막 시간을 초 단위로 밀거나 당깁니다.</p>
+    <ul class="tool-badges">
+      <li>서버 업로드 0</li>
+      <li>무료 · 회원가입 없음</li>
+      <li>SRT · VTT · TXT</li>
+    </ul>
+  </div>
+
+  <div class="ad-slot" data-ad-placement="top" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <div class="tool-grid tool-grid--wide-left">
+    <section class="tool-card" aria-labelledby="in-h">
+      <h2 class="tool-card__title" id="in-h">1) 자막 넣기</h2>
+      <label class="dropzone" id="subDrop">
+        <input type="file" id="subFile" accept=".srt,.vtt,.txt,text/plain,text/vtt">
+        <b>자막 파일(.srt·.vtt·.txt) 고르기</b>
+        <small>또는 아래 칸에 붙여넣기 · 파일은 서버로 올라가지 않습니다</small>
+      </label>
+      <div class="field" style="margin-top:12px">
+        <label for="subInput">자막 내용</label>
+        <textarea id="subInput" class="field-textarea field-textarea--mono" spellcheck="false" placeholder="1&#10;00:00:01,000 --&gt; 00:00:03,500&#10;안녕하세요"></textarea>
+        <span class="field-hint">SRT·VTT를 붙여넣으세요. 타임코드가 없으면 한 줄을 2.5초로 보고 시간을 붙입니다.</span>
+      </div>
+      <div class="tool-btn-row">
+        <button type="button" class="btn btn--ghost btn--sm" id="subSample">예시 SRT 넣기</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="subClear">지우기</button>
+      </div>
+    </section>
+
+    <section class="tool-card" aria-labelledby="set-h">
+      <h2 class="tool-card__title" id="set-h">2) 변환 · 싱크 설정</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="outFmt">바꿀 형식</label>
+          <select id="outFmt" class="field-select">
+            <option value="srt">SRT (.srt)</option>
+            <option value="vtt">VTT (.vtt)</option>
+            <option value="txt">TXT (타임코드 없이 글만)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="offset">싱크 조절 (초)</label>
+          <div class="field-input">
+            <input type="number" id="offset" step="0.1" value="0" inputmode="decimal" min="-600" max="600">
+            <span>초</span>
+          </div>
+          <span class="field-hint">음수는 앞당김(−), 양수는 늦춤(+)</span>
+        </div>
+      </div>
+      <div class="chip-row" role="group" aria-label="빠른 싱크 조절">
+        <button type="button" class="chip" data-off="-1.0">−1초</button>
+        <button type="button" class="chip" data-off="-0.5">−0.5초</button>
+        <button type="button" class="chip" data-off="0.5">+0.5초</button>
+        <button type="button" class="chip" data-off="1.0">+1초</button>
+        <button type="button" class="chip" data-off="0">0으로</button>
+      </div>
+
+      <div class="stat-grid stat-grid--3">
+        <div class="stat"><p class="stat__label">자막 수</p><b class="stat__num" id="statCues">0<small>개</small></b></div>
+        <div class="stat"><p class="stat__label">조정 후 첫 자막</p><b class="stat__num" id="statFirst">-</b></div>
+        <div class="stat"><p class="stat__label">조정 후 마지막 끝</p><b class="stat__num" id="statEnd">-</b></div>
+      </div>
+
+      <div class="field" style="margin-top:16px">
+        <label for="subOutput">결과 자막</label>
+        <textarea id="subOutput" class="field-textarea field-textarea--mono" spellcheck="false" aria-live="polite" placeholder="왼쪽에 자막을 넣으면 여기에 변환 결과가 나옵니다."></textarea>
+      </div>
+  <div class="notice" id="subNotice" hidden></div>
+      <div class="tool-btn-row">
+        <button type="button" class="btn btn--ghost btn--sm" id="subCopy" disabled>결과 복사</button>
+        <button type="button" class="btn btn--sm" id="subDownload" disabled>파일 저장</button>
+      </div>
+      <p class="note">저장 파일 이름은 고른 파일 이름 + 형식 확장자로 만들어집니다. 결과 칸을 직접 고쳐도 저장에는 고친 내용이 쓰입니다.</p>
+    </section>
+  </div>
+
+  <section aria-labelledby="preview-h">
+    <div class="sec-head">
+      <h2 id="preview-h">자막 미리보기</h2>
+    </div>
+    <div class="table-scroll">
+      <table class="simple-table">
+        <thead><tr><th scope="col">#</th><th scope="col">시작</th><th scope="col">끝</th><th scope="col">내용</th></tr></thead>
+        <tbody id="subTableBody"><tr><td colspan="4">자막을 넣으면 여기에 시간과 내용이 표시됩니다.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note" id="subTableNote" hidden></p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="sec-head">
+      <h2 id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <h3>자막 파일이 서버로 올라가나요?</h3>
+    <p>아니요. 자막 글자는 브라우저 안에서만 읽고 변환하며 어디에도 전송하지 않습니다.</p>
+    <h3>싱크 조절은 어떻게 하나요?</h3>
+    <p>싱크 조절 칸에 초를 적습니다. 양수는 자막을 뒤로(늦게), 음수는 앞으로(빠르게) 옮깁니다. 0.1초 단위까지 반영하며, 빠른 버튼으로 ±0.5초·±1초씩 옮길 수도 있습니다.</p>
+    <h3>SRT와 VTT는 무엇이 다른가요?</h3>
+    <p>SRT는 00:00:01,000 처럼 쉼표로 밀리초를 적고 번호가 붙습니다. VTT(WebVTT)는 맨 위에 WEBVTT를 쓰고 00:00:01.000 처럼 점을 씁니다. 유튜브·웹 플레이어는 VTT를, 편집 프로그램과 곰플레이어 등은 SRT를 많이 씁니다.</p>
+    <h3>타임코드가 없는 TXT도 바꿀 수 있나요?</h3>
+    <p>네. 타임코드가 없으면 한 줄을 2.5초짜리 자막으로 보고 SRT나 VTT로 바꿔 줍니다. 문장을 한 줄에 하나씩 적어 주세요.</p>
+    <h3>앞당기다가 0초보다 앞으로 가는 자막은 어떻게 되나요?</h3>
+    <p>0초보다 앞으로 가는 자막은 0초에 맞춰 자르고, 끝나는 시각까지 0초 이전으로 넘어간 자막은 결과에서 뺍니다.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-placement="bottom" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5182505633880278" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="site-footer__in">
+  <nav class="site-links" aria-label="함께 보면 좋은">
+    <a href="../altteul-calc/"><b>알뜰 계산소</b><span>실수령액·퇴직금·연말정산·전기요금 계산기 10종</span></a>
+    <a href="https://hotdeal.lifetopicblog.com" target="_blank" rel="noopener"><b>오늘의 핫딜 특가</b><span>토스·쿠팡·네이버 오늘 특가를 한곳에</span></a>
+    <a href="https://lifetopicblog.com" target="_blank" rel="noopener"><b>라이프토픽</b><span>생활 꿀팁과 계산기 이야기</span></a>
+  </nav>
+  <nav class="site-footer__nav" aria-label="사이트 정보">
+    <a href="../">실무 웹툴 모음</a>
+    <a href="https://lifetopicblog.com/라이프토픽-소개/">소개</a>
+    <a href="https://lifetopicblog.com/개인정보처리방침/">개인정보처리방침</a>
+    <a href="https://lifetopicblog.com/연락처/">문의</a>
+  </nav>
+  <p>모든 파일과 입력값은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+  <p>운영 <a href="https://lifetopicblog.com" target="_blank" rel="noopener">라이프토픽</a> · © 2026 실무 무료 웹툴</p>
+</div></footer>
+<script src="../assets/webtools.js"></script>
+<script src="../assets/ads.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = WT.$, $$ = WT.$$;
+
+  var SAMPLE = "1\n00:00:01,000 --> 00:00:03,500\n안녕하세요, 오늘도 반갑습니다\n\n2\n00:00:04,000 --> 00:00:06,000\n자막 싱크를 한 번에 맞춰 보세요\n\n3\n00:00:06,500 --> 00:00:09,200\nSRT와 VTT를 서로 바꿀 수 있습니다\n";
+
+  var input = $("#subInput"), output = $("#subOutput"), outFmt = $("#outFmt"), offsetEl = $("#offset");
+  var downloadBtn = $("#subDownload"), copyBtn = $("#subCopy");
+  var lastBase = "subtitle", lastNotice = { text: "", warn: false };
+
+  function pad(n, len) { n = String(n); while (n.length < len) n = "0" + n; return n; }
+
+  function parseTime(s) {
+    s = String(s || "").trim().replace(",", ".");
+    var m = s.match(/^(?:(\d+):)?(\d{1,2}):(\d{1,2})(?:\.(\d{1,3}))?$/);
+    if (!m) return null;
+    var h = m[1] ? parseInt(m[1], 10) : 0;
+    var mi = parseInt(m[2], 10), sec = parseInt(m[3], 10);
+    var ms = m[4] ? parseInt((m[4] + "000").slice(0, 3), 10) : 0;
+    return ((h * 60 + mi) * 60 + sec) * 1000 + ms;
+  }
+
+  function fmtTime(ms, sep) {
+    ms = Math.max(0, Math.round(ms));
+    var h = Math.floor(ms / 3600000); ms -= h * 3600000;
+    var m = Math.floor(ms / 60000); ms -= m * 60000;
+    var s = Math.floor(ms / 1000); ms -= s * 1000;
+    return pad(h, 2) + ":" + pad(m, 2) + ":" + pad(s, 2) + sep + pad(ms, 3);
+  }
+
+  function fmtClock(ms) {
+    ms = Math.max(0, Math.round(ms));
+    var m = Math.floor(ms / 60000);
+    var s = (ms % 60000) / 1000;
+    return m + ":" + (s < 10 ? "0" : "") + s.toFixed(1);
+  }
+
+  function parseCues(text) {
+    var src = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").trim();
+    if (!src) return { cues: [], plain: false };
+    var lines = src.split("\n");
+    var cues = [];
+    var i = 0;
+    while (i < lines.length) {
+      while (i < lines.length && lines[i].trim() === "") i += 1;
+      if (i >= lines.length) break;
+      var line = lines[i].trim();
+      if (/^WEBVTT/i.test(line)) { i += 1; continue; }
+      if (/^(NOTE|STYLE|REGION)(\s|$)/.test(line)) {
+        while (i < lines.length && lines[i].trim() !== "") i += 1;
+        continue;
+      }
+      var timeLine = null;
+      if (line.indexOf("-->") !== -1) { timeLine = line; i += 1; }
+      else if (i + 1 < lines.length && lines[i + 1].indexOf("-->") !== -1) { timeLine = lines[i + 1].trim(); i += 2; }
+      if (timeLine === null) { i += 1; continue; }
+      var parts = timeLine.split("-->");
+      var start = parseTime(parts[0]);
+      var end = parseTime(parts[1].trim().split(/\s+/)[0]);
+      var textLines = [];
+      while (i < lines.length && lines[i].trim() !== "") { textLines.push(lines[i].replace(/\s+$/, "")); i += 1; }
+      if (start != null && end != null) cues.push({ start: start, end: end, text: textLines.join("\n") });
+    }
+    if (!cues.length) {
+      // 타임코드가 없는 TXT: 한 줄 2.5초
+      var plainLines = src.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+      plainLines.forEach(function (t, idx) {
+        cues.push({ start: idx * 2500, end: idx * 2500 + 2500, text: t });
+      });
+      return { cues: cues, plain: true };
+    }
+    return { cues: cues, plain: false };
+  }
+
+  function buildOutput(cues, fmt) {
+    if (fmt === "txt") return cues.map(function (c) { return c.text.replace(/<[^>]+>/g, ""); }).join("\n") + (cues.length ? "\n" : "");
+    if (fmt === "vtt") {
+      if (!cues.length) return "";
+      return "WEBVTT\n\n" + cues.map(function (c) {
+        return fmtTime(c.start, ".") + " --> " + fmtTime(c.end, ".") + "\n" + c.text;
+      }).join("\n\n") + "\n";
+    }
+    if (!cues.length) return "";
+    return cues.map(function (c, idx) {
+      return (idx + 1) + "\n" + fmtTime(c.start, ",") + " --> " + fmtTime(c.end, ",") + "\n" + c.text;
+    }).join("\n\n") + "\n";
+  }
+
+  function setNotice(text, warn) {
+    lastNotice = { text: text || "", warn: !!warn };
+    var el = $("#subNotice");
+    el.textContent = lastNotice.text;
+    el.classList.add("notice");
+    el.classList.toggle("notice--warn", !!warn);
+    el.hidden = !lastNotice.text;
+  }
+
+  var tableBody = $("#subTableBody");
+
+  function convert() {
+    var text = input.value;
+    var fmt = outFmt.value;
+    var offSec = parseFloat(offsetEl.value);
+    if (!isFinite(offSec)) offSec = 0;
+    offSec = Math.max(-600, Math.min(600, offSec));
+    var offMs = Math.round(offSec * 1000);
+
+    if (!text.trim()) {
+      output.value = "";
+      downloadBtn.disabled = true; copyBtn.disabled = true;
+      $("#statCues").innerHTML = "0<small>개</small>";
+      $("#statFirst").textContent = "-"; $("#statEnd").textContent = "-";
+      tableBody.innerHTML = '<tr><td colspan="4">자막을 넣으면 여기에 시간과 내용이 표시됩니다.</td></tr>';
+      $("#subTableNote").hidden = true;
+      setNotice("", false);
+      return;
+    }
+
+    var parsed = parseCues(text);
+    var dropped = 0;
+    var shifted = [];
+    parsed.cues.forEach(function (c) {
+      var ns = c.start + offMs, ne = c.end + offMs;
+      if (ne <= 0) { dropped += 1; return; }
+      if (ns < 0) ns = 0;
+      if (ne < ns) ne = ns;
+      shifted.push({ start: ns, end: ne, text: c.text });
+    });
+
+    var outText = buildOutput(shifted, fmt);
+    output.value = outText;
+    downloadBtn.disabled = !outText;
+    copyBtn.disabled = !outText;
+
+    $("#statCues").innerHTML = shifted.length + "<small>개</small>";
+    $("#statFirst").textContent = shifted.length ? fmtClock(shifted[0].start) : "-";
+    $("#statEnd").textContent = shifted.length ? fmtClock(shifted[shifted.length - 1].end) : "-";
+
+    var msgs = [];
+    if (parsed.plain) msgs.push("타임코드가 없어 한 줄을 2.5초로 보고 시간을 붙였습니다.");
+    if (dropped > 0) msgs.push("0초보다 앞으로 넘어간 자막 " + dropped + "개는 결과에서 뺐습니다.");
+    if (offMs !== 0) msgs.push((offMs > 0 ? "+" : "") + (offMs / 1000).toFixed(1) + "초 " + (offMs > 0 ? "늦춤" : "앞당김") + " 적용.");
+    setNotice(msgs.join(" "), dropped > 0 && !shifted.length);
+
+    var limit = Math.min(shifted.length, 100);
+    var rows = [];
+    for (var j = 0; j < limit; j += 1) {
+      var sc = shifted[j];
+      rows.push('<tr><td class="num">' + (j + 1) + '</td><td class="col-time">' + fmtTime(sc.start, ",") + '</td><td class="col-time">' + fmtTime(sc.end, ",") + '</td><td>' + WT.esc(sc.text).replace(/\n/g, "<br>") + '</td></tr>');
+    }
+    tableBody.innerHTML = rows.join("");
+    var note = $("#subTableNote");
+    if (shifted.length > 100) { note.textContent = "표는 앞 100개까지 표시합니다. 전체 " + shifted.length + "개는 결과 칸에 있습니다."; note.hidden = false; }
+    else note.hidden = true;
+  }
+
+  var debounced = WT.debounce(convert, 120);
+  input.addEventListener("input", debounced);
+  outFmt.addEventListener("change", convert);
+  offsetEl.addEventListener("input", convert);
+  $$(".chip-row .chip[data-off]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var cur = parseFloat(offsetEl.value) || 0;
+      var next = Math.round((cur + parseFloat(b.getAttribute("data-off"))) * 10) / 10;
+      next = Math.max(-600, Math.min(600, next));
+      offsetEl.value = next;
+      convert();
+    });
+  });
+
+  $("#subSample").addEventListener("click", function () {
+    input.value = SAMPLE;
+    lastBase = "sample";
+    convert();
+  });
+  $("#subClear").addEventListener("click", function () {
+    input.value = "";
+    offsetEl.value = "0";
+    lastBase = "subtitle";
+    convert();
+  });
+  $("#subFile").addEventListener("change", function () {
+    var f = this.files[0];
+    this.value = "";
+    if (!f) return;
+    f.text().then(function (t) {
+      input.value = t;
+      lastBase = WT.safeName(f.name.replace(/\.[^.]+$/, ""), "subtitle");
+      convert();
+      WT.toast(f.name + " 자막을 불러왔습니다");
+    }, function () { WT.toast("파일을 읽지 못했습니다"); });
+  });
+  ["dragenter", "dragover"].forEach(function (ev) { $("#subDrop").addEventListener(ev, function (e) { e.preventDefault(); this.classList.add("is-over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { $("#subDrop").addEventListener(ev, function (e) { e.preventDefault(); this.classList.remove("is-over"); }); });
+  $("#subDrop").addEventListener("drop", function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files[0];
+    if (!f) return;
+    f.text().then(function (t) { input.value = t; lastBase = WT.safeName(f.name.replace(/\.[^.]+$/, ""), "subtitle"); convert(); });
+  });
+
+  copyBtn.addEventListener("click", function () { WT.copyText(output.value, "자막을 복사했습니다"); });
+
+  downloadBtn.addEventListener("click", function () {
+    var fmt = outFmt.value;
+    var off = parseFloat(offsetEl.value) || 0;
+    var suffix = off !== 0 ? "_" + (off > 0 ? "plus" : "minus") + Math.abs(off).toFixed(1).replace(".", "p") + "s" : "";
+    var mime = fmt === "vtt" ? "text/vtt" : fmt === "srt" ? "application/x-subrip" : "text/plain";
+    WT.downloadText(output.value, lastBase + suffix + "." + fmt, mime);
+    WT.toast(fmt.toUpperCase() + " 파일로 저장했습니다");
+  });
+
+  input.value = SAMPLE;
+  lastBase = "sample";
+  convert();
+})();
+</script>
+</body>
+</html>
